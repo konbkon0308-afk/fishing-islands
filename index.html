@@ -1,0 +1,1529 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>Fishing Islands</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<style>
+:root{
+  --ink:#23404d; --ink2:#4a6b78; --paper:#fffdf6; --card:#ffffff;
+  --teal:#1fa8a0; --teal-d:#14857f; --coral:#ff8a70; --coral-d:#e56a50;
+  --sun:#ffc94d; --good:#43c465; --warn:#ffb020; --bad:#f0564a;
+  --shadow:0 4px 14px rgba(23,80,100,.16); --r:16px;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;}
+body{font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN",sans-serif;color:var(--ink);
+  background:linear-gradient(180deg,#9fdcf2 0%,#cdeffb 40%,#a8e0d2 100%);min-height:100vh;overflow-x:hidden;}
+button{font-family:inherit;cursor:pointer;touch-action:manipulation;}
+#app{max-width:540px;margin:0 auto;min-height:100vh;position:relative;}
+.screen{display:none;min-height:100vh;flex-direction:column;}
+.screen.on{display:flex;}
+.btn{border:none;border-radius:999px;padding:12px 20px;font-size:16px;font-weight:800;background:var(--teal);color:#fff;
+  box-shadow:0 3px 0 var(--teal-d),var(--shadow);min-height:48px;min-width:48px;transition:transform .06s,filter .15s;}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--teal-d);}
+.btn:disabled{filter:grayscale(.6) opacity(.55);pointer-events:none;}
+.btn.coral{background:var(--coral);box-shadow:0 3px 0 var(--coral-d),var(--shadow);}
+.btn.sun{background:var(--sun);color:#7a5200;box-shadow:0 3px 0 #d9a521,var(--shadow);}
+.btn.ghost{background:#fff;color:var(--teal-d);box-shadow:0 3px 0 #cfe6e4,var(--shadow);}
+.btn.small{padding:8px 14px;font-size:14px;min-height:40px;}
+.btn.big{font-size:20px;padding:16px 26px;min-height:60px;}
+.chip{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.92);border-radius:999px;padding:5px 12px;font-weight:800;font-size:14px;box-shadow:var(--shadow);}
+.panel{position:fixed;inset:0;background:rgba(20,50,66,.45);z-index:60;display:none;align-items:flex-end;justify-content:center;}
+.panel.on{display:flex;}
+.sheet{background:var(--paper);width:100%;max-width:540px;max-height:88vh;overflow-y:auto;border-radius:22px 22px 0 0;
+  padding:14px 16px calc(18px + env(safe-area-inset-bottom));animation:up .22s ease;}
+@keyframes up{from{transform:translateY(26px);opacity:.4}to{transform:none;opacity:1}}
+.sheet h2{margin:2px 0 10px;font-size:20px;display:flex;align-items:center;gap:8px;}
+.x{margin-left:auto;background:#eef6f5;border:none;width:44px;height:44px;border-radius:50%;font-size:18px;font-weight:800;color:var(--ink2);flex:none;}
+.row{display:flex;gap:8px;align-items:center;}
+.grow{flex:1;}
+.muted{color:var(--ink2);font-size:13px;}
+#toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);
+  background:rgba(25,55,70,.94);color:#fff;padding:9px 16px;border-radius:999px;font-size:14px;font-weight:700;opacity:0;
+  pointer-events:none;transition:.25s;z-index:200;max-width:88vw;text-align:center;box-shadow:var(--shadow);}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0);}
+/* title */
+#scr-title{align-items:center;justify-content:center;text-align:center;padding:24px 18px;}
+.logo{font-size:50px;font-weight:800;color:#fff;letter-spacing:1px;line-height:1.15;
+  text-shadow:0 3px 0 #57b7cf,0 6px 0 rgba(29,127,168,.45),0 10px 22px rgba(20,80,110,.35);}
+.logo .en{display:block;font-size:20px;letter-spacing:6px;color:#eafcff;text-shadow:0 2px 0 #57b7cf;}
+.ver-badge{margin-top:12px;background:#fff;color:var(--teal-d);font-weight:800;border-radius:999px;padding:5px 16px;box-shadow:var(--shadow);font-size:14px;}
+.title-fish{font-size:62px;animation:bob 2.6s ease-in-out infinite;display:block;}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-10px) rotate(4deg)}}
+.title-menu{display:flex;flex-direction:column;gap:12px;width:min(320px,86vw);margin-top:28px;}
+.title-note{margin-top:20px;color:#eafcff;font-weight:700;font-size:13px;text-shadow:0 1px 3px rgba(20,80,110,.4);line-height:1.7;}
+/* HUD */
+.hud{position:sticky;top:0;z-index:30;display:flex;gap:6px;flex-wrap:wrap;align-items:center;
+  padding:calc(8px + env(safe-area-inset-top)) 10px 8px;background:linear-gradient(180deg,rgba(255,255,255,.88),rgba(255,255,255,.6));backdrop-filter:blur(4px);}
+.hud .spacer{flex:1;}
+.icon-btn{width:46px;height:46px;border-radius:50%;border:none;background:#fff;box-shadow:var(--shadow);font-size:20px;flex:none;}
+/* world */
+#worldWrap{position:relative;flex:1;min-height:340px;overflow:hidden;background:#3fa7c9;}
+#worldCanvas{display:block;width:100%;height:100%;touch-action:none;}
+.world-ui{position:absolute;left:0;right:0;bottom:0;padding:8px 10px calc(10px + env(safe-area-inset-bottom));
+  display:flex;gap:10px;align-items:flex-end;pointer-events:none;}
+.world-ui>*{pointer-events:auto;}
+.dpad{display:grid;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(3,46px);gap:5px;}
+.dpad button{border:none;border-radius:13px;background:rgba(255,255,255,.92);box-shadow:var(--shadow);font-size:18px;min-height:44px;touch-action:none;user-select:none;-webkit-user-select:none;}
+.dpad button:active{background:#cdeeea;}
+#btnAct{flex:1;min-height:64px;font-size:19px;border-radius:20px;}
+#talkBox{position:absolute;left:10px;right:10px;top:10px;background:rgba(255,253,246,.97);border-radius:16px;box-shadow:var(--shadow);
+  padding:11px 13px;display:none;z-index:6;}
+#talkBox .who{font-weight:800;color:var(--teal-d);font-size:14px;}
+#talkBox .txt{font-weight:700;font-size:15px;line-height:1.55;margin-top:2px;}
+#placeTag{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:5;}
+.quest-mini{margin:10px 12px 0;background:linear-gradient(135deg,#fff6da,#ffeec2);border:2px dashed #e9bd45;border-radius:var(--r);padding:9px 12px;}
+.quick-btns{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:10px 12px calc(12px + env(safe-area-inset-bottom));}
+.quick-btns .btn{padding:10px 4px;font-size:14px;min-height:52px;}
+/* fishing scene */
+.scene{position:relative;height:296px;overflow:hidden;flex:none;}
+.scene .water{position:absolute;left:0;right:0;bottom:0;height:42%;}
+.scene .water::before,.scene .water::after{content:"";position:absolute;left:-10%;width:120%;height:16px;border-radius:50%;background:rgba(255,255,255,.35);animation:wave 3.4s ease-in-out infinite;}
+.scene .water::before{top:-6px;}
+.scene .water::after{top:12px;opacity:.5;animation-delay:1.2s;animation-duration:4.4s;}
+@keyframes wave{0%,100%{transform:translateX(0)}50%{transform:translateX(3%)}}
+.rain{position:absolute;inset:0;pointer-events:none;background-image:repeating-linear-gradient(105deg,transparent 0 9px,rgba(255,255,255,.5) 9px 10px,transparent 10px 19px);animation:rain .5s linear infinite;opacity:.7;}
+@keyframes rain{from{background-position:0 0}to{background-position:-30px 60px}}
+.fisher{position:absolute;bottom:36%;left:12%;font-size:52px;z-index:5;}
+.fisher .rod{position:absolute;width:86px;height:4px;background:#8a5a2b;border-radius:2px;transform-origin:left center;transform:rotate(-24deg);top:8px;left:30px;}
+.fisher.cast .rod{animation:castAnim .5s ease;}
+@keyframes castAnim{0%{transform:rotate(-52deg)}60%{transform:rotate(16deg)}100%{transform:rotate(-24deg)}}
+#lineSvg{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;}
+#bobber{position:absolute;width:16px;height:16px;border-radius:50%;background:linear-gradient(180deg,#ff5f4a 50%,#fff 50%);border:2px solid #d8433a;z-index:6;display:none;transform:translate(-50%,-50%);box-shadow:0 2px 4px rgba(0,0,0,.25);}
+#bobber.bite{animation:biteShake .12s linear infinite;}
+@keyframes biteShake{0%{margin-left:-2px}50%{margin-left:2px}100%{margin-left:-2px}}
+#fishShadow{position:absolute;font-size:34px;opacity:.45;z-index:3;display:none;transform:translate(-50%,-50%);filter:brightness(.2);}
+#excl{position:absolute;font-size:44px;font-weight:800;color:#ff4747;z-index:8;display:none;transform:translate(-50%,-100%);text-shadow:0 2px 0 #fff,0 0 12px #fff;animation:exclPop .18s ease;}
+@keyframes exclPop{from{transform:translate(-50%,-60%) scale(.4)}to{transform:translate(-50%,-100%) scale(1.15)}}
+.scene.shake{animation:shk .3s linear;}
+@keyframes shk{0%,100%{transform:none}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.partner{position:absolute;bottom:36%;left:26%;font-size:40px;z-index:4;display:none;}
+.gauge-wrap{padding:10px 14px 2px;}
+.gauge-label{font-weight:800;font-size:14px;display:flex;justify-content:space-between;}
+.gauge{position:relative;height:22px;background:#dceeed;border-radius:999px;overflow:hidden;margin-top:4px;box-shadow:inset 0 2px 4px rgba(0,0,0,.12);}
+.gauge .fill{position:absolute;inset:0;width:0%;}
+.gauge .zone{position:absolute;top:0;bottom:0;background:rgba(67,196,101,.45);border-left:2px solid #2f9e4f;border-right:2px solid #2f9e4f;}
+.gauge .needle{position:absolute;top:-2px;bottom:-2px;width:5px;background:#23404d;border-radius:2px;transform:translateX(-50%);}
+.gauge .danger{position:absolute;top:0;bottom:0;right:0;background:rgba(240,86,74,.4);}
+.controls{padding:12px 14px calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;margin-top:auto;}
+.controls .row .btn{flex:1;}
+#btnReel{touch-action:none;user-select:none;-webkit-user-select:none;}
+#btnReel.holding{filter:brightness(1.12);transform:scale(.98);}
+.status-line{text-align:center;font-weight:800;font-size:17px;min-height:26px;padding:2px 10px;}
+.sub-status{text-align:center;color:var(--ink2);font-weight:700;font-size:13px;min-height:18px;}
+.select-row{display:flex;gap:8px;padding:8px 14px 0;flex-wrap:wrap;}
+.sel{flex:1;min-width:130px;}
+.sel label{font-size:12px;font-weight:800;color:var(--ink2);display:block;margin-bottom:3px;}
+.sel select{width:100%;min-height:46px;border-radius:12px;border:2px solid #cfe6e4;font-family:inherit;font-weight:700;font-size:15px;padding:6px 8px;background:#fff;color:var(--ink);}
+.catchlog{background:#fff;border-radius:14px;box-shadow:var(--shadow);padding:9px 12px;margin:10px 14px 0;font-size:13px;font-weight:700;max-height:104px;overflow-y:auto;display:none;}
+.catchlog div{padding:2px 0;border-bottom:1px dashed #e3efed;}
+/* boat */
+.sea-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;padding:12px;}
+.sea-cell{aspect-ratio:1;border-radius:8px;background:linear-gradient(160deg,#57c3de,#2d9ec4);position:relative;display:flex;align-items:center;justify-content:center;font-size:19px;border:none;padding:0;}
+.sea-cell.port{background:linear-gradient(160deg,#ffe9b0,#ffd873);}
+.sea-cell .sh{filter:brightness(.25);opacity:.75;font-size:16px;}
+.sea-cell.boatc{background:linear-gradient(160deg,#8fdcf0,#4db8d6);box-shadow:inset 0 0 0 3px #fff;}
+.sea-cell.sonar{box-shadow:inset 0 0 0 3px #ffc94d;}
+.bpad{display:grid;grid-template-columns:repeat(3,64px);grid-template-rows:repeat(3,52px);gap:6px;justify-content:center;padding:6px;}
+.bpad button{border:none;border-radius:14px;background:#fff;box-shadow:var(--shadow);font-size:20px;min-height:44px;}
+/* lists */
+.dex-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;}
+.dex-card{background:#fff;border-radius:14px;box-shadow:var(--shadow);padding:8px 6px;text-align:center;}
+.dex-card .nm{font-weight:800;font-size:13px;margin-top:2px;line-height:1.25;}
+.dex-card .meta{font-size:11px;color:var(--ink2);font-weight:700;}
+.dex-card .rar{font-size:11px;font-weight:800;}
+.dex-card svg{width:64px;height:44px;}
+.dex-card.locked svg{filter:brightness(0) opacity(.28);}
+.dex-card.locked .nm{color:#9db8c0;}
+.list-item{display:flex;gap:10px;align-items:center;background:#fff;border-radius:14px;box-shadow:var(--shadow);padding:10px 12px;margin-bottom:9px;}
+.list-item .grow{min-width:0;}
+.list-item .t{font-weight:800;font-size:15px;}
+.list-item .d{font-size:12px;color:var(--ink2);font-weight:600;line-height:1.4;}
+.progress{height:12px;background:#e3efed;border-radius:999px;overflow:hidden;}
+.progress>div{height:100%;background:linear-gradient(90deg,var(--teal),#57c8dc);border-radius:999px;transition:width .4s;}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;}
+.tab{border:none;background:#e7f2f0;border-radius:999px;padding:8px 13px;font-weight:800;font-size:13px;min-height:40px;color:var(--ink2);}
+.tab.on{background:var(--teal);color:#fff;}
+.result-fish{text-align:center;padding:6px 0;}
+.result-fish svg{width:190px;height:130px;}
+.new-badge{display:inline-block;background:var(--coral);color:#fff;font-weight:800;border-radius:999px;padding:3px 12px;font-size:13px;margin:2px;}
+.rec-badge{display:inline-block;background:var(--sun);color:#7a5200;font-weight:800;border-radius:999px;padding:3px 12px;font-size:13px;margin:2px;}
+.logbox{background:#12303d;color:#bfeaff;border-radius:12px;padding:9px 11px;font-size:12px;font-family:ui-monospace,monospace;height:120px;overflow-y:auto;white-space:pre-wrap;line-height:1.5;}
+input[type=text]{width:100%;min-height:48px;border-radius:12px;border:2px solid #cfe6e4;font-family:inherit;font-weight:800;font-size:18px;padding:8px 12px;letter-spacing:3px;text-transform:uppercase;color:var(--ink);background:#fff;}
+.kv{display:flex;justify-content:space-between;font-weight:700;padding:5px 0;border-bottom:1px dashed #e3efed;font-size:14px;}
+.kv:last-child{border:none;}
+.heart{color:#ff6b8a;}
+@media (min-width:560px){.sheet{border-radius:22px;margin-bottom:14px;}.panel{align-items:center;}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s !important;}}
+</style>
+</head>
+<body>
+<div id="app">
+
+<!-- ===== TITLE ===== -->
+<section class="screen on" id="scr-title">
+  <span class="title-fish">🐠</span>
+  <div class="logo">つり島<span style="font-size:29px">🎣</span><span class="en">FISHING ISLANDS</span></div>
+  <div class="ver-badge">バージョン 1</div>
+  <div class="title-menu">
+    <button class="btn big coral" id="btnStart">▶ 島へ行く</button>
+    <button class="btn big" id="btnHowTitle">📖 あそびかた</button>
+    <button class="btn big ghost" id="btnSoundTitle">🔊 おと：ON</button>
+  </div>
+  <p class="title-note">島を歩いて、好きな場所で釣り糸を垂らす。<br>釣って、売って、暮らして、図鑑をうめる島ライフ。</p>
+</section>
+
+<!-- ===== WORLD ===== -->
+<section class="screen" id="scr-world">
+  <div class="hud">
+    <span class="chip">🪙 <span id="hudCoins">0</span></span>
+    <span class="chip" id="hudDate">🌸 1日目</span>
+    <span class="chip" id="hudClock">☀️ 昼</span>
+    <span class="spacer"></span>
+    <button class="icon-btn" id="btnMute">🔊</button>
+    <button class="icon-btn" id="btnOnlineTop">👥</button>
+  </div>
+  <div id="worldWrap">
+    <canvas id="worldCanvas"></canvas>
+    <div id="placeTag" class="chip" style="display:none">🏝️ 島の広場</div>
+    <div id="talkBox"><div class="who" id="talkWho">???</div><div class="txt" id="talkTxt"></div><div class="muted" style="margin-top:4px">タップで閉じる</div></div>
+    <div class="world-ui">
+      <div class="dpad">
+        <span></span><button data-dir="up">⬆️</button><span></span>
+        <button data-dir="left">⬅️</button><span></span><button data-dir="right">➡️</button>
+        <span></span><button data-dir="down">⬇️</button><span></span>
+      </div>
+      <button class="btn coral" id="btnAct">👋 しらべる</button>
+    </div>
+  </div>
+  <div class="quest-mini" id="questMini">
+    <div class="row"><b>📜 今日のお題</b><span class="grow"></span><span class="chip" id="questProg">0/3</span></div>
+    <div id="questText" style="font-weight:700;margin-top:3px">―</div>
+  </div>
+  <div class="quick-btns">
+    <button class="btn" id="btnDex">📕 図鑑</button>
+    <button class="btn" id="btnWell">🪣 生け簀</button>
+    <button class="btn" id="btnRecord">🏆 きろく</button>
+    <button class="btn ghost" id="btnHow">📖 遊び方</button>
+  </div>
+</section>
+
+<!-- ===== FISHING ===== -->
+<section class="screen" id="scr-fish">
+  <div class="hud">
+    <button class="icon-btn" id="btnBackWorld" title="島にもどる">🚶</button>
+    <span class="chip" id="fishSpotName">🌊 海釣り</span>
+    <span class="chip" id="fishClock">☀️ 昼</span>
+    <span class="spacer"></span>
+    <span class="chip">🪙 <span id="fishCoins">0</span></span>
+    <span class="chip">🪣 <span id="fishWell">0</span></span>
+  </div>
+  <div class="scene" id="scene">
+    <div class="water" id="water"></div>
+    <div id="decoLayer"></div>
+    <svg id="lineSvg"><line id="rodLine" x1="0" y1="0" x2="0" y2="0" stroke="rgba(255,255,255,.85)" stroke-width="1.6"/></svg>
+    <div class="fisher" id="fisher">🧑‍🎣<div class="rod"></div></div>
+    <div class="partner" id="partnerFig">🧑‍🎣</div>
+    <div id="fishShadow">🐟</div>
+    <div id="bobber"></div>
+    <div id="excl">！</div>
+    <div class="rain" id="rainFx" style="display:none"></div>
+  </div>
+  <div class="catchlog" id="catchLog"></div>
+  <div class="status-line" id="statusLine">キャストの準備OK！</div>
+  <div class="sub-status" id="subStatus"></div>
+  <div class="select-row">
+    <div class="sel"><label>🎣 竿</label><select id="selRod"></select></div>
+    <div class="sel"><label>🪱 エサ</label><select id="selBait"></select></div>
+  </div>
+  <div class="gauge-wrap" id="castGaugeWrap" style="display:none">
+    <div class="gauge-label"><span>🎯 飛距離ゲージ（もう一度押して止める）</span><span id="castDistLabel"></span></div>
+    <div class="gauge"><div class="fill" id="castFill" style="background:linear-gradient(90deg,#57c8dc,#ffc94d,#ff8a70)"></div><div class="needle" id="castNeedle" style="left:0%"></div></div>
+  </div>
+  <div class="gauge-wrap" id="fightUi" style="display:none">
+    <div class="gauge-label"><span>🎣 テンション（緑に保とう！）</span><span id="fightName"></span></div>
+    <div class="gauge"><div class="danger" style="left:84%"></div><div class="zone" style="left:36%;width:36%"></div><div class="fill" id="tensionFill" style="background:linear-gradient(90deg,#57c8dc,#43c465,#ffb020,#f0564a)"></div><div class="needle" id="tensionNeedle" style="left:0%"></div></div>
+    <div class="gauge-label" style="margin-top:8px"><span>🐟 寄せゲージ</span><span id="fightPct">0%</span></div>
+    <div class="gauge"><div class="fill" id="progressFill" style="background:linear-gradient(90deg,#1fa8a0,#57c8dc)"></div></div>
+  </div>
+  <div class="controls">
+    <button class="btn big coral" id="btnCast">🎣 キャスト！</button>
+    <button class="btn big coral" id="btnHook" style="display:none">‼️ あわせる！</button>
+    <button class="btn big" id="btnReel" style="display:none">🌀 おしっぱなしで リール！</button>
+    <div class="row">
+      <button class="btn ghost" id="btnGiveUp" style="display:none">🏳️ あきらめる</button>
+      <button class="btn ghost grow" id="btnWell2">🪣 生け簀</button>
+      <button class="btn ghost grow" id="btnDex2">📕 図鑑</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BOAT ===== -->
+<section class="screen" id="scr-boat">
+  <div class="hud">
+    <button class="icon-btn" id="btnBoatHome" title="港へもどる">⚓</button>
+    <span class="chip">⛵ 船乗りモード</span>
+    <span class="spacer"></span>
+    <span class="chip">⛽ <span id="boatFuel">0</span></span>
+    <span class="chip">🪙 <span id="boatCoins">0</span></span>
+  </div>
+  <div class="status-line" id="boatStatus">港にいるよ。矢印で出航しよう！</div>
+  <div class="sub-status" id="boatInfo"></div>
+  <div class="sea-grid" id="seaGrid"></div>
+  <div class="bpad">
+    <span></span><button id="mvN">⬆️</button><span></span>
+    <button id="mvW">⬅️</button><button id="btnSonar">📡</button><button id="mvE">➡️</button>
+    <span></span><button id="mvS">⬇️</button><span></span>
+  </div>
+  <div class="controls">
+    <button class="btn big coral" id="btnBoatFish" disabled>🎣 ここで釣る</button>
+    <div class="row">
+      <button class="btn ghost grow" id="btnRefuel">⛽ 給油（港）</button>
+      <button class="btn ghost grow" id="btnBoatShop">🔧 船の強化</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PANELS ===== -->
+<div class="panel" id="panelDex"><div class="sheet">
+  <h2>📕 魚図鑑 <span class="chip" id="dexRate">0%</span><button class="x" data-close>✖</button></h2>
+  <div class="progress" style="margin-bottom:10px"><div id="dexBar" style="width:0%"></div></div>
+  <div class="tabs" id="dexTabs"></div>
+  <div class="dex-grid" id="dexGrid"></div>
+</div></div>
+
+<div class="panel" id="panelShop"><div class="sheet">
+  <h2 id="shopTitle">🛒 ショップ <span class="chip">🪙 <span id="shopCoins">0</span></span><button class="x" data-close>✖</button></h2>
+  <div class="tabs" id="shopTabs">
+    <button class="tab on" data-shop="rod">🎣 竿</button>
+    <button class="tab" data-shop="bait">🪱 エサ</button>
+    <button class="tab" data-shop="boat">⛵ 船</button>
+    <button class="tab" data-shop="well">🪣 生け簀</button>
+    <button class="tab" data-shop="food">🍚 食事</button>
+    <button class="tab" data-shop="cloth">👕 服</button>
+  </div>
+  <div id="shopList"></div>
+</div></div>
+
+<div class="panel" id="panelWell"><div class="sheet">
+  <h2>🪣 生け簀 <span class="chip" id="wellCap">0/10</span><button class="x" data-close>✖</button></h2>
+  <p class="muted">釣った魚はここで元気に泳いでいるよ。魚屋に持っていく感覚で、まとめて売ろう！</p>
+  <div id="wellList"></div>
+  <div class="row" style="margin-top:6px"><b class="grow" id="wellTotal">合計 0 コイン</b><button class="btn sun" id="btnSellAll">💰 ぜんぶ売る</button></div>
+</div></div>
+
+<div class="panel" id="panelHome"><div class="sheet">
+  <h2>🏠 マイホーム<button class="x" data-close>✖</button></h2>
+  <p class="muted">おつかれさま。ベッドで休むとセーブして翌朝になるよ。</p>
+  <h3 style="margin:12px 0 6px">🐠 お部屋の水槽</h3>
+  <div id="tankBody"></div>
+  <p class="muted">生け簀の魚を最大3匹まで飾れるよ（飾っている間は売れない）。</p>
+  <div class="row" style="margin-top:12px">
+    <button class="btn ghost grow" id="btnTankEdit">🐠 水槽を入れ替える</button>
+    <button class="btn coral grow" id="btnSleep">🛏️ 寝る（翌朝へ）</button>
+  </div>
+</div></div>
+
+<div class="panel" id="panelRecord"><div class="sheet">
+  <h2>🏆 きろく<button class="x" data-close>✖</button></h2>
+  <div id="recordBody"></div>
+  <h3 style="margin:16px 0 6px">🎖️ 称号</h3>
+  <div id="titleBody"></div>
+  <h3 style="margin:16px 0 6px">🤝 島民との仲良し度</h3>
+  <div id="friendBody"></div>
+</div></div>
+
+<div class="panel" id="panelHow"><div class="sheet">
+  <h2>📖 あそびかた<button class="x" data-close>✖</button></h2>
+  <div style="line-height:1.75;font-weight:600;font-size:14.5px">
+    <p>🚶 <b>島を歩く</b><br>十字キー（またはWASD/矢印キー）で移動。水辺に立って「🎣 釣る」を押すと、その場所の釣りが始まる。建物や人の前では「はなす／入る」ができるよ。</p>
+    <p>🎣 <b>釣り方</b><br>①キャスト→ゲージを止めて飛距離を決める。②ウキが沈んで「！」が出たら素早く「あわせる！」。③ファイトは「リール」を押しっぱなしで寄せ、テンションを緑ゾーンに保つ。赤まで行くと糸切れ、低すぎるとバレる！</p>
+    <p>📕 <b>図鑑 全83種</b><br>釣り場・時間帯・天気・季節・飛距離・エサで出現が変わる。未捕獲はシルエット＋ヒント付き。</p>
+    <p>⛵ <b>船</b><br>港で船に乗ると沖へ出られる。ソナーで魚影を探して釣ろう。深海ポイントでは夜に光る魚も…？</p>
+    <p>🏠 <b>島ライフ</b><br>自宅で寝ると日付が進みセーブ。季節は5日ごとに変わる。食堂のごはんは釣りボーナス付き。島民のお願いを叶えると仲良し度UP。貝殻や流木を拾ったり、ゴミ拾いでお小遣いも。</p>
+    <p>🎪 <b>イベント</b><br>3の倍数の日は「釣り大会」（その日一番の大物で賞金）、7日ごとは「島まつり」（お店が2割引＆特別な会話）。</p>
+    <p>👥 <b>オンライン協力</b><br>右上の👥から4文字コードで合流。釣果ログ共有＆同じ釣り場で姿が見えるよ。</p>
+  </div>
+  <button class="btn" style="width:100%" data-close>✖ とじる</button>
+</div></div>
+
+<div class="panel" id="panelOnline"><div class="sheet">
+  <h2>👥 オンライン協力<button class="x" data-close>✖</button></h2>
+  <div class="kv"><span>接続状態</span><span id="netStatus">未接続</span></div>
+  <div class="kv"><span>自分のコード</span><span id="netMyCode">―</span></div>
+  <div class="kv"><span>相手</span><span id="netPeer">―</span></div>
+  <div class="row" style="margin:10px 0"><button class="btn grow" id="btnHost">🏠 ルームを作る</button></div>
+  <div class="row"><input type="text" id="joinCode" maxlength="4" placeholder="4文字コード" autocomplete="off" /><button class="btn coral" id="btnJoin">参加</button></div>
+  <div class="row" style="margin-top:10px">
+    <button class="btn ghost small grow" id="btnReconnect">🔄 再接続</button>
+    <button class="btn ghost small grow" id="btnResend">📤 手動再送</button>
+    <button class="btn ghost small grow" id="btnDisconnect">🚪 切断</button>
+  </div>
+  <p class="muted" style="margin:10px 0 6px">通信ログ</p>
+  <div class="logbox" id="netLog"></div>
+  <p class="muted">合流したら同じ釣り場へ。相手の姿と釣果が見えて、釣果は共有カウント！</p>
+</div></div>
+
+<div class="panel" id="panelResult"><div class="sheet">
+  <h2 id="resultTitle">🎉 つれた！<button class="x" data-close-result>✖</button></h2>
+  <div class="result-fish" id="resultBody"></div>
+  <div class="row">
+    <button class="btn ghost grow" id="btnRelease">🌊 逃がす</button>
+    <button class="btn sun grow" id="btnSellOne">💰 売る</button>
+    <button class="btn coral grow" id="btnKeep">🪣 生け簀へ</button>
+  </div>
+</div></div>
+
+<div class="panel" id="panelConfirm"><div class="sheet">
+  <h2 id="confirmTitle">確認</h2>
+  <p id="confirmText" style="font-weight:700;line-height:1.6"></p>
+  <div class="row"><button class="btn ghost grow" id="btnConfirmNo">やめる</button><button class="btn coral grow" id="btnConfirmYes">OK</button></div>
+</div></div>
+
+<div id="toast"></div>
+</div>
+<script>
+"use strict";
+/* ================= DATA ================= */
+const SPOTS={sea:{n:"海釣り（防波堤）",ic:"🌊"},river:{n:"川釣り（渓流）",ic:"🏞️"},pond:{n:"池釣り",ic:"🪷"},beach:{n:"立ち釣り（砂浜）",ic:"🏖️"},boat:{n:"船釣り（沖）",ic:"⛵"},deep:{n:"深海釣り",ic:"🌌"}};
+const TIMES=[{n:"朝",ic:"🌅"},{n:"昼",ic:"☀️"},{n:"夕",ic:"🌇"},{n:"夜",ic:"🌙"}];
+const WEATHERS=[{n:"晴れ",ic:"☀️"},{n:"くもり",ic:"☁️"},{n:"雨",ic:"🌧️"}];
+const SEASONS=[{n:"春",ic:"🌸"},{n:"夏",ic:"🌻"},{n:"秋",ic:"🍁"},{n:"冬",ic:"❄️"}];
+const RARN=["","よくいる","ふつう","レア","激レア","伝説"];
+const RARC=["","#7fa6b0","#43a05a","#2f8fd0","#e08a00","#d84fd0"];
+/* fish: n name, sp spots, r rarity, mn/mx cm, pr base price, c colors, pt fight pattern 0calm1dash2surge3jump4heavy,
+   zn zone near/mid/far/any, tm time pref -1 any, wx weather pref -1 any, sn season pref -1 any, bt bait pref, ds desc */
+const F=(n,sp,r,mn,mx,pr,c,pt,zn,tm,wx,sn,bt,ds)=>({n,sp,r,mn,mx,pr,c,pt,zn,tm,wx,sn,bt,ds});
+const FISH=[
+F("アジ",["sea","beach"],1,10,30,40,["#7ec8e3","#4a90b8"],1,"any",-1,-1,-1,"shrimp","群れで泳ぐ海の定番。唐揚げが最高。"),
+F("イワシ",["sea"],1,8,20,25,["#a8c8d8","#6a90a8"],0,"near",-1,-1,-1,"shrimp","キラキラ光る小魚。鳥も大好き。"),
+F("サバ",["sea","boat"],2,20,45,110,["#5a9ec9","#2f6b9a"],1,"mid",-1,-1,-1,"shrimp","走る！釣れるとよく引く青魚。"),
+F("メバル",["sea"],1,10,28,70,["#8a6a4f","#5f4630"],0,"near",3,-1,-1,"shrimp","夜の防波堤の人気者。大きな目が可愛い。"),
+F("カサゴ",["sea"],2,10,30,150,["#c96a4a","#8f3f28"],0,"near",-1,-1,-1,"shrimp","岩陰に潜む根魚。煮付けが絶品。"),
+F("ハゼ",["sea","pond"],1,5,18,35,["#c9b18a","#96795a"],0,"near",-1,-1,-1,"worm","ちょこんと底にいる。天ぷらにすると美味。"),
+F("ボラ",["sea"],2,25,60,60,["#b9c9cf","#7d929b"],3,"mid",-1,-1,-1,"bread","よく跳ねる銀色の魚。出世魚らしい。"),
+F("アイナメ",["sea"],2,20,45,180,["#7a9a5f","#4f7038"],2,"near",-1,-1,3,"worm","冬が旬の根魚。じっくり引きを楽しもう。"),
+F("クロダイ",["sea","beach"],3,25,55,420,["#6f7d85","#3f4c54"],2,"mid",-1,-1,-1,"shrimp","チヌとも呼ばれる賢い魚。警戒心が強い。"),
+F("スズキ",["sea","beach","boat"],3,35,90,520,["#a9c3cf","#5f8296"],3,"mid",2,-1,-1,"lure","エラ洗いのジャンプが名物。出世魚。"),
+F("マダイ",["sea","boat"],3,25,80,680,["#f0a0a8","#cf6a78"],2,"mid",-1,-1,-1,"shrimp","お祝いの魚。ピンク色が美しい。"),
+F("ヒラメ",["sea","beach","boat"],3,30,80,640,["#b09a78","#7a6242"],4,"far",-1,-1,-1,"live","砂に潜む平たいハンター。"),
+F("スルメイカ",["sea"],3,20,40,300,["#e8d8c8","#b89a80"],1,"mid",3,-1,-1,"lure","夜の明かりに集まる。釣ると墨注意！"),
+F("マダコ",["sea"],3,20,60,380,["#c97a5f","#96503a"],4,"near",-1,-1,-1,"shrimp","8本足の知恵者。壺が好きらしい。"),
+F("イシダイ",["sea"],4,30,70,1400,["#cfd6d9","#59666d"],4,"near",-1,-1,-1,"shrimp","縞模様の磯の王者。殻ごとエサを砕く。"),
+F("アオリイカ",["sea"],4,25,50,1250,["#d8e4da","#93b198"],1,"mid",3,-1,-1,"lure","イカの王様。透き通る体が宝石のよう。"),
+F("オイカワ",["river"],1,8,15,30,["#9fd8c9","#5aa88f"],1,"near",-1,-1,-1,"bread","川のきらめき。婚姻色は虹色に輝く。"),
+F("ウグイ",["river"],1,15,35,45,["#b5c4ad","#7d9272"],1,"mid",-1,-1,-1,"bread","渓流の下流に多い元気な魚。"),
+F("アユ",["river"],2,15,30,160,["#a8d8a0","#68a858"],1,"mid",-1,-1,1,"bread","清流の女王。スイカのような香りがする。"),
+F("ヤマメ",["river"],2,15,32,210,["#c9d4b8","#8a9a72"],1,"mid",-1,-1,-1,"worm","パーマークが可愛い渓流魚。"),
+F("ニジマス",["river","pond"],2,20,50,190,["#e8a8b8","#a86a9a"],3,"mid",-1,-1,-1,"lure","虹色の斑点。よく跳ねてよく引く。"),
+F("カジカ",["river"],2,8,18,90,["#a08a6a","#6a5638"],0,"near",-1,-1,-1,"worm","大きな頭の底魚。唐揚げが美味しい。"),
+F("イワナ",["river"],3,20,40,330,["#7a8a6a","#48583a"],2,"mid",-1,-1,-1,"worm","源流の主。白い斑点が星空みたい。"),
+F("アマゴ",["river"],3,15,32,300,["#d8c8a8","#b08a5a"],1,"mid",-1,-1,0,"worm","朱色の斑点が美しい、春の渓流魚。"),
+F("サクラマス",["river"],4,35,65,1100,["#f0c8d0","#c98a9a"],3,"mid",-1,-1,0,"lure","春に川を上る桜色の大物。"),
+F("イトウ",["river"],5,60,140,5200,["#a8b8a0","#687a5f"],4,"mid",-1,-1,3,"lure","幻の巨大魚。日本の川の伝説。"),
+F("フナ",["pond","river"],1,10,35,40,["#c9b98a","#96854f"],0,"any",-1,-1,-1,"bread","池の主。のんびり屋さん。"),
+F("ドジョウ",["pond","river"],1,8,15,30,["#b09a72","#7a6242"],0,"near",-1,-1,-1,"worm","ひげがチャームポイント。泥の中が好き。"),
+F("タナゴ",["pond"],1,4,9,45,["#e8b8c8","#b87a96"],0,"near",-1,-1,0,"bread","小さな宝石。春は婚姻色でピンクに染まる。"),
+F("メダカ",["pond"],1,2,4,20,["#e8d8a0","#b8a058"],0,"near",1,-1,-1,"bread","日本最小クラス。水面をちょこちょこ泳ぐ。"),
+F("コイ",["pond","river"],2,30,90,240,["#d88a5f","#a85a30"],4,"any",-1,-1,-1,"bread","池の王様。力持ちで賢い。"),
+F("ヘラブナ",["pond"],2,25,45,170,["#b8c4c9","#7d929b"],0,"mid",-1,-1,-1,"bread","繊細なアタリを取るのが楽しい釣り魚。"),
+F("ザリガニ",["pond"],2,6,12,60,["#c94f3f","#8f2f24"],0,"near",-1,-1,1,"worm","魚じゃないけど釣れちゃう。はさみ注意。"),
+F("ブラックバス",["pond"],3,25,60,430,["#7a9a5f","#486038"],3,"mid",-1,-1,-1,"lure","ルアーを襲うハンター。引きが強い。"),
+F("ブルーギル",["pond"],1,10,25,55,["#8ab8c9","#4a7a96"],1,"near",-1,-1,1,"worm","夏の池で元気いっぱい。"),
+F("ナマズ",["pond","river"],3,40,90,480,["#6a7a72","#3f4f47"],4,"any",3,-1,-1,"worm","夜行性の大物。地震を予知する…らしい。"),
+F("ライギョ",["pond"],4,50,100,980,["#5f6a52","#37402e"],4,"near",1,-1,1,"lure","水面を割って襲いかかる怪魚。"),
+F("ウナギ",["pond","river"],4,40,100,1350,["#7a7263","#4a4438"],2,"any",3,-1,1,"worm","夜のぬめぬめ大物。体力の源。"),
+F("金色のコイ",["pond"],5,30,80,6000,["#ffd94d","#e0a81e"],4,"any",-1,-1,-1,"bread","幸運の象徴。池に一匹だけいるという噂。"),
+F("キス",["beach"],1,10,25,65,["#e8dcc0","#b8a678"],1,"far",-1,-1,-1,"worm","砂浜遠投の定番。天ぷらの王様。"),
+F("カレイ",["beach"],2,20,45,210,["#b09a78","#7a6242"],0,"far",-1,-1,3,"worm","冬の砂浜の贈り物。煮付けが美味。"),
+F("イシガレイ",["beach"],2,20,40,170,["#a89878","#6f6248"],0,"far",-1,-1,-1,"worm","石のようなゴツゴツ模様。"),
+F("マゴチ",["beach"],3,30,60,390,["#a89a72","#6f6242"],4,"far",1,-1,1,"live","砂底の伏兵。夏が旬の高級魚。"),
+F("コウイカ",["beach"],3,15,30,260,["#c9b8a0","#8f7a5f"],1,"far",2,-1,-1,"lure","夕方の砂浜に現れる。"),
+F("マアナゴ",["beach"],3,40,90,350,["#8a7a63","#574a38"],2,"far",3,-1,-1,"worm","夜の砂浜の長い魚。天ぷら最高。"),
+F("ハモ",["beach"],3,60,120,560,["#9a8a72","#5f5340"],2,"far",3,-1,1,"live","骨切りの名魚。鋭い歯に注意。"),
+F("アカエイ",["beach"],3,40,90,300,["#a87a5f","#6f4a30"],4,"far",-1,-1,-1,"shrimp","平たい大きな体。毒針に触らないで。"),
+F("ホウボウ",["beach"],3,25,45,470,["#e08a6a","#b85a3a"],0,"far",-1,-1,-1,"shrimp","胸ビレが蝶のように美しい。鳴く魚。"),
+F("タチウオ",["beach","boat"],4,70,120,880,["#dfe9ee","#9db4bf"],1,"far",3,-1,-1,"lure","銀色の刀。夜の海に浮かぶ剣士。"),
+F("ドチザメ",["beach"],4,60,130,760,["#9aa7ad","#5f6e76"],4,"far",3,-1,-1,"live","おとなしいサメ。でも引きは本物。"),
+F("ブリ",["boat"],3,50,100,820,["#7ab8c9","#3f7a96"],3,"mid",-1,-1,3,"lure","出世魚の最終形態クラス。脂がのって美味。"),
+F("カツオ",["boat"],3,40,80,590,["#5f8aa8","#33506b"],1,"mid",-1,-1,-1,"lure","一本釣りの主役。足が速いので鮮度勝負。"),
+F("サワラ",["boat"],3,50,100,640,["#a9c3cf","#5f8296"],1,"mid",-1,-1,0,"lure","春を告げる魚。鋭い歯で糸を切ることも。"),
+F("ホッケ",["boat"],2,25,45,230,["#8a9a8f","#57665d"],1,"mid",-1,-1,3,"shrimp","北の海の味覚王。群れで釣れる。"),
+F("タラ",["boat"],3,50,110,540,["#c9c2b0","#8f8872"],4,"far",-1,-1,3,"shrimp","冬の深場の大物。鍋に最高。"),
+F("カンパチ",["boat"],4,50,120,1450,["#8fb8a8","#527a68"],3,"mid",-1,-1,1,"live","ブリ御三家最強クラスの引き。"),
+F("マハタ",["boat"],4,40,100,1680,["#a88a72","#6f5638"],4,"far",-1,-1,-1,"live","高級根魚の王。なかなか姿を見せない。"),
+F("アカムツ",["boat"],4,25,45,1520,["#e87a7a","#b83f3f"],0,"far",3,-1,-1,"shrimp","ノドグロ。深海の赤い宝石。"),
+F("キンメダイ",["deep","boat"],4,25,45,1180,["#f0564a","#b82e24"],0,"far",3,-1,-1,"shrimp","金色の目が光る深海魚。"),
+F("キハダマグロ",["boat"],4,80,180,2600,["#f0d060","#3f6b9a"],3,"mid",-1,-1,1,"lure","黄色いヒレの高速ランナー。"),
+F("メカジキ",["boat"],5,150,300,8800,["#7a8a9e","#45536b"],4,"mid",1,-1,-1,"live","海の剣士。ビルフィッシュの頂点。"),
+F("マンボウ",["boat"],5,100,250,3000,["#c9d4d8","#8fa0a8"],0,"mid",1,-1,1,"any","のんびり漂う巨大魚。釣れたら奇跡。"),
+F("リュウグウノツカイ",["deep"],5,200,500,9900,["#e8eef2","#b83f5f"],2,"far",3,-1,-1,"any","深海の使者。地震の前触れという伝説も。"),
+F("チョウチンアンコウ",["deep"],4,15,40,1300,["#5f5a72","#37334a"],0,"far",3,-1,-1,"any","光る提灯で獲物を誘う深海の狩人。"),
+F("シーラカンス",["deep"],5,120,200,12000,["#6a7a8f","#3a485e"],4,"far",3,-1,-1,"any","生きた化石。4億年泳ぎ続けている。"),
+F("ダイオウイカ",["deep"],5,300,800,15000,["#c96a7a","#8f3049"],4,"far",3,-1,-1,"any","深海の巨人。伝説のクラーケンの正体？"),
+F("銀ウナギ",["river"],4,50,110,1500,["#b9c0c4","#78828a"],2,"any",3,-1,2,"worm","秋に海へ旅立つ銀色のウナギ。"),
+F("金バス",["pond"],5,30,55,4500,["#f0c94d","#c9930a"],3,"mid",-1,-1,1,"lure","金色に輝く突然変異のバス。王者の風格。"),
+F("サケ",["river","sea"],3,50,90,610,["#b9c9c4","#6a8a80"],3,"mid",-1,-1,2,"lure","秋に生まれた川へ帰る旅人。"),
+F("虹金マス",["river"],5,25,50,4200,["#ffd94d","#e08ab8"],3,"mid",-1,-1,0,"lure","虹と金が混ざった幻のマス。春だけの姿。"),
+F("フグ",["sea","beach"],2,15,35,150,["#c9d4a0","#8a9a5f"],0,"near",-1,-1,3,"shrimp","膨らむのが可愛い。食べるのは専門家に任せよう。"),
+F("カワハギ",["sea"],2,15,30,280,["#d8c8a8","#a8906a"],0,"near",-1,-1,2,"shrimp","皮がペリッと剥ける。肝が絶品。"),
+F("グレ",["sea"],3,25,50,390,["#8a979e","#57666e"],2,"near",-1,2,-1,"shrimp","雨の日に元気になる磯魚。"),
+F("金アジ",["sea"],5,15,28,3800,["#ffd94d","#d9a521"],1,"any",-1,-1,1,"shrimp","群れに一匹だけ混ざる黄金のアジ。"),
+F("黒ダイ",["sea"],5,30,60,5500,["#4a4a55","#23232e"],4,"mid",3,-1,-1,"live","漆黒のマダイ。釣り人の間で都市伝説化している。"),
+F("ヘダイ",["sea"],2,20,40,200,["#d8d3c0","#a39a7d"],0,"near",-1,1,-1,"shrimp","曇りの日に釣れやすい銀色の魚。"),
+F("カエルアンコウ",["sea"],4,5,15,900,["#f0a03f","#c9741e"],0,"near",-1,1,-1,"any","歩く魚。エスカを振って獲物を誘う。"),
+F("ワカサギ",["pond","river"],1,5,13,35,["#dfe9ee","#a9bcc4"],0,"near",-1,-1,3,"worm","冬の小さな恵み。群れで釣れる。"),
+F("オヤニラミ",["river"],4,10,25,700,["#8a7ab8","#574a8f"],2,"near",-1,-1,1,"lure","渓流の秘宝。美しい模様の小型怪魚。"),
+F("ムツゴロウ",["sea"],2,10,20,120,["#7ab8d8","#3f7ab8"],3,"near",1,1,-1,"any","干潟で跳ねる、目が飛び出た魚。"),
+F("トビウオ",["boat","beach"],2,20,35,180,["#8fd0e8","#4a90c9"],3,"far",-1,-1,1,"any","海の上を滑空する翼を持った魚。"),
+F("サンマ",["boat"],2,25,40,140,["#a9c3cf","#5f8296"],1,"mid",-1,-1,2,"shrimp","秋の味覚の王様。群れで寄ってくる。"),
+F("イワナ・大和",["river"],5,30,55,4800,["#e8e4d8","#8f8872"],2,"mid",-1,-1,0,"worm","幻の大和イワナ。源流の奥に棲むという。"),
+];
+FISH.forEach((f,i)=>f.id=i);
+const RODS=[
+ {n:"たけざお",pr:0,pow:1,line:14,ds:"最初の一本。素朴で丈夫。"},
+ {n:"グラス竿",pr:350,pow:1.5,line:20,ds:"しなやかで扱いやすい入門竿。"},
+ {n:"カーボン竿",pr:1300,pow:2.1,line:27,ds:"軽くて感度抜群。中級者の相棒。"},
+ {n:"名人の竿",pr:4200,pow:2.9,line:35,ds:"島の名人が愛用した銘竿。"},
+ {n:"龍神の竿",pr:13000,pow:4,line:46,ds:"伝説の大物にも負けない最強の竿。"},
+];
+const BAITS=[
+ {id:"bread",n:"パン粉",pr:0,ds:"無料で無限。基本のエサ。"},
+ {id:"shrimp",n:"オキアミ（5個）",pr:60,one:14,ds:"海の魚に人気。"},
+ {id:"worm",n:"ミミズ（5個）",pr:60,one:14,ds:"川・池の魚に人気。"},
+ {id:"lure",n:"ルアー（5個）",pr:130,one:30,ds:"獰猛な魚が襲いかかる。"},
+ {id:"live",n:"生きエサ（5個）",pr:220,one:50,ds:"大物狙いの切り札。"},
+ {id:"any",n:"まほうエサ（3個）",pr:300,one:110,ds:"なんでも寄ってくる不思議なエサ。"},
+];
+const FOODS=[
+ {n:"おにぎり定食",pr:120,buff:"bite",ds:"アタリが早くなる（今日中）"},
+ {n:"海鮮丼",pr:300,buff:"rare",ds:"レアな魚が寄りやすい（今日中）"},
+ {n:"名物カレー",pr:200,buff:"fight",ds:"ファイトが少し楽になる（今日中）"},
+];
+const CLOTHS=[
+ {n:"ふつうの服",pr:0,c:"#57b7cf",ds:"いつものスタイル。"},
+ {n:"麦わら帽子セット",pr:400,c:"#e8b84b",ds:"夏の釣り人スタイル。"},
+ {n:"漁師の合羽",pr:900,c:"#e56a50",ds:"雨でもへっちゃら。"},
+ {n:"星空パーカー",pr:1600,c:"#5a6ab8",ds:"夜釣りのお供に。"},
+ {n:"黄金の釣り人装束",pr:5000,c:"#f0c94d",ds:"歩くたびに注目される。"},
+];
+const BOATUP={
+ tank:{n:"燃料タンク",lv:["小","中","大","特大"],val:[20,35,55,85],pr:[0,600,1600,4000],ds:"最大燃料が増える"},
+ sonar:{n:"ソナー",lv:["Lv1","Lv2","Lv3","Lv4"],val:[1,2,3,4],pr:[0,800,2200,5200],ds:"魚影を探せる範囲が広がる"},
+};
+const WELLUP=[{cap:10,pr:0},{cap:18,pr:700},{cap:28,pr:2000},{cap:45,pr:5000}];
+const TITLES=[[1,"かけだし釣り人"],[3,"島の釣り好き"],[5,"一人前の釣り師"],[8,"魚に好かれる人"],[12,"海の語り部"],[16,"伝説の釣り人"],[22,"つり島の主"],[30,"漁神"]];
+const NPCS=[
+ {id:"sora",n:"ソラ",ic:"👧",lines:["今日の海、キラキラしてるね！","大物釣れたら見せてね！","夕方の空が一番好きなんだ。"],fest:"お祭りだー！屋台の焼きそば食べた？"},
+ {id:"gen",n:"ゲンじい",ic:"👴",lines:["わしはこの島で60年釣っとる。","夜の防波堤には黒いタイがおる…らしいぞ。","雨の日はグレが元気じゃ。"],fest:"祭りの日は若返る気がするわい。"},
+ {id:"mio",n:"ミオ",ic:"👩‍🍳",lines:["食堂の海鮮丼、食べてって！","新鮮な魚が入ると店が賑わうの。","ごはんを食べると釣りの調子も上がるよ。"],fest:"今日は全品2割引！祭りバンザイ！"},
+ {id:"kai",n:"カイ",ic:"👦",lines:["ぼく船長になるのが夢！","ソナーで魚影を見つけるのが得意だよ。","沖にはマンボウがいるって本当？"],fest:"お祭りの太鼓、叩いてみたいな。"},
+ {id:"hana",n:"ハナ",ic:"👵",lines:["服屋のハナよ。おしゃれは人生を豊かにするわ。","池の金色のコイは幸運の印よ。","貝殻を集めるのが日課なの。"],fest:"祭りの浴衣、素敵でしょ？"},
+];
+
+/* ================= STATE ================= */
+const SAVE_KEY="fishingIslandsSaveV1";
+let S;
+function defSave(){return{
+ coins:150, xp:0, lv:1, day:1, timeMin:8*60, weather:0, weatherSeed:1,
+ rod:0, rodsOwned:[0], baitInv:{bread:Infinity,shrimp:0,worm:0,lure:0,live:0,any:0}, bait:"bread",
+ dex:{}, well:[], wellLv:0, tank:[],
+ boat:{tank:0,sonar:0}, fuel:20, cloth:0, clothOwned:[0],
+ friends:{}, talkedDay:{}, buff:null, buffDay:0,
+ quest:null, questDay:0, npcQuest:null,
+ totalCatch:0, totalSell:0, biggest:0, contestBest:0, contestDay:0,
+ pickupsDay:0, shells:0, trash:0, guideSeen:false, muted:false,
+ px:13, py:11, sharedCatch:0,
+};}
+function load(){ try{ const j=localStorage.getItem(SAVE_KEY); if(j){ S=Object.assign(defSave(),JSON.parse(j)); if(S.baitInv) S.baitInv.bread=Infinity; return; } }catch(e){} S=defSave(); }
+function save(){ try{ const c=Object.assign({},S); localStorage.setItem(SAVE_KEY,JSON.stringify(c)); }catch(e){} }
+load();
+/* helpers */
+const $=id=>document.getElementById(id);
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const irnd=(a,b)=>Math.floor(rnd(a,b+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function toast(msg,ms){ const t=$("toast"); t.textContent=msg; t.classList.add("on"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("on"),ms||2400); }
+let confirmCb=null;
+function askConfirm(title,text,cb){ $("confirmTitle").textContent=title; $("confirmText").textContent=text; confirmCb=cb; $("panelConfirm").classList.add("on"); }
+$("btnConfirmYes").onclick=()=>{ $("panelConfirm").classList.remove("on"); if(confirmCb)confirmCb(); };
+$("btnConfirmNo").onclick=()=>{ $("panelConfirm").classList.remove("on"); confirmCb=null; };
+function seasonOf(day){ return Math.floor((day-1)/5)%4; }
+function timeIdx(){ const h=S.timeMin/60; return h<10?0:h<16?1:h<19?2:3; }
+function isFestival(){ return S.day%7===0; }
+function isContest(){ return S.day%3===0; }
+function fmtClock(){ const h=Math.floor(S.timeMin/60),m=Math.floor(S.timeMin%60); return TIMES[timeIdx()].ic+" "+h+":"+String(m).padStart(2,"0"); }
+function addCoins(n){ S.coins+=n; refreshHud(); }
+function addXp(n){ S.xp+=n; let need=S.lv*60; while(S.xp>=need){ S.xp-=need; S.lv++; need=S.lv*60; toast("⭐ レベルアップ！ Lv."+S.lv+"「"+titleName()+"」"); se("level"); } }
+function titleName(){ let t=TITLES[0][1]; for(const [lv,n] of TITLES) if(S.lv>=lv) t=n; return t; }
+function wellCap(){ return WELLUP[S.wellLv].cap; }
+function sellPrice(f,size){ return Math.max(1,Math.round(f.pr*(0.65+0.7*(size/f.mx)))); }
+/* ================= AUDIO ================= */
+let AC=null, musicTimer=null, musicStep=0, curScale=null;
+function ac(){ if(!AC){ try{ AC=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } if(AC&&AC.state==="suspended")AC.resume(); return AC; }
+function tone(fr,dur,type,vol,when,slide){ if(S.muted)return; const a=ac(); if(!a)return; const t=a.currentTime+(when||0);
+ const o=a.createOscillator(),g=a.createGain(); o.type=type||"sine"; o.frequency.setValueAtTime(fr,t);
+ if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+dur);
+ g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(vol||0.12,t+0.02); g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+ o.connect(g).connect(a.destination); o.start(t); o.stop(t+dur+0.05); }
+function se(name){ if(S.muted)return;
+ if(name==="cast"){ tone(500,.25,"sine",.08,0,1200); }
+ else if(name==="splash"){ tone(300,.2,"triangle",.1,0,120); tone(700,.12,"sine",.05,.03,300); }
+ else if(name==="bite"){ tone(880,.12,"square",.1); tone(1174,.16,"square",.1,.1); }
+ else if(name==="hook"){ tone(220,.15,"sawtooth",.1,0,440); }
+ else if(name==="reel"){ tone(rnd(600,900),.05,"triangle",.03); }
+ else if(name==="catch"){ [523,659,784,1046].forEach((f,i)=>tone(f,.22,"triangle",.11,i*.09)); }
+ else if(name==="rare"){ [659,784,988,1318,1568].forEach((f,i)=>tone(f,.3,"triangle",.11,i*.1)); }
+ else if(name==="fail"){ tone(300,.3,"sine",.09,0,140); }
+ else if(name==="coin"){ tone(1318,.1,"square",.07); tone(1760,.18,"square",.07,.07); }
+ else if(name==="buy"){ tone(784,.12,"triangle",.1); tone(1046,.18,"triangle",.1,.09); }
+ else if(name==="level"){ [523,659,784,1046,1318].forEach((f,i)=>tone(f,.25,"triangle",.1,i*.08)); }
+ else if(name==="step"){ tone(rnd(200,260),.05,"sine",.02); }
+ else if(name==="pick"){ tone(988,.1,"triangle",.08); tone(1318,.14,"triangle",.08,.06); }
+ else if(name==="pop"){ tone(660,.08,"sine",.09,0,990); }
+}
+const SCALES={sea:[262,294,330,392,440,523],river:[294,330,370,440,494,587],pond:[262,330,392,440,523,659],beach:[262,294,349,392,440,523],boat:[247,294,330,370,440,494],deep:[196,220,262,294,330,392],world:[262,294,330,349,392,440]};
+function startMusic(spot){ stopMusic(); curScale=SCALES[spot]||SCALES.world; musicStep=0;
+ musicTimer=setInterval(()=>{ if(S.muted||!curScale)return; const a=ac(); if(!a)return;
+  if(musicStep%2===0){ const n=pick(curScale); tone(n,1.6,"sine",.035); tone(n*2,1.2,"sine",.012); }
+  if(musicStep%8===4){ tone(curScale[0]/2,2.4,"triangle",.03); }
+  musicStep++; },620); }
+function stopMusic(){ if(musicTimer){clearInterval(musicTimer);musicTimer=null;} }
+/* ================= FISH SVG ================= */
+function fishSVG(f,lock){
+ const c1=lock?"#888":f.c[0], c2=lock?"#666":f.c[1];
+ const stripe=(f.id%3===0)?`<path d="M38 8 q4 16 0 32" stroke="${c2}" stroke-width="5" fill="none" opacity=".55"/><path d="M52 6 q4 18 0 36" stroke="${c2}" stroke-width="5" fill="none" opacity=".4"/>`:"";
+ const spot=(f.id%4===1)?`<circle cx="42" cy="18" r="3.4" fill="${c2}" opacity=".6"/><circle cx="56" cy="26" r="2.6" fill="${c2}" opacity=".6"/><circle cx="34" cy="28" r="2.4" fill="${c2}" opacity=".6"/>`:"";
+ return `<svg viewBox="0 0 100 48"><path d="M78 24 L97 8 Q100 24 97 40 Z" fill="${c2}"/><path d="M45 6 Q55 -2 64 5 Q54 8 45 6Z" fill="${c2}"/><ellipse cx="42" cy="24" rx="38" ry="17" fill="${c1}"/>${stripe}${spot}<circle cx="18" cy="20" r="4.6" fill="#fff"/><circle cx="19" cy="20" r="2.6" fill="#23404d"/><path d="M6 27 q5 3 9 0" stroke="#23404d" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M40 36 q6 6 14 2 q-8 2 -14 -2Z" fill="${c2}" opacity=".8"/></svg>`;
+}
+function hintOf(f){
+ const sp=f.sp.map(s=>SPOTS[s].n).join("・");
+ let h=sp+"で釣れる。";
+ if(f.tm>=0)h+=TIMES[f.tm].n+"が狙い目。";
+ if(f.wx>=0)h+=WEATHERS[f.wx].n+"の日によく出る。";
+ if(f.sn>=0)h+=SEASONS[f.sn].n+"限定。";
+ if(f.zn==="far")h+="遠投で届く場所にいる。";
+ if(f.zn==="near")h+="足元の近くにいる。";
+ const b=BAITS.find(x=>x.id===f.bt); if(b&&f.bt!=="bread")h+=b.n.split("（")[0]+"が好物。";
+ return h;
+}
+/* ================= SCREENS ================= */
+let curScreen="title";
+function show(id){ document.querySelectorAll(".screen").forEach(s=>s.classList.remove("on")); $(id).classList.add("on");
+ curScreen=id.replace("scr-",""); window.scrollTo(0,0); }
+function openPanel(id){ $(id).classList.add("on"); }
+function closePanels(){ document.querySelectorAll(".panel").forEach(p=>p.classList.remove("on")); }
+document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>{ closePanels(); se("pop"); }));
+/* ================= HUD ================= */
+function refreshHud(){
+ $("hudCoins").textContent=S.coins; $("fishCoins").textContent=S.coins; $("boatCoins").textContent=S.coins; $("shopCoins").textContent=S.coins;
+ const sn=SEASONS[seasonOf(S.day)];
+ $("hudDate").textContent=sn.ic+" "+S.day+"日目"+(isFestival()?" 🎪祭":isContest()?" 🏆大会":"");
+ $("hudClock").textContent=fmtClock()+" "+WEATHERS[S.weather].ic;
+ $("fishClock").textContent=fmtClock()+" "+WEATHERS[S.weather].ic+WEATHERS[S.weather].n;
+ $("fishWell").textContent=S.well.length+"/"+wellCap();
+ $("boatFuel").textContent=S.fuel+"/"+BOATUP.tank.val[S.boat.tank];
+ updateQuestUI();
+}
+function updateQuestUI(){
+ ensureQuest();
+ const q=S.quest; if(!q)return;
+ const f=FISH[q.fish];
+ $("questText").textContent=(isContest()?"🏆 釣り大会の日！大物を釣ろう（お題は通常通り）／ ":"")+f.n+" を "+q.need+" 匹釣る（報酬 "+q.reward+"🪙）";
+ $("questProg").textContent=Math.min(q.got,q.need)+"/"+q.need;
+}
+function ensureQuest(){
+ const key=S.day;
+ if(S.questDay!==key||!S.quest){
+  const pool=FISH.filter(f=>f.r<=3&&(f.sn===-1||f.sn===seasonOf(key))&&f.sp.some(s=>["sea","river","pond","beach"].includes(s))); const f=pick(pool);
+  S.quest={fish:f.id,need:3,got:0,reward:250+f.r*120,claimed:false}; S.questDay=key;
+ }
+}
+/* weather roll: changes when time phase changes */
+let lastPhase=timeIdx();
+function tickClock(minutes){
+ S.timeMin+=minutes;
+ if(S.timeMin>=24*60){ S.timeMin-=24*60; advanceDay(false); }
+ const ph=timeIdx();
+ if(ph!==lastPhase){ lastPhase=ph;
+   if(Math.random()<0.45){ S.weather=irnd(0,2); }
+   refreshHud();
+ }
+}
+/* ================= WORLD MAP ================= */
+/* tile: 0 grass 1 sand 2 sea 3 river 4 pond 5 path 6 woodfloor */
+const W=22,H=17,TILE=34;
+const MAP=[];
+(function buildMap(){
+ for(let y=0;y<H;y++){ MAP.push([]); for(let x=0;x<W;x++){
+   let t=0;
+   if(y>=13) t=2;                       /* sea bottom */
+   if(y===12) t=1;                      /* beach */
+   if(x>=19&&y>=4) t=2;                 /* sea right (breakwater side) */
+   if(x===18&&y>=4) t=5;
+   if(x>=8&&x<=9&&y>=1&&y<=8) t=3;      /* river */
+   if(x>=3&&x<=5&&y>=3&&y<=5) t=4;      /* pond */
+   if(y===9) t=5;                       /* main path */
+   if(x===13&&y>=6&&y<=9) t=5;
+   MAP[y].push(t);
+ }}
+})();
+/* buildings: x,y,w,h,type,name,icon,color */
+const BUILDINGS=[
+ {x:2,y:7,w:3,h:2,type:"home",n:"マイホーム",ic:"🏠",c:"#e88a6a"},
+ {x:6,y:7,w:2,h:2,type:"tackle",n:"釣具屋",ic:"🎣",c:"#57b7cf"},
+ {x:11,y:7,w:2,h:2,type:"fishshop",n:"魚屋",ic:"🐟",c:"#43c465"},
+ {x:15,y:7,w:2,h:2,type:"cloth",n:"服屋",ic:"👕",c:"#e8a0bf"},
+ {x:11,y:10,w:2,h:2,type:"food",n:"食堂",ic:"🍚",c:"#f0a03f"},
+ {x:19,y:1,w:3,h:2,type:"port",n:"港",ic:"⚓",c:"#8a9aad"},
+];
+const TREES=[[1,1],[6,1],[12,2],[16,1],[2,10],[7,11],[14,11],[5,6],[16,5],[1,5],[20,10],[13,4],[6,10]];
+const BENCHES=[[10,10],[4,11]];
+const HIDDEN={x:0,y:0}; /* treasure corner NW */
+let pickups=[]; /* {x,y,kind:'shell'|'wood'|'trash'|'chest'} */
+function spawnPickups(){
+ pickups=[];
+ const beachSpots=[[3,12],[7,12],[11,12],[15,12],[18,11],[5,12]];
+ beachSpots.forEach(([x,y])=>{ if(Math.random()<0.7)pickups.push({x,y,kind:Math.random()<0.6?"shell":"wood"}); });
+ [[7,5],[10,3],[4,4],[18,8],[12,12]].forEach(([x,y])=>{ if(Math.random()<0.5)pickups.push({x,y,kind:"trash"}); });
+ if(Math.random()<0.55)pickups.push({x:HIDDEN.x,y:HIDDEN.y,kind:"chest"});
+}
+spawnPickups();
+/* NPC runtime positions */
+const npcRt=NPCS.map((n,i)=>({def:n,x:[7,17,12,20,14][i],y:[11,8,8,3,8][i],tx:0,ty:0,wt:rnd(0,3)}));
+npcRt.forEach(n=>{n.tx=n.x;n.ty=n.y;});
+const player={x:S.px||15,y:Sy(S.py),dir:"down",moving:false};
+function Sy(v){ return (v===undefined||v===null)?16:v; }
+player.y=(S.py===undefined?11:S.py);
+
+/* post-build road network + parking */
+for(let x=0;x<W;x++) MAP[9][x]=5;
+for(let y=3;y<=11;y++) MAP[y][18]=5;
+for(let y=9;y<=11;y++) MAP[y][4]=5;
+for(let x=8;x<=12;x++) MAP[11][x]=5;
+const PARKINGS=[{x:3,y:9,n:"自宅前"},{x:18,y:4,n:"港の駐車場"},{x:10,y:11,n:"砂浜の駐車場"}];
+/* partner house (online friend / guest house) */
+BUILDINGS.push({x:15,y:10,w:3,h:2,type:"homeP",n:"ともだちの家",ic:"🏡",c:"#e8a0bf"});
+/* car state */
+if(S.carX===undefined){ S.carX=3; S.carY=9; S.inCar=false; S.playerName=S.playerName||"つりびと"; S.houseColor=S.houseColor||"#e88a6a";}
+const car={x:S.carX,y:S.carY,dir:"left"};
+/* ================= WORLD RENDER ================= */
+const cv=$("worldCanvas"), ctx=cv.getContext("2d");
+let camX=0,camY=0, worldRunning=false, keys={}, dpadHeld=null, lastStepSnd=0;
+function sizeCanvas(){ const r=$("worldWrap").getBoundingClientRect(); const dpr=Math.min(2,window.devicePixelRatio||1);
+cv.width=r.width*dpr; cv.height=r.height*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); cv._w=r.width; cv._h=r.height;}
+window.addEventListener("resize",()=>{ if(curScreen==="world")sizeCanvas();});
+function tileAt(x,y){ if(x<0||y<0||x>=W||y>=H)return 2; return MAP[Math.floor(y)][Math.floor(x)];}
+function buildingAt(x,y){ return BUILDINGS.find(b=>x>=b.x&&x<b.x+b.w&&y>=b.y&&y<b.y+b.h);}
+function isTree(x,y){ return TREES.some(([tx,ty])=>tx===Math.floor(x)&&ty===Math.floor(y));}
+function walkable(x,y,inCarMode){
+const t=tileAt(x,y);
+if(inCarMode){ if(t===5)return true; if(PARKINGS.some(p=>p.x===Math.floor(x)&&p.y===Math.floor(y)))return true; return false;}
+if(t===2||t===3||t===4)return false;
+if(buildingAt(x,y))return false;
+if(isTree(x,y))return false;
+if(x<0.4||y<0.4||x>W-0.4||y>H-0.4)return false;
+return true;
+}
+function drawWorld(ts){
+if(!cv._w)sizeCanvas();
+const vw=cv._w, vh=cv._h;
+const px=(S.inCar?car.x:player.x)*TILE, py=(S.inCar?car.y:player.y)*TILE;
+camX=Math.max(0,Math.min(W*TILE-vw,px-vw/2)); camY=Math.max(0,Math.min(H*TILE-vh,py-vh/2));
+ctx.clearRect(0,0,vw,vh); ctx.save(); ctx.translate(-camX,-camY);
+const season=seasonOf(S.day), phase=timeIdx();
+for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+const t=MAP[y][x], X=x*TILE, Y=y*TILE;
+let col;
+if(t===0)col=season===3?"#cfe4d8":season===2?"#9ccb72":"#a5dd8e";
+else if(t===1)col="#ffe9b0"; else if(t===5)col="#cbb98f";
+else if(t===3)col="#5fc3e8"; else if(t===4)col="#6fd3c9"; else col="#3fb3d4";
+ctx.fillStyle=col; ctx.fillRect(X,Y,TILE,TILE);
+if(t===2||t===3||t===4){ ctx.fillStyle="rgba(255,255,255,.35)"; const off=Math.sin(ts/700+x*1.3+y)*3;
+ctx.fillRect(X+5+off,Y+TILE*0.4,10,2.4); ctx.fillRect(X+18-off,Y+TILE*0.7,8,2.2);}
+if(t===5){ ctx.fillStyle="rgba(255,255,255,.5)"; ctx.fillRect(X+TILE/2-1,Y+4,2,7); ctx.fillRect(X+TILE/2-1,Y+TILE-11,2,7);}
+if(t===0&&(x*7+y*13)%9===0){ ctx.fillStyle="rgba(255,255,255,.5)"; ctx.beginPath(); ctx.arc(X+9,Y+22,2.2,0,7); ctx.fill();}
+}
+/* parking marks */
+PARKINGS.forEach(p=>{ ctx.fillStyle="rgba(255,255,255,.85)"; ctx.font="800 15px sans-serif"; ctx.textAlign="center"; ctx.fillText("P",p.x*TILE+17,p.y*TILE+22);});
+/* pickups */
+pickups.forEach(p=>{ ctx.font="17px serif"; ctx.textAlign="center";
+const bob=Math.sin(ts/400+p.x)*2;
+ctx.fillText(p.kind==="shell"?"🐚":p.kind==="wood"?"🪵":p.kind==="chest"?"🎁":"🗑️",p.x*TILE+17,p.y*TILE+23+bob);});
+/* benches */
+BENCHES.forEach(([x,y])=>{ ctx.font="19px serif"; ctx.textAlign="center"; ctx.fillText("🪑",x*TILE+17,y*TILE+24);});
+/* trees */
+TREES.forEach(([x,y])=>{ ctx.font="27px serif"; ctx.textAlign="center"; ctx.fillText(season===0?"🌸":season===2?"🍁":season===3?"🌲":"🌳",x*TILE+17,y*TILE+26);});
+/* buildings */
+BUILDINGS.forEach(b=>{
+const X=b.x*TILE,Y=b.y*TILE,bw=b.w*TILE,bh=b.h*TILE;
+ctx.fillStyle="rgba(0,0,0,.12)"; rr(X+3,Y+5,bw,bh,9); ctx.fill();
+ctx.fillStyle="#fff6e8"; rr(X,Y,bw,bh,9); ctx.fill();
+const roofC=b.type==="home"?S.houseColor:(b.type==="homeP"?"#7ab8e8":b.c);
+ctx.fillStyle=roofC; rr(X-3,Y-7,bw+6,20,8); ctx.fill();
+ctx.fillStyle="#8a5a2b"; rr(X+bw/2-9,Y+bh-24,18,24,4); ctx.fill();
+ctx.font="21px serif"; ctx.textAlign="center"; ctx.fillText(b.ic,X+bw/2,Y+26);
+ctx.fillStyle="#23404d"; ctx.font="800 11px 'M PLUS Rounded 1c',sans-serif";
+const label=b.type==="home"?(S.playerName||"つりびと")+"の家":b.type==="homeP"?((net.partner&&net.partner.name)||"ともだち")+"の家":b.n;
+const tw=ctx.measureText(label).width+12;
+ctx.fillStyle="rgba(255,255,255,.92)"; rr(X+bw/2-tw/2,Y+bh-40,tw,15,7); ctx.fill();
+ctx.fillStyle="#23404d"; ctx.fillText(label,X+bw/2,Y+bh-28);
+});
+/* NPCs */
+npcRt.forEach(n=>{ drawChar(n.x*TILE+17,n.y*TILE+20,n.def.ic,ts,1);
+ctx.fillStyle="rgba(255,255,255,.9)"; ctx.font="800 10px sans-serif"; ctx.textAlign="center";
+ctx.fillText(n.def.n,n.x*TILE+17,n.y*TILE+2);});
+/* partner (online) */
+if(net.partner&&net.partner.inWorld&&!net.partner.inCar){ drawChar(net.partner.wx*TILE+17,net.partner.wy*TILE+20,"🧑",ts,1);
+ctx.fillStyle="#fff"; ctx.font="800 10px sans-serif"; ctx.textAlign="center"; ctx.fillText(net.partner.name||"相手",net.partner.wx*TILE+17,net.partner.wy*TILE+2);}
+if(net.partner&&net.partner.car){ drawCar(net.partner.car.x*TILE+17,net.partner.car.y*TILE+17,net.partner.car.dir,"#b8c9d4",!!net.partner.inCar);}
+/* car */
+if(!S.inCar) drawCar(car.x*TILE+17,car.y*TILE+17,car.dir,"#9fb6c3");
+/* player */
+if(S.inCar){ drawCar(car.x*TILE+17,car.y*TILE+17,car.dir,"#9fb6c3",true);}
+else drawPlayer(player.x*TILE+17,player.y*TILE+20,ts);
+/* time tint */
+if(phase===2){ ctx.fillStyle="rgba(255,140,60,.13)"; ctx.fillRect(camX,camY,vw,vh);}
+if(phase===3){ ctx.fillStyle="rgba(15,25,80,.28)"; ctx.fillRect(camX,camY,vw,vh);}
+if(S.weather===2){ ctx.strokeStyle="rgba(255,255,255,.5)"; ctx.beginPath();
+for(let i=0;i<26;i++){ const rx=camX+((i*67+ts/6)%vw), ry=camY+((i*41+ts/2.4)%vh); ctx.moveTo(rx,ry); ctx.lineTo(rx-3,ry+11);} ctx.stroke();}
+if(S.weather===1){ ctx.fillStyle="rgba(120,140,160,.10)"; ctx.fillRect(camX,camY,vw,vh);}
+ctx.restore();
+}
+function rr(x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath();}
+function drawChar(x,y,ic,ts,scale){ ctx.font=(24*scale)+"px serif"; ctx.textAlign="center"; const bob=Math.sin(ts/300+x)*1.5; ctx.fillText(ic,x,y+bob);}
+function drawPlayer(x,y,ts){
+const c=CLOTHS[S.cloth].c; const bob=player.moving?Math.abs(Math.sin(ts/90))*2.4:Math.sin(ts/500)*1;
+ctx.fillStyle="rgba(0,0,0,.15)"; ctx.beginPath(); ctx.ellipse(x,y+9,10,3.6,0,0,7); ctx.fill();
+ctx.fillStyle=c; ctx.beginPath(); ctx.arc(x,y-bob,10.5,0,7); ctx.fill();
+ctx.fillStyle="#ffd9b8"; ctx.beginPath(); ctx.arc(x,y-11-bob,7.4,0,7); ctx.fill();
+ctx.fillStyle="#23404d"; ctx.beginPath(); ctx.arc(x-2.6,y-12-bob,1.15,0,7); ctx.arc(x+2.6,y-12-bob,1.15,0,7); ctx.fill();
+ctx.strokeStyle="#23404d"; ctx.lineWidth=1.1; ctx.beginPath(); ctx.arc(x,y-9.6-bob,2.8,0.25,Math.PI-0.25); ctx.stroke();
+}
+function drawCar(x,y,dir,color,withDriver){
+ctx.save(); ctx.translate(x,y);
+if(dir==="up")ctx.rotate(-Math.PI/2); else if(dir==="down")ctx.rotate(Math.PI/2); else if(dir==="right")ctx.rotate(Math.PI);
+ctx.fillStyle="rgba(0,0,0,.18)"; rr(-19,-10,40,22,8); ctx.fill();
+ctx.fillStyle=color||"#9fb6c3"; rr(-19,-11,38,22,8); ctx.fill(); /* hatchback body */
+ctx.fillStyle="#cfe6ef"; rr(-9,-8,15,16,5); ctx.fill(); /* cabin glass */
+ctx.fillStyle="rgba(255,255,255,.65)"; rr(8,-8,6,16,3); ctx.fill(); /* windshield hint */
+ctx.fillStyle="#3a4a55"; rr(-16,-13,8,4,2); ctx.fill(); rr(-16,9,8,4,2); ctx.fill(); rr(9,-13,8,4,2); ctx.fill(); rr(9,9,8,4,2); ctx.fill(); /* wheels */
+if(withDriver){ ctx.fillStyle="#ffd9b8"; ctx.beginPath(); ctx.arc(-2,0,4.4,0,7); ctx.fill();}
+ctx.restore();
+}
+/* ================= WORLD LOOP ================= */
+let lastFrame=0, clockAcc=0;
+function worldLoop(ts){
+if(curScreen!=="world"){ worldRunning=false; return;}
+requestAnimationFrame(worldLoop);
+if(ts-(worldLoop._d||0)<33)return;
+worldLoop._d=ts;
+const dt=Math.min(50,ts-(lastFrame||ts)); lastFrame=ts;
+updateWorld(dt,ts); drawWorld(ts);
+}
+function startWorld(){ if(!worldRunning){ worldRunning=true; lastFrame=0; requestAnimationFrame(worldLoop);} sizeCanvas(); refreshHud(); updateActBtn();}
+function updateWorld(dt,ts){
+/* NPC wander */
+npcRt.forEach(n=>{ n.wt-=dt/1000;
+if(n.wt<=0){ n.wt=rnd(2,6); const dirs=[[1,0],[-1,0],[0,1],[0,-1],[0,0]]; const d=pick(dirs);
+const nx=n.x+d[0],ny=n.y+d[1];
+if(walkable(nx+0.5,ny+0.5,false)&&!buildingAt(nx,ny)) { n.tx=nx; n.ty=ny;}}
+const dx=n.tx-n.x, dy=n.ty-n.y, dist=Math.hypot(dx,dy);
+if(dist>0.02){ const sp=dt/1000*0.9; n.x+=dx/dist*Math.min(dist,sp); n.y+=dy/dist*Math.min(dist,sp);}
+});
+/* partner npc-ish idle handled by net */
+let dx=0,dy=0;
+if(keys.up||dpadHeld==="up")dy=-1; if(keys.down||dpadHeld==="down")dy=1;
+if(keys.left||dpadHeld==="left")dx=-1; if(keys.right||dpadHeld==="right")dx=1;
+const ent=S.inCar?car:player;
+if(dx||dy){
+const len=Math.hypot(dx,dy); dx/=len; dy/=len;
+const speed=(S.inCar?4.6:2.1)*dt/1000;
+const nx=ent.x+dx*speed, ny=ent.y+dy*speed;
+const escB=!S.inCar&&!!buildingAt(ent.x,ent.y);
+const W2=(x,y)=>walkable(x,y,S.inCar)||(escB&&tileAt(x,y)!==2&&tileAt(x,y)!==3&&tileAt(x,y)!==4);
+if(W2(nx+(S.inCar?0.5:0),ny+(S.inCar?0.5:0))){ ent.x=nx; ent.y=ny;}
+else if(W2(ent.x+(S.inCar?0.5:0),ny+(S.inCar?0.5:0))){ ent.y=ny;}
+else if(W2(nx+(S.inCar?0.5:0),ent.y+(S.inCar?0.5:0))){ ent.x=nx;}
+if(dx>0)ent.dir="right"; else if(dx<0)ent.dir="left"; else if(dy>0)ent.dir="down"; else if(dy<0)ent.dir="up";
+if(S.inCar)car.dir=ent.dir;
+player.moving=true;
+if(!S.inCar&&ts-lastStepSnd>330){ lastStepSnd=ts; se("step");}
+if(S.inCar){ S.carX=car.x; S.carY=car.y;}
+else { S.px=player.x; S.py=player.y; checkPickup();}
+netSendPos();
+} else player.moving=false;
+/* clock: 1 game-min per 0.55s real while walking around */
+clockAcc+=dt; if(clockAcc>550){ clockAcc=0; tickClock(1); refreshHud();}
+/* place tag */
+const tag=placeName(); const pt=$("placeTag");
+if(tag!==updateWorld._pt){ updateWorld._pt=tag; if(tag){ pt.style.display=""; pt.textContent=tag;} else pt.style.display="none"; }
+updateActBtn();
+}
+function placeName(){
+const x=Math.floor(player.x),y=Math.floor(player.y);
+const b=BUILDINGS.find(bb=>Math.abs(player.x-(bb.x+bb.w/2))<3&&Math.abs(player.y-(bb.y+bb.h))<2.2);
+if(b)return b.ic+" "+(b.type==="home"?"マイホーム":b.type==="homeP"?"ともだちの家":b.n);
+if(y>=12)return "🏖️ 砂浜";
+if(x>=18)return "🌊 防波堤";
+if(x>=7&&x<=10)return "🏞️ 川辺";
+if(x>=2&&x<=6&&y<=6)return "🪷 池のほとり";
+if(y===11||y===10)return "🌴 南の小道";
+return "🏝️ 島の広場";
+}
+function checkPickup(){
+const px=Math.floor(player.x),py=Math.floor(player.y);
+const i=pickups.findIndex(p=>p.x===px&&p.y===py);
+if(i<0)return; const p=pickups[i]; pickups.splice(i,1); se("pick");
+if(p.kind==="shell"){ S.shells++; toast("🐚 貝殻を拾った！（魚屋で1個15🪙で買い取り）");}
+else if(p.kind==="wood"){ addCoins(20); toast("🪵 流木を拾った！ 20🪙で売れた");}
+else if(p.kind==="trash"){ S.trash++; addCoins(30); toast("🗑️ ゴミ拾い！ 島がきれいに（+30🪙）");}
+else if(p.kind==="chest"){ const g=irnd(150,450); addCoins(g); toast("🎁 宝箱！ "+g+"🪙 入っていた！");}
+save();
+}
+/* context action */
+let actCtx=null;
+function currentAction(){
+if(S.inCar)return{label:"🚗 車を降りる",fn:()=>{ S.inCar=false; player.x=car.x; player.y=car.y+0.9; if(!walkable(player.x,player.y,false)){player.y=car.y-0.9;} toast("車を降りた（"+parkName()+"）"); se("pop"); save();}};
+const px=player.x,py=player.y;
+/* car adjacent */
+if(Math.abs(car.x-px)<1.6&&Math.abs(car.y-py)<1.6)return{label:"🚗 車に乗る",fn:()=>{ S.inCar=true; toast("🚗 ハッチバックに乗った。道路を走れるよ"); se("pop");}};
+/* port door first (boarding the boat) */
+const pb=BUILDINGS.find(bb=>bb.type==="port"&&px>bb.x-0.4&&px<bb.x+bb.w+0.4&&Math.abs(py-(bb.y+bb.h))<1.0);
+if(pb)return{label:pb.ic+" "+pb.n+"に入る",fn:()=>enterBuilding(pb)};
+/* water adjacency (before other doors, so beach fishing works in front of shops) */
+const dirs=[[0,-1],[0,1],[-1,0],[1,0]];
+for(const[dx,dy]of dirs){ const t=tileAt(px+dx,py+dy);
+if(t===2||t===3||t===4){ const spot=spotForTile(px,py,t); return{label:"🎣 ここで釣る（"+SPOTS[spot].n+"）",fn:()=>startFishing(spot)};}}
+/* NPC */
+const npc=npcRt.find(n=>Math.hypot(n.x+0.5-px,n.y+0.5-py)<1.45);
+if(npc)return{label:"💬 "+npc.def.n+"と話す",fn:()=>talkTo(npc)};
+/* building door: stand just below building */
+const b=BUILDINGS.find(bb=>px>bb.x-0.4&&px<bb.x+bb.w+0.4&&Math.abs(py-(bb.y+bb.h))<0.95);
+if(b)return{label:b.ic+" "+(b.type==="home"?"家に入る":b.type==="homeP"?"家を訪問":b.n+"に入る"),fn:()=>enterBuilding(b)};
+/* bench */
+const bench=BENCHES.find(([x,y])=>Math.hypot(x+0.5-px,y+0.5-py)<1.5);
+if(bench)return{label:"🪑 ベンチで休む",fn:restBench};
+return{label:"👋 しらべる",fn:()=>{ toast(pick(["🌴 いい風だ。","🐦 鳥の声が聞こえる。","🌊 波の音が心地いい。","☁️ 雲がゆっくり流れている。"]));}};
+}
+function parkName(){ const p=PARKINGS.find(p=>Math.abs(p.x-car.x)<1.6&&Math.abs(p.y-car.y)<1.6); return p?p.n:"道路";}
+function spotForTile(px,py,t){
+if(t===3)return"river"; if(t===4)return"pond";
+if(t===2){ const onSand=tileAt(px,py)===1; if(onSand)return"beach"; return"sea";}
+return"sea";
+}
+function updateActBtn(){ if(curScreen!=="world")return; const a=currentAction(); actCtx=a; if(updateActBtn._l!==a.label){ updateActBtn._l=a.label; $("btnAct").textContent=a.label; } }
+$("btnAct").addEventListener("click",()=>{ if(actCtx)actCtx.fn();});
+function restBench(){ askConfirm("🪑 ベンチで休む","ベンチでぼーっとすると、次の時間帯まで進むよ。休む？",()=>{
+const targets=[6*60,10*60,16*60,19*60,24*60]; let nt=targets.find(t=>t>S.timeMin); if(nt===undefined)nt=24*60;
+const diff=nt-S.timeMin; S.timeMin+=diff; if(S.timeMin>=24*60){S.timeMin-=24*60; advanceDay(false);}
+lastPhase=timeIdx(); refreshHud(); toast("🪑 ひと休みした（"+fmtClock()+"）"); save();});}
+function talkTo(npc){
+const d=npc.def; const today=S.day;
+let extra="";
+if(S.npcQuest&&S.npcQuest.npc===d.id){
+const q=S.npcQuest; const f=FISH[q.fish];
+const wi=S.well.findIndex(w=>w.fid===q.fish);
+if(wi>=0){ S.well.splice(wi,1); addCoins(q.reward); S.friends[d.id]=(S.friends[d.id]||0)+2;
+toast("🎁 お願い達成！ "+q.reward+"🪙 もらった（仲良し度+2）"); S.npcQuest=null; se("coin"); refreshHud(); save(); showTalk(d.n,"ありがとう！"+f.n+"、ずっと釣りたかったんだ。助かったよ！"); return;}
+extra="\n（お願い中： "+f.n+" を生け簀に入れて持ってきてね）";
+} else if(!S.npcQuest&&Math.random()<0.4){
+const pool=FISH.filter(f=>f.r<=3&&f.sp.some(s=>["sea","river","pond","beach"].includes(s))); const f=pick(pool);
+S.npcQuest={npc:d.id,fish:f.id,reward:200+f.r*150};
+extra="\n"+f.n+"を1匹釣ってきてくれない？お礼に"+S.npcQuest.reward+"🪙あげる！";
+}
+if(S.talkedDay[d.id]!==today){ S.talkedDay[d.id]=today; S.friends[d.id]=(S.friends[d.id]||0)+1;}
+const line=isFestival()?d.fest:pick(d.lines);
+showTalk(d.n,line+extra); save();
+}
+function showTalk(who,txt){ $("talkWho").textContent=who; $("talkTxt").textContent=txt; $("talkBox").style.display="block"; se("pop");}
+$("talkBox").addEventListener("click",()=>{ $("talkBox").style.display="none";});
+function enterBuilding(b){
+if(b.type==="home"){ renderTank(); openPanel("panelHome"); return;}
+if(b.type==="homeP"){ renderPartnerHome(); return;}
+if(b.type==="port"){ askConfirm("⚓ 港","船に乗って沖へ出る？（ガソリン "+S.fuel+"/"+BOATUP.tank.val[S.boat.tank]+"）",()=>{ enterBoat();}); return;}
+if(b.type==="tackle"){ openShop("rod","🎣 釣具屋"); return;}
+if(b.type==="fishshop"){ openPanel("panelWell"); renderWell(); toast("🐟 魚屋「いい魚待ってるよ！」"); return;}
+if(b.type==="cloth"){ openShop("cloth","👕 服屋"); return;}
+if(b.type==="food"){ openShop("food","🍚 食堂"); return;}
+}
+
+/* ================= DAY CYCLE ================= */
+function advanceDay(slept){
+ S.day++; S.buff=null; S.contestBest=0; S.contestDay=S.day;
+ spawnPickups(); ensureQuest();
+ if(isContest())toast("🏆 今日は釣り大会！一番の大物を釣ると賞金！",3200);
+ if(isFestival())toast("🎪 今日は島まつり！お店が全品2割引！",3200);
+ const sn=SEASONS[seasonOf(S.day)];
+ if((S.day-1)%5===0&&S.day>1)toast(sn.ic+" 季節が変わった："+sn.n+"になった！",3200);
+ if(Math.random()<0.5)S.weather=irnd(0,2);
+ save();
+}
+$("btnSleep").addEventListener("click",()=>{
+ /* contest settlement */
+ let msg="";
+ if(isContest()&&S.contestBest>=60){ const prize=500; addCoins(prize); msg="🏆 釣り大会： "+S.contestBest.toFixed(1)+"cmで優勝！賞金"+prize+"🪙\n"; }
+ S.timeMin=7*60; lastPhase=0; advanceDay(true);
+ closePanels(); refreshHud();
+ toast(msg+"🌅 "+S.day+"日目の朝。セーブしたよ！",3400); se("level");
+});
+/* ================= TANK / HOME ================= */
+function renderTank(){
+ const tb=$("tankBody");
+ if(!S.tank.length){ tb.innerHTML='<p class="muted">水槽はからっぽ。釣った魚を飾ってみよう。</p>'; return; }
+ tb.innerHTML=S.tank.map((w,i)=>{ const f=FISH[w.fid]; return `<div class="list-item"><div style="width:74px">${fishSVG(f)}</div><div class="grow"><div class="t">${f.n}</div><div class="d">${w.size.toFixed(1)}cm</div></div></div>`; }).join("");
+}
+$("btnTankEdit").addEventListener("click",()=>{
+ if(!S.well.length&&!S.tank.length){ toast("生け簀に魚がいないよ"); return; }
+ askConfirm("🐠 水槽の入れ替え","水槽の魚を全部生け簀に戻して、今の生け簀から先頭3匹を飾る？",()=>{
+   S.tank.forEach(w=>S.well.push(w)); S.tank=[];
+   S.tank=S.well.splice(0,3); renderTank(); refreshHud(); save(); toast("🐠 水槽を入れ替えた！");
+ });
+});
+function renderPartnerHome(){
+ let el=$("panelPartner");
+ if(!el){ el=document.createElement("div"); el.className="panel"; el.id="panelPartner";
+   el.innerHTML='<div class="sheet"><h2>🏡 <span id="phName">ともだちの家</span><button class="x" id="phClose">✖</button></h2><p class="muted" id="phNote"></p><h3 style="margin:10px 0 6px">🐠 水槽</h3><div id="phTank"></div></div>';
+   document.getElementById("app").appendChild(el);
+   el.querySelector("#phClose").addEventListener("click",()=>el.classList.remove("on"));
+ }
+ const p=net.partner;
+ $("phName").textContent=((p&&p.name)||"ともだち")+"の家";
+ $("phNote").textContent=p?("表札："+(p.name||"ともだち")+"／ 釣果 "+(p.catches||0)+" 匹"):"オンラインで友達が来ると、その人の家になるよ。今は島のゲストハウス。";
+ const tank=(p&&p.tank&&p.tank.length)?p.tank:[];
+ $("phTank").innerHTML=tank.length?tank.map(w=>{ const f=FISH[w.fid]; if(!f)return""; return `<div class="list-item"><div style="width:74px">${fishSVG(f)}</div><div class="grow"><div class="t">${f.n}</div><div class="d">${(+w.size).toFixed(1)}cm</div></div></div>`; }).join(""):'<p class="muted">水槽はからっぽ。</p>';
+ el.classList.add("on");
+}
+/* ================= FISHING ================= */
+let FST=null; /* fishing state */
+let curSpot="sea";
+const SCENE_COL={sea:["#aee6f9","#3fbcd2"],river:["#cdeec9","#4fc3c9"],pond:["#d8efc9","#57bfae"],beach:["#ffeec9","#3fbcd2"],boat:["#aee6f9","#2d9ec4"],deep:["#2a3a6e","#14264d"]};
+function startFishing(spot){
+ curSpot=spot; show("scr-fish"); startMusic(spot==="boat"||spot==="deep"?"boat":spot);
+ $("fishSpotName").textContent=SPOTS[spot].ic+" "+SPOTS[spot].n;
+ const sc=SCENE_COL[spot];
+ $("scene").style.background="linear-gradient(180deg,"+sc[0]+" 0 58%,"+sc[1]+" 58% 100%)";
+ $("water").style.background="linear-gradient(180deg,"+sc[1]+",rgba(0,40,70,.35))";
+ $("rainFx").style.display=S.weather===2?"block":"none";
+ const deco={sea:"🧱🌊",river:"🌲🪨",pond:"🪷🌿",beach:"🐚🏖️",boat:"⛵🌊",deep:"🌌🫧"}[spot];
+ $("decoLayer").innerHTML='<span style="position:absolute;right:8px;top:10px;font-size:30px">'+deco+'</span><span style="position:absolute;left:8px;top:8px;font-size:22px">'+WEATHERS[S.weather].ic+" "+TIMES[timeIdx()].ic+'</span>';
+ $("partnerFig").style.display=(net.partner&&net.partner.spot===spot)?"block":"none";
+ buildGearSelects(); resetCast(); refreshHud();
+ netSendState();
+}
+function buildGearSelects(){
+ $("selRod").innerHTML=RODS.map((r,i)=>S.rodsOwned.includes(i)?`<option value="${i}" ${i===S.rod?"selected":""}>${r.n}（パワー${r.pow}）</option>`:"").join("");
+ $("selBait").innerHTML=BAITS.map(b=>{ const inv=S.baitInv[b.id]; const cnt=b.id==="bread"?"∞":inv; return `<option value="${b.id}" ${b.id===S.bait?"selected":""} ${cnt<=0?"disabled":""}>${b.n}［残${cnt}］</option>`; }).join("");
+}
+$("selRod").addEventListener("change",e=>{ S.rod=+e.target.value; save(); se("pop"); });
+$("selBait").addEventListener("change",e=>{ S.bait=e.target.value; save(); se("pop"); });
+function setStatus(a,b){ $("statusLine").textContent=a; $("subStatus").textContent=b||""; }
+function resetCast(){
+ FST={phase:"ready"};
+ $("btnCast").style.display=""; $("btnHook").style.display="none"; $("btnReel").style.display="none"; $("btnGiveUp").style.display="none";
+ $("castGaugeWrap").style.display="none"; $("fightUi").style.display="none";
+ $("bobber").style.display="none"; $("excl").style.display="none"; $("fishShadow").style.display="none";
+ setStatus("キャストの準備OK！",SPOTS[curSpot].n+"／"+TIMES[timeIdx()].n+"／"+WEATHERS[S.weather].n+(S.buff?"／🍚 食事ボーナス中":""));
+ drawLine(0,0,0,0,true);
+}
+function drawLine(x1,y1,x2,y2,hide){ const l=$("rodLine"); if(hide){l.setAttribute("x1",0);l.setAttribute("y1",0);l.setAttribute("x2",0);l.setAttribute("y2",0);return;}
+ l.setAttribute("x1",x1);l.setAttribute("y1",y1);l.setAttribute("x2",x2);l.setAttribute("y2",y2); }
+/* cast gauge */
+let castAnim=null;
+$("btnCast").addEventListener("click",()=>{
+ if(!FST||FST.phase==="ready"){
+   if(S.bait!=="bread"&&(S.baitInv[S.bait]||0)<=0){ toast("エサが切れた！釣具屋で買おう"); return; }
+   FST={phase:"gauge",v:0,dir:1};
+   $("castGaugeWrap").style.display="block"; $("btnCast").textContent="🎯 止める！";
+   setStatus("ゲージを止めて飛距離を決めよう！","砂浜は遠投が大事！");
+   const step=()=>{ if(!FST||FST.phase!=="gauge")return;
+     FST.v+=FST.dir*2.6; if(FST.v>=100){FST.v=100;FST.dir=-1;} if(FST.v<=0){FST.v=0;FST.dir=1;}
+     $("castFill").style.width=FST.v+"%"; $("castNeedle").style.left=FST.v+"%";
+     $("castDistLabel").textContent=FST.v<35?"手前":FST.v<70?"中ほど":"遠投！";
+     castAnim=requestAnimationFrame(step); };
+   step();
+ } else if(FST.phase==="gauge"){
+   cancelAnimationFrame(castAnim);
+   const v=FST.v; const zone=v<35?"near":v<70?"mid":"far";
+   if(S.bait!=="bread"){ S.baitInv[S.bait]--; }
+   doCast(zone,v);
+ }
+});
+function doCast(zone,power){
+ const fisher=$("fisher"); fisher.classList.remove("cast"); void fisher.offsetWidth; fisher.classList.add("cast");
+ se("cast");
+ const scene=$("scene").getBoundingClientRect();
+ const bx=scene.width*(0.3+power/100*0.6), by=scene.height*0.66;
+ const bob=$("bobber"); bob.style.display="block"; bob.style.left=bx+"px"; bob.style.top=by+"px"; bob.classList.remove("bite");
+ setTimeout(()=>se("splash"),380);
+ FST={phase:"wait",zone,bobX:bx,bobY:by};
+ $("btnCast").style.display="none"; $("btnGiveUp").style.display=""; $("castGaugeWrap").style.display="none";
+ $("btnCast").textContent="🎣 キャスト！";
+ setStatus("アタリを待とう…","ウキが沈んだら「あわせる」！");
+ /* nibbles */
+ const nib=setInterval(()=>{ if(!FST||FST.phase!=="wait"){clearInterval(nib);return;}
+   bob.style.top=(FST.bobY+rnd(-3,4))+"px"; if(Math.random()<0.3){ se("splash"); setStatus("…ツンツンしている？","本アタリを待とう"); } },700);
+ /* choose fish & bite time */
+ const fish=chooseFish(zone);
+ let wait=rnd(2600,7000);
+ if(S.buff==="bite")wait*=0.55;
+ if(curSpot==="pond")wait*=0.8;
+ FST.timer=setTimeout(()=>{
+   if(!FST||FST.phase!=="wait")return;
+   if(!fish){ setStatus("アタリがなかった…","場所やエサを変えてみよう"); setTimeout(resetCast,900); return; }
+   FST.phase="bite"; FST.fish=fish;
+   bob.classList.add("bite"); bob.style.top=(FST.bobY+7)+"px";
+   const ex=$("excl"); ex.style.display="block"; ex.style.left=FST.bobX+"px"; ex.style.top=(FST.bobY-8)+"px";
+   $("scene").classList.remove("shake"); void $("scene").offsetWidth; $("scene").classList.add("shake");
+   if(navigator.vibrate)navigator.vibrate(120);
+   se("bite"); setStatus("‼️ アタリ！","今すぐ あわせる！");
+   $("btnHook").style.display=""; $("btnGiveUp").style.display="none";
+   FST.biteTimer=setTimeout(()=>{ if(FST&&FST.phase==="bite"){ setStatus("逃げられた…","アタリは一瞬！素早く合わせよう"); se("fail"); setTimeout(resetCast,1000);} },950);
+ },wait);
+}
+$("btnGiveUp").addEventListener("click",()=>{ if(FST){clearTimeout(FST.timer);clearTimeout(FST.biteTimer);} resetCast(); });
+$("btnHook").addEventListener("click",()=>{
+ if(!FST||FST.phase!=="bite")return;
+ clearTimeout(FST.biteTimer); se("hook");
+ $("btnHook").style.display="none"; $("excl").style.display="none"; $("bobber").classList.remove("bite");
+ startFight(FST.fish);
+});
+function chooseFish(zone){
+ const ti=timeIdx(), wx=S.weather, sn=seasonOf(S.day);
+ let pool=[];
+ for(const f of FISH){
+   if(!f.sp.includes(curSpot))continue;
+   let w=Math.pow(0.42,f.r-1)*100;
+   if(f.zn!=="any"&&f.zn!==zone)w*=0.16;
+   if(f.tm>=0)w*=(f.tm===ti?2.6:0.24);
+   if(f.wx>=0)w*=(f.wx===wx?2.4:0.3);
+   if(f.sn>=0)w*=(f.sn===sn?3:0.06);
+   if(f.bt!=="bread"&&(S.bait===f.bt||S.bait==="any"))w*=2.3;
+   if(f.bt==="lure"&&S.bait!=="lure"&&S.bait!=="any")w*=0.45;
+   if(S.buff==="rare"&&f.r>=3)w*=1.8;
+   if(curSpot==="boat"||curSpot==="deep"){ /* boat shadows handled by caller boost */ }
+   pool.push([f,w]);
+ }
+ let tot=pool.reduce((a,[,w])=>a+w,0); if(tot<=0)return null;
+ let r=Math.random()*tot;
+ for(const[f,w]of pool){ r-=w; if(r<=0)return f; }
+ return pool[pool.length-1][0];
+}
+/* fight */
+let fightAnim=null, reelHeld=false;
+function startFight(f){
+ const size=Math.min(f.mx,Math.max(f.mn, f.mn+(f.mx-f.mn)*Math.pow(Math.random(),1.4) ));
+ const rod=RODS[S.rod];
+ FST={phase:"fight",fish:f,size,tension:32,prog:0,pull:rnd(6,11)+f.r*2.2+size/f.mx*5,pattern:f.pt,t:0,surge:0,slack:0,over:0,
+   strength:(0.55+f.r*0.16+size/f.mx*0.4)/(rod.pow*0.62)*(S.buff==="fight"?0.85:1)};
+ $("fightUi").style.display="block"; $("btnReel").style.display=""; $("btnGiveUp").style.display="";
+ $("fightName").textContent="何かの引き…！（"+size.toFixed(0)+"cm級？）";
+ setStatus("ファイト！","リールを押したり離したりして緑をキープ");
+ const sh=$("fishShadow"); sh.style.display="block";
+ let last=performance.now();
+ const loop=(now)=>{
+   if(!FST||FST.phase!=="fight")return;
+   const dt=Math.min(0.05,(now-last)/1000); last=now; FST.t+=dt;
+   const f2=FST;
+   /* fish pull patterns */
+   let pull=f2.pull;
+   if(f2.pattern===1)pull*= (Math.sin(f2.t*2.2)>0.4?1.7:0.6);            /* dash */
+   if(f2.pattern===2){ if(Math.random()<dt*0.5)f2.surge=rnd(0.7,1.3); if(f2.surge>0){pull*=2.1;f2.surge-=dt;} } /* surge */
+   if(f2.pattern===3&&Math.random()<dt*0.35){ f2.tension-=14; f2.prog+=2; se("splash"); setStatus("魚が跳ねた！",""); } /* jump */
+   if(f2.pattern===4)pull*=1.25;                                          /* heavy */
+   f2.tension+=pull*dt*f2.strength*1.55;
+   if(reelHeld){ f2.tension+=13.5*dt*2.2; f2.prog+=dt*9.5*RODS[S.rod].pow*(f2.tension>18?1:0.35); if(Math.random()<dt*8)se("reel"); }
+   else { f2.tension-=17*dt; }
+   f2.prog-=dt*(f2.tension<12?2.2:0.6);
+   f2.tension=Math.max(0,Math.min(118,f2.tension)); f2.prog=Math.max(0,f2.prog);
+   /* shadow pos */
+   sh.style.left=(30+f2.prog*0.55+rnd(-2,2))+"%"; sh.style.top=(66+Math.sin(f2.t*3)*3)+"%";
+   sh.style.fontSize=(26+f2.size/6)+"px";
+   /* gauges */
+   $("tensionFill").style.width=Math.min(100,f2.tension)+"%";
+   $("tensionNeedle").style.left=Math.min(100,f2.tension)+"%";
+   $("progressFill").style.width=Math.min(100,f2.prog)+"%";
+   $("fightPct").textContent=Math.floor(Math.min(100,f2.prog))+"%";
+   /* line from rod to shadow */
+   const sc=$("scene").getBoundingClientRect();
+   drawLine(sc.width*0.12+58,sc.height*0.42,sc.width*(0.3+f2.prog*0.0055),sc.height*0.66);
+   /* danger checks */
+   const lineMax=100+RODS[S.rod].line*0.35;
+   if(f2.tension>lineMax-18){ if(navigator.vibrate&&Math.random()<dt*4)navigator.vibrate(30); }
+   if(f2.tension>=lineMax){ f2.over+=dt; if(f2.over>0.35){ endFight(false,"糸が切れた…！竿のライン性能を上げると切れにくいよ"); return; } } else f2.over=Math.max(0,f2.over-dt*2);
+   if(f2.tension<7){ f2.slack+=dt; if(f2.slack>1.6){ endFight(false,"たるんでバレた…テンションは下げすぎ注意"); return; } } else f2.slack=0;
+   if(f2.prog>=100){ endFight(true); return; }
+   fightAnim=requestAnimationFrame(loop);
+ };
+ fightAnim=requestAnimationFrame(loop);
+}
+function endFight(won,reason){
+ cancelAnimationFrame(fightAnim); reelHeld=false;
+ $("btnReel").style.display="none"; $("btnGiveUp").style.display="none"; $("fightUi").style.display="none"; $("fishShadow").style.display="none"; $("bobber").style.display="none";
+ if(!won){ setStatus(reason||"逃げられた…",""); se("fail"); FST={phase:"ready"}; setTimeout(resetCast,1300); return; }
+ const f=FST.fish,size=FST.size; onCaught(f,size);
+}
+function bindHold(el){
+ const on=e=>{ e.preventDefault(); reelHeld=true; el.classList.add("holding"); };
+ const off=()=>{ reelHeld=false; el.classList.remove("holding"); };
+ el.addEventListener("pointerdown",on); el.addEventListener("pointerup",off); el.addEventListener("pointerleave",off); el.addEventListener("pointercancel",off);
+ el.addEventListener("touchstart",on,{passive:false}); el.addEventListener("touchend",off); el.addEventListener("touchcancel",off);
+ el.addEventListener("mousedown",on); el.addEventListener("mouseup",off);
+}
+bindHold($("btnReel"));
+/* caught */
+let pendingCatch=null;
+function onCaught(f,size){
+ const prev=S.dex[f.id]; const isNew=!prev; const isRec=prev&&size>prev.max;
+ S.dex[f.id]={count:(prev?prev.count:0)+1,max:Math.max(size,prev?prev.max:0)};
+ S.totalCatch++;
+ if(size>S.biggest)S.biggest=size;
+ if(isContest()&&size>S.contestBest)S.contestBest=size;
+ addXp(6+f.r*7);
+ if(S.quest&&!S.quest.claimed&&S.quest.fish===f.id){ S.quest.got=Math.min(S.quest.need,S.quest.got+1); }
+ se(f.r>=4?"rare":"catch");
+ pendingCatch={fid:f.id,size};
+ $("resultTitle").innerHTML=(f.r>=4?"🌟 すごい！大物":"🎉 つれた！")+'<button class="x" data-close-result>✖</button>';
+ bindResultClose();
+ const price=sellPrice(f,size);
+ $("resultBody").innerHTML=fishSVG(f)+`<div style="font-size:22px;font-weight:800;margin-top:4px">${f.n}</div>
+  <div class="muted">${size.toFixed(1)}cm ／ ${RARN[f.r]} ／ 売値 ${price}🪙</div>
+  ${isNew?'<span class="new-badge">✨ 図鑑に新登録！</span>':""}${isRec?'<span class="rec-badge">🏅 サイズ記録更新！</span>':""}
+  <p style="font-weight:600;line-height:1.6">${f.ds}</p>`;
+ openPanel("panelResult");
+ netBroadcastCatch(f,size);
+ refreshHud(); save();
+}
+function bindResultClose(){ const b=document.querySelector("[data-close-result]"); if(b)b.onclick=()=>{ if(pendingCatch)keepCatch(); closePanels(); }; }
+$("btnKeep").addEventListener("click",()=>{ keepCatch(); closePanels(); });
+function keepCatch(){
+ if(!pendingCatch)return;
+ if(S.well.length>=wellCap()){ toast("生け簀がいっぱい！売ってから釣ろう"); const f=FISH[pendingCatch.fid]; addCoins(sellPrice(f,pendingCatch.size)); S.totalSell++; }
+ else S.well.push(pendingCatch);
+ pendingCatch=null; refreshHud(); save();
+}
+$("btnSellOne").addEventListener("click",()=>{ if(!pendingCatch)return; const f=FISH[pendingCatch.fid]; const p=sellPrice(f,pendingCatch.size);
+ addCoins(p); S.totalSell++; toast("💰 "+f.n+" を "+p+"🪙 で売った"); se("coin"); pendingCatch=null; closePanels(); save(); });
+$("btnRelease").addEventListener("click",()=>{ if(!pendingCatch)return; toast("🌊 逃がした。また会おう"); pendingCatch=null; closePanels(); save(); });
+
+/* ================= BOAT ================= */
+const BW=8,BH=6;
+let boat={x:0,y:5,shadows:[],sonarOn:new Set()};
+function enterBoat(){
+ show("scr-boat"); startMusic("boat");
+ boat={x:0,y:5,shadows:[],sonarOn:new Set()};
+ for(let i=0;i<7;i++)boat.shadows.push({x:irnd(1,7),y:irnd(0,4),deep:Math.random()<0.3,t:rnd(4,10)});
+ renderSea(); refreshHud();
+ $("boatStatus").textContent="出航！📡ソナーで魚影を探そう";
+ $("boatInfo").textContent="魚影のマスで釣ると沖の魚／深い場所は深海魚も";
+ netSendState();
+}
+function renderSea(){
+ const g=$("seaGrid"); g.innerHTML="";
+ for(let y=0;y<BH;y++)for(let x=0;x<BW;x++){
+   const c=document.createElement("div"); c.className="sea-cell";
+   if(x===0&&y===5){ c.classList.add("port"); c.textContent="⚓"; }
+   const key=x+","+y;
+   if(boat.sonarOn.has(key))c.classList.add("sonar");
+   const sh=boat.shadows.find(s=>s.x===x&&s.y===y);
+   if(sh&&(boat.sonarOn.has(key)||Math.hypot(sh.x-boat.x,sh.y-boat.y)<=1.2))c.innerHTML='<span class="sh">🐟</span>'+(sh.deep?"<span style='position:absolute;bottom:1px;right:3px;font-size:10px'>🌌</span>":"");
+   if(boat.x===x&&boat.y===y){ c.classList.add("boatc"); c.innerHTML="⛵"+(sh?'<span class="sh">🐟</span>':""); }
+   g.appendChild(c);
+ }
+ const onShadow=boat.shadows.some(s=>s.x===boat.x&&s.y===boat.y);
+ $("btnBoatFish").disabled=!onShadow;
+ $("boatInfo").textContent="⛽ 燃料 "+S.fuel+" ／ ソナー範囲 "+BOATUP.sonar.val[S.boat.sonar]+" ／ 魚影 "+boat.shadows.length+" 件"+(onShadow?" ／ 🐟 魚影の真上！釣れる！":"");
+}
+function boatMove(dx,dy){
+ const nx=boat.x+dx,ny=boat.y+dy;
+ if(nx<0||ny<0||nx>=BW||ny>=BH)return;
+ if(S.fuel<=0){ toast("⛽ ガソリン切れ！港で給油しよう"); se("fail"); return; }
+ S.fuel--; boat.x=nx; boat.y=ny; se("splash");
+ boat.shadows.forEach(s=>{ s.t-=1; if(s.t<=0){ s.x=Math.max(0,Math.min(BW-1,s.x+irnd(-1,1))); s.y=Math.max(0,Math.min(BH-1,s.y+irnd(-1,1))); s.t=rnd(4,10);} });
+ if(Math.random()<0.2)boat.sonarOn.clear();
+ if(boat.x===0&&boat.y===5)$("boatStatus").textContent="港に着いた。給油や帰港ができるよ";
+ else $("boatStatus").textContent="航行中…";
+ renderSea(); refreshHud(); save(); netSendPos();
+}
+$("mvN").onclick=()=>boatMove(0,-1); $("mvS").onclick=()=>boatMove(0,1); $("mvW").onclick=()=>boatMove(-1,0); $("mvE").onclick=()=>boatMove(1,0);
+$("btnSonar").addEventListener("click",()=>{
+ const r=BOATUP.sonar.val[S.boat.sonar]; boat.sonarOn.clear();
+ for(let y=0;y<BH;y++)for(let x=0;x<BW;x++)if(Math.hypot(x-boat.x,y-boat.y)<=r)boat.sonarOn.add(x+","+y);
+ se("bite"); const found=boat.shadows.filter(s=>boat.sonarOn.has(s.x+","+s.y)).length;
+ toast("📡 ソナー！魚影 "+found+" 件を発見"); renderSea();
+});
+$("btnRefuel").addEventListener("click",()=>{
+ if(!(boat.x===0&&boat.y===5)){ toast("給油は港（⚓のマス）で！"); return; }
+ const max=BOATUP.tank.val[S.boat.tank]; const need=max-S.fuel; if(need<=0){ toast("満タンだよ"); return; }
+ const cost=need*4;
+ askConfirm("⛽ 給油","ガソリン "+need+" を "+cost+"🪙 で満タンにする？",()=>{ if(S.coins<cost){toast("コインが足りない…");return;} addCoins(-cost); S.fuel=max; se("buy"); renderSea(); refreshHud(); save(); });
+});
+$("btnBoatFish").addEventListener("click",()=>{
+ const sh=boat.shadows.find(s=>s.x===boat.x&&s.y===boat.y); if(!sh)return;
+ boat.shadows.splice(boat.shadows.indexOf(sh),1);
+ startFishing(sh.deep?"deep":"boat");
+});
+$("btnBoatHome").addEventListener("click",()=>{ askConfirm("⚓ 帰港","港に戻る？（船は港に停泊します）",()=>{ goWorld(); }); });
+$("btnBoatShop").addEventListener("click",()=>openShop("boat","🔧 船の強化"));
+/* ================= DEX ================= */
+let dexFilter="all";
+function renderDex(){
+ const got=Object.keys(S.dex).length;
+ $("dexRate").textContent=got+"/"+FISH.length+"（"+Math.floor(got/FISH.length*100)+"%）";
+ $("dexBar").style.width=(got/FISH.length*100)+"%";
+ const tabs=[["all","全部"],["sea","海"],["river","川"],["pond","池"],["beach","砂浜"],["boat","沖"],["deep","深海"]];
+ $("dexTabs").innerHTML=tabs.map(([k,n])=>`<button class="tab ${dexFilter===k?"on":""}" data-df="${k}">${n}</button>`).join("");
+ document.querySelectorAll("[data-df]").forEach(b=>b.onclick=()=>{ dexFilter=b.dataset.df; renderDex(); });
+ const list=FISH.filter(f=>dexFilter==="all"||f.sp.includes(dexFilter));
+ $("dexGrid").innerHTML=list.map(f=>{ const d=S.dex[f.id];
+   if(!d)return `<div class="dex-card locked">${fishSVG(f,true)}<div class="nm">？？？</div><div class="rar" style="color:${RARC[f.r]}">${RARN[f.r]}</div><div class="meta">${hintOf(f)}</div></div>`;
+   return `<div class="dex-card">${fishSVG(f)}<div class="nm">${f.n}</div><div class="rar" style="color:${RARC[f.r]}">${RARN[f.r]}</div><div class="meta">最大 ${d.max.toFixed(1)}cm ／ ${d.count}匹</div></div>`;
+ }).join("");
+}
+/* ================= SHOP ================= */
+let shopTab="rod";
+function openShop(tab,title){ shopTab=tab; $("shopTitle").firstChild.textContent=(title||"🛒 ショップ")+" "; setShopTabs(); renderShop(); openPanel("panelShop"); }
+function setShopTabs(){ document.querySelectorAll("[data-shop]").forEach(b=>b.classList.toggle("on",b.dataset.shop===shopTab)); }
+document.querySelectorAll("[data-shop]").forEach(b=>b.addEventListener("click",()=>{ shopTab=b.dataset.shop; setShopTabs(); renderShop(); }));
+function priceWithDiscount(p){ return isFestival()?Math.floor(p*0.8):p; }
+function shopItem(t,d,btnLabel,disabled,cb){
+ const div=document.createElement("div"); div.className="list-item";
+ div.innerHTML=`<div class="grow"><div class="t">${t}</div><div class="d">${d}</div></div>`;
+ const b=document.createElement("button"); b.className="btn small "+(disabled?"ghost":"sun"); b.textContent=btnLabel; b.disabled=!!disabled;
+ b.onclick=()=>{ cb(); }; div.appendChild(b); return div;
+}
+function renderShop(){
+ $("shopCoins").textContent=S.coins;
+ const L=$("shopList"); L.innerHTML="";
+ const disc=isFestival()?"（🎪祭りで2割引中！）":"";
+ if(shopTab==="rod"){
+   RODS.forEach((r,i)=>{ const owned=S.rodsOwned.includes(i); const using=S.rod===i;
+     L.appendChild(shopItem("🎣 "+r.n+(using?"（使用中）":""), r.ds+"／ライン強度 "+r.line+(owned?"":"／"+priceWithDiscount(r.pr)+"🪙")+disc,
+       owned?(using?"使用中":"装備する"):"買う", using, ()=>{ if(owned){S.rod=i;toast("🎣 "+r.n+" を装備");} else { if(S.coins<priceWithDiscount(r.pr)){toast("コインが足りない…");return;} addCoins(-priceWithDiscount(r.pr)); S.rodsOwned.push(i); S.rod=i; toast("🎣 "+r.n+" を買った！"); se("buy"); } buildGearSelects(); renderShop(); save(); }));
+   });
+ } else if(shopTab==="bait"){
+   BAITS.forEach(b=>{ if(b.id==="bread"){ L.appendChild(shopItem("🪱 "+b.n,"無料・無限に使える基本エサ","所持∞",true,()=>{})); return; }
+     const cnt=S.baitInv[b.id]||0;
+     L.appendChild(shopItem("🪱 "+b.n+"［所持 "+cnt+"］", b.ds+"／"+priceWithDiscount(b.pr)+"🪙"+disc, "買う", false, ()=>{ if(S.coins<priceWithDiscount(b.pr)){toast("コインが足りない…");return;} addCoins(-priceWithDiscount(b.pr)); S.baitInv[b.id]=cnt+(b.id==="any"?3:5); toast("🪱 "+b.n+" を買った"); se("buy"); buildGearSelects(); renderShop(); save(); }));
+   });
+   const shellDiv=shopItem("🐚 貝殻を売る［所持 "+S.shells+"］","拾った貝殻を1個15🪙で買い取り","売る",S.shells<=0,()=>{ const g=S.shells*15; S.shells=0; addCoins(g); toast("🐚 貝殻を売って "+g+"🪙"); se("coin"); renderShop(); save(); });
+   L.appendChild(shellDiv);
+ } else if(shopTab==="boat"){
+   ["tank","sonar"].forEach(k=>{ const u=BOATUP[k]; const lv=S.boat[k];
+     if(lv>=3){ L.appendChild(shopItem("⛵ "+u.n+"（最大）",u.ds,"MAX",true,()=>{})); return; }
+     const np=priceWithDiscount(u.pr[lv+1]);
+     L.appendChild(shopItem("⛵ "+u.n+" "+u.lv[lv]+" → "+u.lv[lv+1], u.ds+"／"+np+"🪙"+disc, "強化する", false, ()=>{ if(S.coins<np){toast("コインが足りない…");return;} addCoins(-np); S.boat[k]++; if(k==="tank")S.fuel=Math.min(S.fuel,BOATUP.tank.val[S.boat.tank]); toast("⛵ "+u.n+" を強化！"); se("buy"); renderShop(); refreshHud(); save(); }));
+   });
+   L.appendChild(shopItem("⛽ ガソリン補給（港）","港の給油ボタンから満タンにできる（1あたり4🪙）","―",true,()=>{}));
+ } else if(shopTab==="well"){
+   const lv=S.wellLv;
+   if(lv>=WELLUP.length-1){ L.appendChild(shopItem("🪣 生け簀（最大 "+wellCap()+"匹）","これ以上大きくできない","MAX",true,()=>{})); }
+   else { const nx=WELLUP[lv+1]; const np=priceWithDiscount(nx.pr);
+     L.appendChild(shopItem("🪣 生け簀拡張 "+wellCap()+" → "+nx.cap+"匹", np+"🪙"+disc, "拡張する", false, ()=>{ if(S.coins<np){toast("コインが足りない…");return;} addCoins(-np); S.wellLv++; toast("🪣 生け簀が大きくなった！"); se("buy"); renderShop(); refreshHud(); save(); })); }
+ } else if(shopTab==="food"){
+   FOODS.forEach(fd=>{ const active=S.buff===fd.buff;
+     L.appendChild(shopItem("🍚 "+fd.n+(active?"（効果中）":""), fd.ds+"／"+priceWithDiscount(fd.pr)+"🪙"+disc, active?"効果中":"食べる", active, ()=>{ if(S.coins<priceWithDiscount(fd.pr)){toast("コインが足りない…");return;} addCoins(-priceWithDiscount(fd.pr)); S.buff=fd.buff; S.buffDay=S.day; toast("🍚 "+fd.n+"！美味しい！釣りボーナスGET"); se("buy"); renderShop(); save(); }));
+   });
+   L.appendChild(Object.assign(document.createElement("p"),{className:"muted",textContent:"※ 食事ボーナスは今日中（寝ると消える）"}));
+ } else if(shopTab==="cloth"){
+   CLOTHS.forEach((c,i)=>{ const owned=S.clothOwned.includes(i); const using=S.cloth===i;
+     L.appendChild(shopItem("👕 "+c.n+(using?"（着用中）":""), c.ds+(owned?"":"／"+priceWithDiscount(c.pr)+"🪙")+disc, owned?(using?"着用中":"着る"):"買う", using, ()=>{ if(owned){S.cloth=i;toast("👕 着替えた！");} else { if(S.coins<priceWithDiscount(c.pr)){toast("コインが足りない…");return;} addCoins(-priceWithDiscount(c.pr)); S.clothOwned.push(i); S.cloth=i; toast("👕 "+c.n+" を買った！"); se("buy"); } renderShop(); save(); }));
+   });
+   /* house color */
+   const colors=[["#e88a6a","コーラル"],["#57b7cf","スカイ"],["#a5dd8e","グリーン"],["#f0c94d","イエロー"],["#e8a0bf","ピンク"]];
+   const wrap=document.createElement("div"); wrap.className="list-item";
+   wrap.innerHTML='<div class="grow"><div class="t">🏠 自宅の屋根の色</div><div class="d">オンラインで相手にもこの色で見えるよ</div></div>';
+   const sel=document.createElement("select"); sel.style.minHeight="44px"; sel.style.borderRadius="10px"; sel.style.fontWeight="800";
+   sel.innerHTML=colors.map(([v,n])=>`<option value="${v}" ${S.houseColor===v?"selected":""}>${n}</option>`).join("");
+   sel.onchange=()=>{ S.houseColor=sel.value; toast("🏠 屋根の色を変えた！"); save(); netSendState(); };
+   wrap.appendChild(sel); L.appendChild(wrap);
+ }
+}
+/* ================= WELL ================= */
+function renderWell(){
+ $("wellCap").textContent=S.well.length+"/"+wellCap();
+ const L=$("wellList");
+ if(!S.well.length){ L.innerHTML='<p class="muted">からっぽ。釣りに行こう！</p>'; }
+ else L.innerHTML=S.well.map((w,i)=>{ const f=FISH[w.fid]; return `<div class="list-item"><div style="width:70px">${fishSVG(f)}</div><div class="grow"><div class="t">${f.n}</div><div class="d">${w.size.toFixed(1)}cm ／ ${sellPrice(f,w.size)}🪙</div></div><button class="btn small ghost" data-rel="${i}">逃がす</button></div>`; }).join("");
+ const tot=S.well.reduce((a,w)=>a+sellPrice(FISH[w.fid],w.size),0);
+ $("wellTotal").textContent="合計 "+tot+" コイン";
+ L.querySelectorAll("[data-rel]").forEach(b=>b.onclick=()=>{ const i=+b.dataset.rel; const f=FISH[S.well[i].fid]; S.well.splice(i,1); toast("🌊 "+f.n+" を逃がした"); renderWell(); refreshHud(); save(); });
+}
+$("btnSellAll").addEventListener("click",()=>{
+ if(!S.well.length){ toast("売る魚がいないよ"); return; }
+ const tot=S.well.reduce((a,w)=>a+sellPrice(FISH[w.fid],w.size),0);
+ askConfirm("💰 ぜんぶ売る",S.well.length+"匹を合計 "+tot+"🪙 で売る？",()=>{ S.totalSell+=S.well.length; S.well=[]; addCoins(tot); se("coin"); toast("💰 "+tot+"🪙 ゲット！"); renderWell(); refreshHud(); save(); });
+});
+/* ================= RECORD ================= */
+function renderRecord(){
+ const got=Object.keys(S.dex).length;
+ const big=FISH.reduce((best,f)=>{ const d=S.dex[f.id]; if(d&&(!best||d.max>best.max))return{n:f.n,max:d.max}; return best; },null);
+ $("recordBody").innerHTML=
+  `<div class="kv"><span>称号</span><span>${titleName()}</span></div>
+   <div class="kv"><span>レベル</span><span>Lv.${S.lv}（あと ${S.lv*60-S.xp} XPで次）</span></div>
+   <div class="kv"><span>日付</span><span>${SEASONS[seasonOf(S.day)].n} ／ ${S.day}日目</span></div>
+   <div class="kv"><span>図鑑</span><span>${got} / ${FISH.length} 種</span></div>
+   <div class="kv"><span>総釣果</span><span>${S.totalCatch} 匹</span></div>
+   <div class="kv"><span>総販売</span><span>${S.totalSell} 匹</span></div>
+   <div class="kv"><span>最大サイズ</span><span>${big?big.n+" "+big.max.toFixed(1)+"cm":"―"}</span></div>
+   <div class="kv"><span>ゴミ拾い</span><span>${S.trash} 個（えらい！）</span></div>
+   <div class="kv"><span>オンライン共有釣果</span><span>${S.sharedCatch} 匹</span></div>`;
+ $("titleBody").innerHTML=TITLES.map(([lv,n])=>`<div class="kv"><span>${S.lv>=lv?"🎖️":"🔒"} ${n}</span><span>Lv.${lv}</span></div>`).join("");
+ $("friendBody").innerHTML=NPCS.map(n=>{ const v=S.friends[n.id]||0; const hearts="❤️".repeat(Math.min(5,Math.floor(v/3)))+"🤍".repeat(Math.max(0,5-Math.floor(v/3)));
+   return `<div class="kv"><span>${n.ic} ${n.n}</span><span class="heart">${hearts}</span></div>`; }).join("");
+}
+/* ================= QUEST CLAIM ================= */
+setInterval(()=>{ /* quest claim via world quest card tap */
+},999999);
+
+/* ================= ONLINE (PeerJS) ================= */
+const NET_PREFIX="fishingislands-"; const GAME_VER="1";
+let net={peer:null,conn:null,isHost:false,code:null,partner:null,lastPing:0,everConnected:false};
+function nlog(m){ const el=$("netLog"); if(!el)return; const t=new Date(); el.textContent+=("["+String(t.getMinutes()).padStart(2,"0")+":"+String(t.getSeconds()).padStart(2,"0")+"] "+m+"\n"); el.scrollTop=el.scrollHeight; }
+function netStatusUI(){ $("netStatus").textContent=net.conn&&net.conn.open?"🟢 接続中":(net.peer?"🟡 待機中…":"未接続");
+ $("netMyCode").textContent=net.code||"―"; $("netPeer").textContent=net.partner?(net.partner.name||"相手")+"（釣果 "+(net.partner.catches||0)+"）":"―"; }
+function netMakePeer(code){
+ if(typeof Peer==="undefined"){ nlog("⚠️ 通信ライブラリを読み込めなかった（ネット環境を確認）"); toast("オンライン機能を読み込めなかった"); return null; }
+ const p=new Peer(NET_PREFIX+code,{debug:0});
+ p.on("error",e=>{ nlog("⚠️ エラー: "+e.type); if(e.type==="unavailable-id"){ toast("そのコードは使用中。別のコードで作り直してね"); } netStatusUI(); });
+ p.on("disconnected",()=>{ nlog("🟡 シグナル切断…再接続を試みます"); try{p.reconnect();}catch(e){} });
+ return p;
+}
+function netWireConn(c){
+ net.conn=c;
+ c.on("open",()=>{ nlog("🟢 相手とつながった！"); net.everConnected=true; netSendHello(); netStatusUI(); toast("👥 オンライン接続！"); });
+ c.on("data",d=>netOnData(d));
+ c.on("close",()=>{ nlog("🔴 相手が切断した"); net.partner=null; netStatusUI(); $("partnerFig").style.display="none"; toast("相手が切断しました"); });
+ c.on("error",e=>nlog("⚠️ 接続エラー: "+e));
+ c.on("iceStateChanged",st=>{ nlog("ICE: "+st); if(st==="disconnected"){ nlog("🟡 一時的な切断かも…様子見中（すぐ切断扱いにしない）"); } });
+}
+function netSendHello(){ if(net.conn&&net.conn.open)net.conn.send({t:"hello",name:S.playerName||"つりびと",ver:GAME_VER,tank:S.tank,house:S.houseColor,catches:S.totalCatch}); }
+function netSendState(){ if(net.conn&&net.conn.open)net.conn.send({t:"state",spot:curScreen==="fish"?curSpot:null,inWorld:curScreen==="world"}); }
+let posThrottle=0;
+function netSendPos(){ const now=performance.now(); if(now-posThrottle<140)return; posThrottle=now;
+ if(net.conn&&net.conn.open)net.conn.send({t:"pos",x:+((S.inCar?car.x:player.x)).toFixed(2),y:+((S.inCar?car.y:player.y)).toFixed(2),inCar:!!S.inCar,cx:+car.x.toFixed(2),cy:+car.y.toFixed(2),cdir:car.dir}); }
+function netBroadcastCatch(f,size){
+ S.sharedCatch++;
+ if(net.conn&&net.conn.open)net.conn.send({t:"catch",fid:f.id,size:+size.toFixed(1),name:S.playerName||"つりびと"});
+ addCatchLog("🎣 自分： "+f.n+" "+size.toFixed(1)+"cm");
+}
+function addCatchLog(txt){ const el=$("catchLog"); el.style.display="block"; const d=document.createElement("div"); d.textContent=txt; el.prepend(d); while(el.children.length>8)el.lastChild.remove(); }
+function netOnData(d){
+ if(!d||!d.t)return;
+ if(d.t==="hello"){ net.partner=Object.assign(net.partner||{},{name:d.name,ver:d.ver,tank:d.tank||[],catches:d.catches||0});
+   nlog("📩 相手の情報: "+d.name+" / ver "+d.ver+(d.ver!==GAME_VER?" ⚠️バージョン違い！":""));
+   if(d.ver!==GAME_VER)toast("⚠️ 相手とバージョンが違うかも（自分 v"+GAME_VER+"）");
+   netSendHello(); netSendState(); netStatusUI(); }
+ else if(d.t==="pos"){ if(!net.partner)net.partner={}; net.partner.wx=d.x; net.partner.wy=d.y; net.partner.inWorld=true;
+   net.partner.inCar=!!d.inCar; net.partner.car={x:d.cx,y:d.cy,dir:d.cdir}; }
+ else if(d.t==="state"){ if(!net.partner)net.partner={}; net.partner.spot=d.spot; net.partner.inWorld=d.inWorld;
+   $("partnerFig").style.display=(d.spot&&d.spot===curSpot&&curScreen==="fish")?"block":"none"; netStatusUI(); }
+ else if(d.t==="catch"){ const f=FISH[d.fid]; if(f){ S.sharedCatch++; if(net.partner)net.partner.catches=(net.partner.catches||0)+1;
+   addCatchLog("🎣 "+(d.name||"相手")+"： "+f.n+" "+d.size+"cm"); toast("👥 相手が "+f.n+" を釣った！"); se("pop"); save(); netStatusUI(); } }
+ else if(d.t==="ping"){ if(net.conn&&net.conn.open)net.conn.send({t:"pong"}); }
+}
+setInterval(()=>{ if(net.conn&&net.conn.open){ try{net.conn.send({t:"ping"});}catch(e){} } },6000);
+$("btnHost").addEventListener("click",()=>{
+ const code=Array.from({length:4},()=>"ABCDEFGHJKMNPQRSTUVWXYZ23456789"[irnd(0,30)]).join("");
+ net.code=code; net.isHost=true;
+ if(net.peer)try{net.peer.destroy();}catch(e){}
+ net.peer=netMakePeer(code); if(!net.peer)return;
+ net.peer.on("open",id=>{ nlog("🏠 ルーム作成: コード "+code); netStatusUI(); toast("コード "+code+" を相手に教えてね"); });
+ net.peer.on("connection",c=>{ nlog("📥 参加リクエスト"); netWireConn(c); });
+ netStatusUI();
+});
+$("btnJoin").addEventListener("click",()=>{
+ const code=$("joinCode").value.trim().toUpperCase();
+ if(code.length!==4){ toast("4文字のコードを入れてね"); return; }
+ net.code=code; net.isHost=false;
+ if(net.peer)try{net.peer.destroy();}catch(e){}
+ const myId=code+"-"+irnd(1000,9999);
+ net.peer=new Peer(NET_PREFIX+myId,{debug:0});
+ net.peer.on("open",()=>{ nlog("📤 ルーム "+code+" に接続中…"); const c=net.peer.connect(NET_PREFIX+code,{reliable:true}); netWireConn(c); });
+ net.peer.on("error",e=>{ nlog("⚠️ エラー: "+e.type); if(e.type==="peer-unavailable")toast("そのコードのルームが見つからない"); netStatusUI(); });
+ netStatusUI();
+});
+$("btnReconnect").addEventListener("click",()=>{ nlog("🔄 再接続を試みます"); if(net.peer){ try{net.peer.reconnect();}catch(e){} }
+ if(net.isHost===false&&net.code){ $("btnJoin").click(); } netStatusUI(); });
+$("btnResend").addEventListener("click",()=>{ netSendHello(); netSendState(); netSendPos(); nlog("📤 状態を手動再送した"); toast("状態を再送したよ"); });
+$("btnDisconnect").addEventListener("click",()=>{ askConfirm("🚪 切断","オンライン接続を切る？",()=>{ if(net.conn)try{net.conn.close();}catch(e){} if(net.peer)try{net.peer.destroy();}catch(e){} net={peer:null,conn:null,isHost:false,code:null,partner:null,lastPing:0,everConnected:false}; nlog("🚪 切断した"); netStatusUI(); }); });
+$("btnOnlineTop").addEventListener("click",()=>{ openPanel("panelOnline"); netStatusUI(); });
+/* ================= NAV / INPUT ================= */
+function goWorld(){ show("scr-world"); startWorld(); startMusic("world"); netSendState(); }
+$("btnStart").addEventListener("click",()=>{ ac(); goWorld(); if(!S.guideSeen){ S.guideSeen=true; save(); setTimeout(()=>openPanel("panelHow"),400); } });
+$("btnHowTitle").addEventListener("click",()=>openPanel("panelHow"));
+$("btnHow").addEventListener("click",()=>openPanel("panelHow"));
+$("btnBackWorld").addEventListener("click",()=>{ if(FST){clearTimeout(FST.timer);clearTimeout(FST.biteTimer);cancelAnimationFrame(fightAnim);} goWorld(); });
+$("btnDex").addEventListener("click",()=>{ renderDex(); openPanel("panelDex"); });
+$("btnDex2").addEventListener("click",()=>{ renderDex(); openPanel("panelDex"); });
+$("btnWell").addEventListener("click",()=>{ renderWell(); openPanel("panelWell"); });
+$("btnWell2").addEventListener("click",()=>{ renderWell(); openPanel("panelWell"); });
+$("btnRecord").addEventListener("click",()=>{ renderRecord(); openPanel("panelRecord"); });
+$("questMini").addEventListener("click",()=>{
+ ensureQuest(); const q=S.quest;
+ if(q.claimed){ toast("今日のお題は達成済み！"); return; }
+ if(q.got>=q.need){ q.claimed=true; addCoins(q.reward); se("coin"); toast("🎁 お題達成！ "+q.reward+"🪙 ゲット"); save(); }
+ else toast("お題： "+FISH[q.fish].n+" あと "+(q.need-q.got)+" 匹");
+ updateQuestUI();
+});
+function setMuted(m){ S.muted=m; save(); const lbl=m?"🔇 おと：OFF":"🔊 おと：ON"; $("btnSoundTitle").textContent=lbl; $("btnMute").textContent=m?"🔇":"🔊"; if(m)stopMusic(); }
+$("btnSoundTitle").addEventListener("click",()=>setMuted(!S.muted));
+$("btnMute").addEventListener("click",()=>{ setMuted(!S.muted); toast(S.muted?"🔇 ミュート":"🔊 おとON"); });
+/* dpad hold + tap nudge (short taps also move a step) */
+function tapStep(dir){
+ if(curScreen!=="world")return;
+ const ent=S.inCar?car:player;
+ let dx=0,dy=0; if(dir==="up")dy=-1; if(dir==="down")dy=1; if(dir==="left")dx=-1; if(dir==="right")dx=1;
+ const off=S.inCar?0.5:0, st=0.24;
+ const nx=ent.x+dx*st, ny=ent.y+dy*st;
+ if(walkable(nx+off,ny+off,S.inCar)){ ent.x=nx; ent.y=ny; }
+ else if(walkable(ent.x+off,ny+off,S.inCar)){ ent.y=ny; }
+ else if(walkable(nx+off,ent.y+off,S.inCar)){ ent.x=nx; }
+ ent.dir=dir; if(S.inCar){ car.dir=dir; S.carX=car.x; S.carY=car.y; }
+ else { S.px=player.x; S.py=player.y; checkPickup(); }
+}
+document.querySelectorAll(".dpad [data-dir]").forEach(b=>{
+ const dir=b.dataset.dir;
+ const on=e=>{ e.preventDefault(); dpadHeld=dir; tapStep(dir); };
+ const off=()=>{ if(dpadHeld===dir)dpadHeld=null; };
+ b.addEventListener("pointerdown",on); b.addEventListener("pointerup",off); b.addEventListener("pointerleave",off); b.addEventListener("pointercancel",off);
+ b.addEventListener("touchstart",on,{passive:false}); b.addEventListener("touchend",off); b.addEventListener("touchcancel",off);
+});
+window.addEventListener("keydown",e=>{
+ const k=e.key.toLowerCase();
+ if(k==="arrowup"||k==="w")keys.up=true; if(k==="arrowdown"||k==="s")keys.down=true;
+ if(k==="arrowleft"||k==="a")keys.left=true; if(k==="arrowright"||k==="d")keys.right=true;
+ if((k===" "||k==="enter")&&curScreen==="world"){ e.preventDefault(); if(actCtx)actCtx.fn(); }
+});
+window.addEventListener("keyup",e=>{
+ const k=e.key.toLowerCase();
+ if(k==="arrowup"||k==="w")keys.up=false; if(k==="arrowdown"||k==="s")keys.down=false;
+ if(k==="arrowleft"||k==="a")keys.left=false; if(k==="arrowright"||k==="d")keys.right=false;
+});
+/* zoom prevention for iPhone Safari */
+document.addEventListener("gesturestart",e=>e.preventDefault());
+document.addEventListener("dblclick",e=>e.preventDefault(),{passive:false});
+document.addEventListener("touchmove",e=>{ if(e.target===cv)e.preventDefault(); },{passive:false});
+/* canvas tap-to-walk target: tap sets dpad direction briefly toward tap */
+cv.addEventListener("pointerdown",e=>{
+ const r=cv.getBoundingClientRect(); const wx=e.clientX-r.left+camX, wy=e.clientY-r.top+camY;
+ const ex=(S.inCar?car.x:player.x)*TILE+17, ey=(S.inCar?car.y:player.y)*TILE+17;
+ const dx=wx-ex, dy=wy-ey;
+ dpadHeld=Math.abs(dx)>Math.abs(dy)?(dx>0?"right":"left"):(dy>0?"down":"up");
+ setTimeout(()=>{ dpadHeld=null; },420);
+});
+/* ================= INIT ================= */
+if(!walkable(player.x,player.y,false)){ player.x=13; player.y=11; }
+ensureQuest(); refreshHud(); buildGearSelects(); netStatusUI();
+setMuted(!!S.muted);
+if(S.inCar){ car.x=S.carX; car.y=S.carY; }
+</script>
+</body>
+</html>
