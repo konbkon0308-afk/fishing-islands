@@ -131,7 +131,8 @@ button{font-family:inherit;cursor:pointer;touch-action:manipulation;}
   flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:10px;}
 #rotateMsg .ph{font-size:74px;animation:rot 2.2s ease-in-out infinite;}
 @keyframes rot{0%,25%{transform:rotate(0)}60%,100%{transform:rotate(90deg)}}
-body.portrait:not(.rot-fallback) #rotateMsg{display:flex;}
+/* portrait is a fully playable orientation now: the rotate-guidance overlay
+   never blocks the game (it stays display:none in every orientation). */
 body.rot-fallback #rotateMsg{display:none !important;}
 /* small badge shown while the CSS rotated display is doing the landscape job */
 #rotBadge{position:absolute;top:calc(96px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:25;display:none;
@@ -145,6 +146,20 @@ body.rot-fallback #rotBadge{display:block;}
 body.rot-fallback #app{inset:auto;left:50%;top:50%;width:100vh;width:100dvh;height:100vw;height:100dvw;
   transform-origin:50% 50%;transform:translate(-50%,-50%) rotate(90deg);}
 body.rot-fallback .sheet{max-height:94vw;}
+/* portrait play (body.portrait = device held upright, no rotated display):
+   the HUD wraps into two rows, the stick and action buttons stay in thumb
+   reach at the bottom, and panels become full-width bottom sheets. */
+body.portrait .hud{flex-wrap:wrap;row-gap:4px;}
+body.portrait .hud .spacer{display:none;}
+body.portrait #placeTag{top:calc(112px + env(safe-area-inset-top));}
+body.portrait .quest-mini{top:calc(150px + env(safe-area-inset-top));max-width:56vw;}
+body.portrait #v5chip{top:calc(226px + env(safe-area-inset-top));}
+body.portrait #joy{width:112px;height:112px;left:calc(14px + env(safe-area-inset-left));bottom:calc(18px + env(safe-area-inset-bottom));}
+body.portrait #btnCol{right:calc(12px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));}
+body.portrait #btnAct{min-width:146px;min-height:60px;font-size:17px;}
+body.portrait #carUI{bottom:calc(150px + env(safe-area-inset-bottom));}
+body.portrait .panel{align-items:flex-end;}
+body.portrait .sheet{width:100vw;max-width:100vw;max-height:92vh;border-radius:20px 20px 0 0;}
 /* lists (panels) */
 .dex-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;}
 .dex-card{background:#fff;border-radius:14px;box-shadow:var(--shadow);padding:8px 6px;text-align:center;}
@@ -182,21 +197,21 @@ input[type=text]{width:100%;min-height:48px;border-radius:12px;border:2px solid 
 <section class="screen on" id="scr-title">
   <span class="title-fish">🐠</span>
   <div class="logo">つり島<span style="font-size:29px">🎣</span><span class="en">FISHING ISLANDS</span></div>
-  <div class="ver-badge">バージョン 8（3D）</div>
+  <div class="ver-badge">バージョン 9（3D）</div>
   <div class="name-row"><span>🧑</span><input type="text" id="nameInput" maxlength="8" placeholder="なまえ（8文字まで）" autocomplete="off" /></div>
   <div class="title-menu">
     <button class="btn big coral" id="btnStart">▶ 島へ行く</button>
     <button class="btn big sun" id="btnStartFs">⛶ 全画面で始める</button>
-    <button class="btn big ghost" id="btnRotateTitle">🔄 横画面にする</button>
+    <button class="btn big ghost" id="btnRotateTitle">📐 画面の向き：おまかせ</button>
     <button class="btn big" id="btnHowTitle">📖 あそびかた</button>
     <button class="btn big ghost" id="btnSoundTitle">🔊 おと：ON</button>
   </div>
-  <div><span class="auto-note">▶「島へ行く」を押すと自動で横画面になるよ</span></div>
+  <div><span class="auto-note">📱 縦画面でもそのまま遊べるよ（横画面がおすすめ）</span></div>
   <div class="set-row">
     <button class="btn ghost" id="btnEasyTitle">🍀 かんたんモード：ON</button>
     <button class="btn ghost" id="btnAutoTitle">🎯 オート合わせ：ON</button>
   </div>
-  <p class="title-note">立体3Dの島を歩いて、好きな場所で釣り糸を垂らす。<br>釣って、売って、暮らして、図鑑をうめる島ライフ。<br>📱 回転ロックがONのままでも、画面だけ横向きに表示されるよ</p>
+  <p class="title-note">立体3Dの島を歩いて、好きな場所で釣り糸を垂らす。<br>釣って、売って、暮らして、図鑑をうめる島ライフ。<br>📱 横画面がおすすめ（縦でも遊べる）。「📐 画面の向き」で横に固定も選べるよ</p>
 </section>
 
 <!-- ===== GAME (3D) ===== -->
@@ -330,7 +345,7 @@ input[type=text]{width:100%;min-height:48px;border-radius:12px;border:2px solid 
 <div class="panel" id="panelHow"><div class="sheet">
   <h2>📖 あそびかた<button class="x" data-close>✖</button></h2>
   <div style="line-height:1.75;font-weight:600;font-size:14.5px">
-    <p>📱 <b>横画面専用</b><br>左のスティックで移動、右側をスワイプするとカメラが回る。右下のボタンで「調べる／釣る／乗る」など。🦘ボタンでジャンプ！</p>
+    <p>📱 <b>横画面がおすすめ（縦でも遊べる）</b><br>左のスティックで移動、右側をスワイプするとカメラが回る。右下のボタンで「調べる／釣る／乗る」など。🦘ボタンでジャンプ！向きは端末にそのまま追従するよ。横に固定したい時はタイトルの「📐 画面の向き：横に固定」を選んでね。</p>
     <p>🎣 <b>釣り方（あつ森式・かんたん）</b><br>①水辺で「🎣 ここで釣る」→キャストで飛距離ゲージを止める（失敗なし）。②魚影がウキに近づいて、ツンツン…パクッと沈んだら「あわせる！」（オート合わせONなら自動）。③あとは「連打でリール！」を連打して寄せる。ただし魚が💦暴れている間は連打しても寄らず、糸の負担が溜まって切れてしまう。暴れたら手を止めて待つのがコツ。大物・レア魚ほど暴れが強く、合わせもシビアだよ。</p>
     <p>📕 <b>図鑑 全83種</b><br>釣り場・時間帯・天気・季節・飛距離・エサで出現が変わる。未捕獲はシルエット＋ヒント付き。</p>
     <p>⛵ <b>船</b><br>港の桟橋から船に乗って3Dの海へ。スティックで操船、ソナーで魚影を探して真上で釣ろう。遠くの深海ポイントでは夜に光る魚も…？</p>
@@ -348,6 +363,7 @@ input[type=text]{width:100%;min-height:48px;border-radius:12px;border:2px solid 
   <div class="set-row" style="width:100%">
     <button class="btn ghost" id="btnEasyHow">🍀 かんたんモード：ON</button>
     <button class="btn ghost" id="btnAutoHow">🎯 オート合わせ：ON</button>
+    <button class="btn ghost" id="btnOrientHow">📐 画面の向き：おまかせ</button>
   </div>
   <button class="btn" style="width:100%;margin-top:10px" data-close>✖ とじる</button>
 </div></div>
@@ -625,10 +641,10 @@ const NPCS=[
  {id:"koji",n:"コウジ",ic:"👷",col:"#a88a5a",lines:["田んぼの水加減が大事なんだ。","畑の野菜、食堂にも卸してるよ。","山の天気は変わりやすいから気をつけな。"],fest:"祭りの日は田んぼも休みだ！"},
  {id:"yuki",n:"ユキ",ic:"👩‍💼",col:"#8ab8d8",lines:["役場で島の案内をしてます。","釣り大会の申込は役場まで！","西町にも新しい家が増えました。"],fest:"島まつりの準備、役場は大忙しです。"},
  /* hometown additions (quest givers: locals of the spawn town) */
- {id:"fumi",n:"フミ",ic:"👵",col:"#d8a0b8",quest:true,home:[16,40],lines:["あら、いい天気ねえ。釣りの帰り？","近所の猫のみかん、今日も元気よ。","この町に住んでもう50年。安心な場所よ。"],fest:"祭りの日は町中が明るいのう。"},
- {id:"hayate",n:"ハヤテ",ic:"📮",col:"#e8734a",quest:true,home:[0,24],lines:["郵便配達中！手紙はポストをチェックしてね。","島の外からも時々手紙が届くんだ。","麗転行きの電車、郵便も運んでるんだよ。"],fest:"祭りの日は配達もお休み！"},
+ {id:"fumi",n:"フミ",ic:"👵",col:"#d8a0b8",quest:true,home:[16,45],lines:["あら、いい天気ねえ。釣りの帰り？","近所の猫のみかん、今日も元気よ。","この町に住んでもう50年。安心な場所よ。"],fest:"祭りの日は町中が明るいのう。"},
+ {id:"hayate",n:"ハヤテ",ic:"📮",col:"#e8734a",quest:true,home:[0,31],lines:["郵便配達中！手紙はポストをチェックしてね。","島の外からも時々手紙が届くんだ。","麗転行きの電車、郵便も運んでるんだよ。"],fest:"祭りの日は配達もお休み！"},
  /* ===== v5 townspeople: conversation & local info only (no errand quests) ===== */
- {id:"satoru",n:"サトル",ic:"🚉",col:"#4a6ab8",quest:false,home:[1505,-478],lines:["麗転駅へようこそ。県庁所在地の玄関駅です。","天音線は潮騒まで各駅停車ですよ。","乗り換えは路線図で確認を。"],fest:"祭りの日は臨時列車が出ます。"},
+ {id:"satoru",n:"サトル",ic:"🚉",col:"#4a6ab8",quest:false,home:[1494,-503],lines:["麗転駅へようこそ。県庁所在地の玄関駅です。","天音線は潮騒まで各駅停車ですよ。","乗り換えは路線図で確認を。"],fest:"祭りの日は臨時列車が出ます。"},
  {id:"uomi",n:"ウオミ",ic:"🐟",col:"#43a05a",quest:false,home:[1435,-515],lines:["市場は朝が勝負！いい魚はすぐ売れる。","日曜は市場が定休日だから気をつけて。","寿司屋に持ち込むと高く売れる魚もあるよ。"],fest:"祭りの日は市場も大賑わい！"},
  {id:"piko",n:"ピコ",ic:"🕹️",col:"#d84fd0",quest:false,home:[1548,-520],lines:["プレイランド麗転へようこそ！","太鼓リズム、得意なんでしょ？噂聞いたよ。","チケットは景品交換所で使えるよ。"],fest:"祭りの日は全台サービスデー！"},
  {id:"reiko",n:"レイコ",ic:"💄",col:"#b85a8a",quest:false,home:[1562,-450],lines:["デパートへようこそ。おしゃれは心の栄養よ。","都会のジャケット、新作が入ったわ。","たまには自分へのご褒美も大事よ。"],fest:"祭りのセール、見ていってね。"},
@@ -638,9 +654,9 @@ const NPCS=[
  {id:"koko",n:"ココ",ic:"🥥",col:"#e8b84b",quest:false,home:[1470,362],lines:["南国の風、最高でしょ！","ビーチカフェのジュース飲んだ？","ジンベエザメ見たら奇跡だよ。"],fest:"ビーチでのんびりが一番！"},
  {id:"ten",n:"テン",ic:"🎡",col:"#57b7cf",quest:false,home:[1448,278],lines:["観覧車、今日も回ってるよ。","頂上からは天音島まで見えるんだ。","高いところは苦手？ゆっくりだから大丈夫。"],fest:"観覧車のライトアップ見た？"},
  {id:"yuzu",n:"ユズ",ic:"♨️",col:"#f08a6a",quest:false,home:[-470,896],lines:["湯之里温泉、いい湯だよ〜。","釣りの疲れは温泉でほぐそう。","温泉たまごも名物だよ。"],fest:"祭りの日は温泉も賑やか。"},
- {id:"bacha",n:"ミツばあ",ic:"👵",col:"#a8b87a",quest:false,home:[-492,908],lines:["湯之里に60年住んどる。","川の魚はこの辺が一番じゃ。","若いもんは元気が一番。"],fest:"祭りは若いもんに任せるわい。"},
+ {id:"bacha",n:"ミツばあ",ic:"👵",col:"#a8b87a",quest:false,home:[-494,892],lines:["湯之里に60年住んどる。","川の魚はこの辺が一番じゃ。","若いもんは元気が一番。"],fest:"祭りは若いもんに任せるわい。"},
  {id:"sho",n:"ショウ",ic:"🏪",col:"#e08a00",quest:false,home:[-260,894],lines:["賑町商店街、いらっしゃい！","うちの賑町焼き、名物だよ。","商店街は元気が取り柄！"],fest:"祭りの日は商店街も総出だ！"},
- {id:"miseko",n:"ミセコ",ic:"👩",col:"#c9741e",quest:false,home:[-248,908],lines:["賑町は人情の町よ。","電車で来たの？ようこそ。","ご当地の魚、池にいるらしいわよ。"],fest:"屋台の準備で大忙し！"},
+ {id:"miseko",n:"ミセコ",ic:"👩",col:"#c9741e",quest:false,home:[-252,892],lines:["賑町は人情の町よ。","電車で来たの？ようこそ。","ご当地の魚、池にいるらしいわよ。"],fest:"屋台の準備で大忙し！"},
  {id:"ineko",n:"イネコ",ic:"🌾",col:"#a5dd8e",quest:false,home:[-700,894],lines:["田圃前の新米、美味しいよ。","池の魚ものんびりしてるね。","直売所は朝がおすすめ。"],fest:"祭りの日は田んぼも休み。"},
  {id:"hashi",n:"ハシ",ic:"🌉",col:"#57b7cf",quest:false,home:[-40,894],lines:["大橋の上からの景色が自慢だよ。","海釣りならこの辺が穴場。","橋を渡れば賑町だよ。"],fest:"橋のライトアップがきれいだよ。"},
  {id:"iwao",n:"イワオ",ic:"🪨",col:"#8f8a82",quest:false,home:[180,894],lines:["岩鼻の岩場、足元に気をつけて。","花のようなカサゴがいるらしい。","灯台守の家系なんだ、俺。"],fest:"岩場から花火が見えるんだ。"},
@@ -655,15 +671,50 @@ const NPCS=[
  {id:"waka",n:"ワカ",ic:"🌱",col:"#7ec850",quest:false,home:[620,894],lines:["若葉の水田、もうすぐ田植え。","川のせせらぎが子守唄。","わかば餅、柔らかいよ。"],fest:"祭りの日は餅つき大会！"},
  {id:"sui",n:"スイ",ic:"🛖",col:"#4a90b8",quest:false,home:[-920,894],lines:["水車小屋、現役で回ってるよ。","うどんは水車の粉から作るんだ。","川の音が一日中聞こえる集落さ。"],fest:"水車も祭りは休みなし。"},
  {id:"hanako",n:"ハナコ",ic:"🌸",col:"#e59db4",quest:false,home:[-920,1174],lines:["花畑の池、花びら色の魚がいるの。","はちみつトースト食べてって。","花の香りに包まれて暮らしてるよ。"],fest:"花畑でピクニックが祭り気分。"},
+ /* ===== v9: 麗転 crowd — the capital finally has people in it ===== */
+ {id:"c_manabu",n:"マナブ",ic:"🧑‍💼",col:"#4a6a8a",quest:false,home:[1496,-472],lines:["県庁に勤めてます。麗転はいい街ですよ。","駅前の広場、最近にぎやかになりました。","通勤は天音線。車窓の海が好きで。"],fest:"祭りの日は麗転駅も混みます。"},
+ {id:"c_ayumi",n:"アユミ",ic:"👩",col:"#e88aa0",quest:false,home:[1514,-470],lines:["デパートの新作、もう見た？","都会の夜景って落ち着くよね。","休みの日は天音島に釣りに行くの。"],fest:"セールと祭り、どっちも本気！"},
+ {id:"c_daichi",n:"ダイチ",ic:"🧑",col:"#7a9a5f",quest:false,home:[1452,-488],lines:["市場の魚は朝いちが一番！","麗転港で釣りするのが週末の楽しみ。","都会でも魚は釣れるんだぜ。"],fest:"市場の屋台、並ぶ価値あり！"},
+ {id:"c_misaki",n:"ミサキ",ic:"👱‍♀️",col:"#f2c14e",quest:false,home:[1558,-488],lines:["プレイランドの太鼓、自己ベスト更新中！","ゲーセンの景品、集めるのが趣味。","夜の麗転、ネオンがきれいだよね。"],fest:"祭りの日はゲーセンも大盛況！"},
+ {id:"c_ren",n:"レン",ic:"🧒",col:"#57b7cf",quest:false,home:[1498,-428],lines:["海辺公園で凧あげするんだ！","お父さんと釣りに行くのが好き。","麗転のビル、数えるのが日課！"],fest:"祭りの太鼓、聞こえるかな？"},
+ {id:"c_saki",n:"サキ",ic:"👧",col:"#f28ba8",quest:false,home:[1513,-455],lines:["駅前の花壇、私が水やりしてるの。","都会にも花は必要だよね。","天音島の桜並木、行ってみたいな。"],fest:"祭りの花飾り、楽しみ！"},
+ {id:"c_koki",n:"コーキ",ic:"🧑",col:"#a88a5a",quest:false,home:[1445,-505],lines:["市場で荷運びのバイト中！","重いけど、魚の目利きが身につくよ。","寿司屋の持ち込み、俺もやってみたい。"],fest:"祭りの日は市場が戦場だ！"},
+ {id:"c_nana",n:"ナナ",ic:"👵",col:"#b8a0c8",quest:false,home:[1472,-528],lines:["水族館の年パス持ってるのよ。","ジンベエザメの展示、孫と見たわ。","麗転に住んで40年。いい街よ。"],fest:"祭りの夜は水族館も特別開館。"},
+ {id:"c_tsubasa",n:"ツバサ",ic:"🧑",col:"#5a8ab8",quest:false,home:[1582,-462],lines:["海辺公園をランニング中！","都会の朝の空気、意外と好き。","未来の丘からの眺め、最高だよ。"],fest:"祭りの日は走るのも休み！"},
+ {id:"c_hina",n:"ヒナ",ic:"👩",col:"#e8a0bf",quest:false,home:[1588,-508],lines:["デパートでアクセサリー見てたの。","都会のおしゃれは楽しいな。","今度、天音島の服屋にも行きたい。"],fest:"祭りの浴衣、今年は新調したの。"},
+ {id:"c_soshi",n:"ソウシ",ic:"👨",col:"#6a7a8a",quest:false,home:[1422,-458],lines:["港の近くで船の整備をしてます。","フェリーのかもめ丸、俺が整備したんだ。","海の男は港町が落ち着くね。"],fest:"祭りの日は港に屋台船が出るよ。"},
+ {id:"c_yui",n:"ユイ",ic:"👧",col:"#a0c8f2",quest:false,home:[1532,-488],lines:["駅前の本屋がお気に入り。","釣りの本、読み始めたところ。","いつか大物を釣ってみたいな。"],fest:"祭りの日は本屋もセール！"},
+ {id:"c_gaku",n:"ガク",ic:"👨‍💼",col:"#8a6ab8",quest:false,home:[1452,-430],lines:["ホテル麗転のフロントです。","出張の方が多いんですよ。","天音島への観光案内もしてます。"],fest:"祭りの週は予約でいっぱいです。"},
+ {id:"c_mero",n:"メロ",ic:"🎧",col:"#d84fd0",quest:false,home:[1558,-520],lines:["プレイランドの常連だよ。","クレーンゲームのコツ？内緒♪","チケット貯めて景品もらうんだ。"],fest:"祭りの日は全台サービスらしいよ！"},
+ /* ===== v9: one more neighbour in every hamlet ===== */
+ {id:"noboru",n:"ノボル",ic:"🌾",col:"#a5dd8e",quest:false,home:[-706,892],lines:["田圃前の米は日本一…だと思う。","池でのんびり釣るのが日課さ。"],fest:"祭りの日は新米の試食が出るよ。"},
+ {id:"kaede",n:"カエデ",ic:"♨️",col:"#f08a6a",quest:false,home:[-474,894],lines:["温泉街の若女将です。","湯上がりのラムネ、最高よ。"],fest:"祭りの夜は足湯がにぎわうの。"},
+ {id:"gon",n:"ゴン",ic:"🏪",col:"#c9741e",quest:false,home:[-266,906],lines:["賑町の商店街、隅々まで知ってるよ。","賑町焼きは俺のソウルフード。"],fest:"商店街総出の祭りだ！"},
+ {id:"tomoe",n:"トモエ",ic:"🌉",col:"#57b7cf",quest:false,home:[-34,906],lines:["大橋の写真を撮るのが趣味。","橋の上から魚の群れが見えるよ。"],fest:"橋のライトアップ、見に来て。"},
+ {id:"takeru",n:"タケル",ic:"🪨",col:"#8f8a82",quest:false,home:[186,906],lines:["岩鼻の岩場は俺の庭だ。","カサゴ釣りなら任せろ。"],fest:"岩場から見る花火は格別。"},
+ {id:"yuuhi",n:"ユウヒ",ic:"🌇",col:"#f08a4b",quest:false,home:[406,906],lines:["夕日ヶ丘の夕日は毎日が名画。","サイダー屋の手伝いしてるよ。"],fest:"祭りの夜も夕日はきれい。"},
+ {id:"sawako",n:"サワコ",ic:"🏞️",col:"#43a05a",quest:false,home:[-694,1174],lines:["清流の吊り橋、渡ってみた？","川の水で冷やしたスイカが名物。"],fest:"清流の涼しさがごちそう。"},
+ {id:"shizuku",n:"シズク",ic:"💧",col:"#2f8fd0",quest:false,home:[-474,1174],lines:["滝見の滝壺、虹が出るのよ。","ラムネは滝の水でキンキン。"],fest:"滝の音が祭りの太鼓みたい。"},
+ {id:"kinoko",n:"キノコ",ic:"🍄",col:"#38663f",quest:false,home:[-254,1186],lines:["森ノ里のきのこ博士だよ。","食べられるのとダメなの、見分けられる？"],fest:"森の祭りは蛍が主役。"},
+ {id:"genki",n:"ゲンキ",ic:"⛰️",col:"#7a8a99",quest:false,home:[-34,1186],lines:["北山の空気は元気の源！","山の幸鍋、うちが一番だよ。"],fest:"山の上から祭りが見えるよ。"},
+ {id:"runa",n:"ルナ",ic:"⭐",col:"#5a6ab8",quest:false,home:[186,1186],lines:["星空の池で天体観測が趣味。","星屑模様のメダカ、本当にいるの。"],fest:"祭りの夜も星は負けない。"},
+ {id:"dango",n:"ダンゴ",ic:"🍡",col:"#a88a5a",quest:false,home:[406,1174],lines:["峠の茶屋のだんごは絶品だよ。","風の音を聞き分けるのが特技。"],fest:"峠から祭りの灯りが見える。"},
+ {id:"sorata",n:"ソラタ",ic:"☁️",col:"#c9930a",quest:false,home:[626,1186],lines:["天望台の雲海、今朝も出たよ。","雲海コーヒーで一日が始まる。"],fest:"雲の上は祭りと無縁さ。"},
+ {id:"momoe",n:"モモエ",ic:"🌱",col:"#7ec850",quest:false,home:[626,894],lines:["若葉の水田、田植え手伝ってく？","わかば餅は祖母の味なの。"],fest:"祭りの日は餅つき大会！"},
+ {id:"udon",n:"ウドン",ic:"🛖",col:"#4a90b8",quest:false,home:[-914,894],lines:["水車の粉で打つうどんが自慢。","川の音は子守唄だね。"],fest:"水車も祭りは休みなし。"},
+ {id:"hanami",n:"ハナミ",ic:"🌸",col:"#e59db4",quest:false,home:[-914,1186],lines:["花畑の池、花びら色の魚がいるの。","はちみつはうちの畑のものよ。"],fest:"花畑でピクニックが祭り気分。"},
+ /* ===== v9: hometown additions ===== */
+ {id:"gyoichi",n:"ギョウ",ic:"🛥️",col:"#4a7a9a",quest:false,home:[104,-6],lines:["港の船は全部顔見知りだ。","沖の天気は雲で読むんだよ。","フェリーの汽笛が時計代わりさ。"],fest:"祭りの日は港が一番にぎわう！"},
+ {id:"sensei",n:"センセイ",ic:"👩‍🏫",col:"#c96a96",quest:false,home:[36,2],lines:["つり島小学校の先生です。","子どもたちは魚の名前をよく知ってますよ。","放課後の公園、見守り中です。"],fest:"祭りの日は子ども太鼓が出ます。"},
 ];
 /* where each villager spends [朝, 昼, 夕, 夜] — they stroll between these
    anchors along the streets, so the town feels lived-in all day */
 const NPC_ROUTES={
- sora:[[0,26],[10,48],[-2,44],[-30,26]],
+ sora:[[0,31],[10,48],[-2,44],[-30,31]],
  gen:[[96,6],[104,4],[-12,16],[-36,20]],
  mio:[[30,20],[30,20],[8,16],[24,42]],
  kai:[[100,10],[110,6],[-4,46],[36,12]],
- hana:[[17,16],[-2,44],[-40,10],[-16,40]],
+ hana:[[17,16],[-2,44],[-40,10],[-16,44]],
  yuta:[[-2,46],[-2,46],[16,50],[-30,40]],
  akari:[[-44,46],[4,14],[-6,48],[-18,44]],
  taro:[[98,2],[106,8],[94,10],[84,16]],
@@ -672,9 +723,9 @@ const NPC_ROUTES={
  rin:[[36,4],[-2,46],[6,18],[-16,42]],
  koji:[[166,72],[182,84],[48,48],[20,42]],
  yuki:[[-32,4],[-28,10],[0,26],[-36,20]],
- fumi:[[16,40],[8,34],[20,46],[14,38]],
- hayate:[[0,24],[40,20],[-14,14],[60,16]],
- satoru:[[1505,-478],[1492,-498],[1520,-466],[1505,-478]],
+ fumi:[[16,45],[8,32.5],[20,46],[14,44]],
+ hayate:[[2,31],[40,31],[-14,14],[60,16]],
+ satoru:[[1496,-478],[1488,-507],[1512,-466],[1496,-478]],
  uomi:[[1435,-515],[1448,-500],[1422,-520],[1438,-508]],
  piko:[[1548,-520],[1560,-500],[1536,-512],[1550,-522]],
  reiko:[[1562,-450],[1550,-436],[1572,-458],[1560,-448]],
@@ -684,9 +735,9 @@ const NPC_ROUTES={
  koko:[[1470,362],[1484,352],[1458,368],[1472,360]],
  ten:[[1448,278],[1456,268],[1440,282],[1450,276]],
  yuzu:[[-470,896],[-462,906],[-478,890],[-468,898]],
- bacha:[[-492,908],[-484,898],[-498,914],[-490,906]],
+ bacha:[[-494,892],[-486,900],[-500,886],[-492,894]],
  sho:[[-260,894],[-250,904],[-270,888],[-258,896]],
- miseko:[[-248,908],[-240,898],[-256,912],[-246,906]],
+ miseko:[[-252,892],[-244,898],[-260,886],[-250,894]],
  ineko:[[-700,894],[-690,904],[-710,888],[-698,896]],
  hashi:[[-40,894],[-30,904],[-50,888],[-38,896]],
  iwao:[[180,894],[190,904],[170,888],[182,896]],
@@ -701,6 +752,39 @@ const NPC_ROUTES={
  waka:[[620,894],[630,904],[610,888],[622,896]],
  sui:[[-920,894],[-910,904],[-930,888],[-918,896]],
  hanako:[[-920,1174],[-910,1184],[-930,1168],[-918,1176]],
+ /* v9 routes: city crowds stay on the sidewalks; hamlet folk stroll their village */
+ c_manabu:[[1496,-472],[1488,-502],[1500,-455],[1496,-472]],
+ c_ayumi:[[1514,-470],[1522,-502],[1510,-448],[1514,-470]],
+ c_daichi:[[1452,-488],[1440,-470],[1466,-505],[1452,-488]],
+ c_misaki:[[1558,-488],[1570,-470],[1548,-512],[1558,-488]],
+ c_ren:[[1498,-428],[1488,-415],[1512,-430],[1498,-428]],
+ c_saki:[[1513,-455],[1524,-470],[1500,-448],[1513,-455]],
+ c_koki:[[1445,-505],[1432,-488],[1455,-520],[1445,-505]],
+ c_nana:[[1472,-528],[1462,-512],[1484,-540],[1472,-528]],
+ c_tsubasa:[[1582,-462],[1592,-480],[1572,-445],[1582,-462]],
+ c_hina:[[1588,-508],[1576,-520],[1594,-488],[1588,-508]],
+ c_soshi:[[1422,-458],[1418,-478],[1436,-445],[1422,-458]],
+ c_yui:[[1532,-488],[1544,-505],[1520,-470],[1532,-488]],
+ c_gaku:[[1452,-430],[1442,-448],[1466,-418],[1452,-430]],
+ c_mero:[[1558,-520],[1548,-505],[1568,-535],[1558,-520]],
+ noboru:[[-706,892],[-696,902],[-716,886],[-704,894]],
+ kaede:[[-474,894],[-466,900],[-484,888],[-472,896]],
+ gon:[[-266,906],[-256,896],[-276,912],[-264,904]],
+ tomoe:[[-34,906],[-24,896],[-44,912],[-32,904]],
+ takeru:[[186,906],[196,896],[176,912],[188,904]],
+ yuuhi:[[406,906],[416,896],[396,912],[408,904]],
+ sawako:[[-694,1174],[-686,1180],[-704,1168],[-692,1176]],
+ shizuku:[[-474,1174],[-466,1180],[-484,1168],[-472,1176]],
+ kinoko:[[-254,1186],[-244,1176],[-264,1192],[-252,1184]],
+ genki:[[-34,1186],[-24,1176],[-44,1192],[-32,1184]],
+ runa:[[186,1186],[196,1176],[176,1192],[188,1184]],
+ dango:[[406,1174],[414,1180],[396,1168],[404,1176]],
+ sorata:[[626,1186],[636,1176],[616,1192],[628,1184]],
+ momoe:[[626,894],[634,900],[616,888],[624,896]],
+ udon:[[-914,894],[-906,900],[-924,888],[-912,896]],
+ hanami:[[-914,1186],[-904,1176],[-924,1192],[-912,1184]],
+ gyoichi:[[104,-6],[112,4],[98,-12],[104,-6]],
+ sensei:[[36,2],[28,12],[40,14],[36,2]],
 };
 
 /* ================= STATE ================= */
@@ -717,7 +801,7 @@ function defSave(){return{
  pickupsDay:0, shells:0, trash:0, guideSeen:false, muted:false,
  px:0, pz:34, sharedCatch:0,
  carX:-30, carZ:46, inCar:false, playerName:"つりびと", houseColor:"#e88a6a",
- easy:true, autoHook:true, v2:true,
+ easy:true, autoHook:true, orientMode:"auto", v2:true,
  tickets:0, plushies:[], garden:[null,null,null,null], mail:null,
  weatherTomorrow:-1, jobsDone:0, arcadePlays:0, wheelRides:0, hotelStays:0,
  trainRides:0, ferryRides:0, sushiCount:0, visitedStations:[],
@@ -875,6 +959,7 @@ let playerTag=null, partnerTag=null;
 let bobberG, fishShadowG, exclSprite, lineObj, rodObj, sweatSprite=null;
 let npcMeshes=[], pickupMeshes=[], seaShadows=[], cloudGs=[];
 let camYaw=0.6, camPitch=0.46, camDist=14;
+let portraitView=false; /* true while the display is portrait-shaped: wider FOV + longer, higher camera */
 const colliders=[]; /* {x,z,r} circles */
 const POND={x:-72,z:-6,r:15};
 const RIVER_PTS=[[-14,-84],[-17,-64],[-16,-46],[-11,-24],[-8,0],[-6,22],[-4,44],[-2,66],[0,86]];
@@ -894,7 +979,7 @@ const BUILDINGS3=[
  {x:88,z:12,w:9,d:8,type:"house2",n:"うみべさん家",ic:"🏠",c:"#ffd9a0",plate:"うみべ"},
  /* shopping street additions */
  {x:-44,z:12,w:9,d:8,type:"food",n:"パン屋",ic:"🥐",c:"#e8b04a"},
- {x:44,z:12,w:9,d:8,type:"cloth",n:"くつ・かばん屋",ic:"👜",c:"#a0b8e8"},
+ {x:44,z:8,w:9,d:8,type:"cloth",n:"くつ・かばん屋",ic:"👜",c:"#a0b8e8"},
  /* public buildings */
  {x:-32,z:-4,w:14,d:10,type:"office",n:"潮騒町役場",ic:"🏛️",c:"#aebbc2",flat:true},
  {x:36,z:-5,w:16,d:9,type:"school",n:"つり島小学校",ic:"🏫",c:"#dfc98f",flat:true},
@@ -907,7 +992,7 @@ const BUILDINGS3=[
  {x:-168,z:46,w:10,d:8,type:"food",n:"西の食堂",ic:"🍜",c:"#e89a5a"},
 ];
 const PARKINGS=[{x:-30,z:46,n:"自宅前"},{x:100,z:12,n:"港の駐車場"},{x:24,z:56,n:"砂浜の駐車場"},{x:-168,z:31,n:"西町の駐車場"},{x:16,z:-106,n:"北の登山口"}];
-const BENCHES3=[{x:6,z:27},{x:-40,z:56},{x:-6.5,z:47},{x:2.5,z:50.5}];
+const BENCHES3=[{x:6,z:27},{x:-40,z:56},{x:-11,z:47},{x:2.5,z:50.5}];
 const TREES3=[];
 function riverDist(x,z){
  let best=1e9;
@@ -997,10 +1082,14 @@ function _ctex(w,h,fn){ const c=document.createElement("canvas"); c.width=w; c.h
  const t=new THREE.CanvasTexture(c); t.wrapS=t.wrapT=THREE.RepeatWrapping; return t; }
 let _grainTex=null,_asphTex=null,_dirtTex=null,_roofTex=null,_facadeTex=null;
 function grainTex(){ if(_grainTex)return _grainTex;
- _grainTex=_ctex(128,128,(g)=>{ g.fillStyle="#f4f4f0"; g.fillRect(0,0,128,128);
-  for(let i=0;i<2600;i++){ const v=irnd(196,246); g.fillStyle="rgb("+v+","+v+","+irnd(188,238)+")";
-   g.fillRect(irnd(0,127),irnd(0,127),irnd(1,2),irnd(1,2)); }
-  for(let i=0;i<260;i++){ g.fillStyle="rgba(105,125,80,.20)"; g.fillRect(irnd(0,127),irnd(0,127),1,irnd(2,4)); } });
+ _grainTex=_ctex(128,128,(g)=>{ g.fillStyle="#efefe9"; g.fillRect(0,0,128,128);
+  /* broad tonal blotches first: this is what actually reads as ground texture in-game */
+  for(let i=0;i<46;i++){ const r=irnd(7,20); g.fillStyle=i%3?"rgba(96,116,66,.17)":"rgba(255,252,230,.15)";
+   g.beginPath(); g.arc(irnd(0,127),irnd(0,127),r,0,7); g.fill(); }
+  for(let i=0;i<3400;i++){ const v=irnd(148,240); g.fillStyle="rgb("+v+","+v+","+irnd(140,232)+")";
+   g.fillRect(irnd(0,127),irnd(0,127),irnd(1,3),irnd(1,3)); }
+  for(let i=0;i<420;i++){ g.fillStyle="rgba(88,108,58,.30)"; g.fillRect(irnd(0,127),irnd(0,127),1,irnd(2,5)); }
+  for(let i=0;i<130;i++){ g.fillStyle="rgba(70,88,44,.34)"; g.fillRect(irnd(0,127),irnd(0,127),irnd(2,3),irnd(1,2)); } });
  return _grainTex; }
 function asphaltTex(){ if(_asphTex)return _asphTex;
  _asphTex=_ctex(128,128,(g)=>{ g.fillStyle="#83898f"; g.fillRect(0,0,128,128);
@@ -1021,10 +1110,25 @@ function roofTex(){ if(_roofTex)return _roofTex;
 function facadeTex(){ if(_facadeTex)return _facadeTex;
  _facadeTex=_ctex(128,256,(g)=>{ g.fillStyle="#ccd3d8"; g.fillRect(0,0,128,256);
   for(let r=0;r<10;r++)for(let c=0;c<5;c++){ const lit=(r*7+c*3)%6===0;
-   g.fillStyle=lit?"#ffd98a":"#54687a"; g.fillRect(10+c*23,12+r*24,15,15);
+   g.fillStyle=lit?"#8ba3b2":"#54687a"; g.fillRect(10+c*23,12+r*24,15,15);
    g.fillStyle="rgba(255,255,255,.35)"; g.fillRect(10+c*23,12+r*24,15,4); }
   g.fillStyle="rgba(90,100,108,.5)"; for(let r=0;r<=10;r++)g.fillRect(0,r*24+2,128,2); });
  return _facadeTex; }
+let _facadeNightTex=null;
+function facadeNightTex(){ if(_facadeNightTex)return _facadeNightTex;
+ _facadeNightTex=_ctex(128,256,(g)=>{ g.fillStyle="#3a434d"; g.fillRect(0,0,128,256);
+  for(let r=0;r<10;r++)for(let c=0;c<5;c++){ const h=(r*13+c*7)%10;
+   g.fillStyle=h<5?"#ffd98a":h<6?"#ffb46a":"#20272f"; g.fillRect(10+c*23,12+r*24,15,15); }
+  g.fillStyle="rgba(10,14,18,.6)"; for(let r=0;r<=10;r++)g.fillRect(0,r*24+2,128,2); });
+ return _facadeNightTex; }
+let _tileTex=null;
+function tileTex(){ if(_tileTex)return _tileTex;
+ _tileTex=_ctex(128,128,(g)=>{ g.fillStyle="#c4c8ca"; g.fillRect(0,0,128,128);
+  for(let i=0;i<1500;i++){ const v=irnd(158,214); g.fillStyle="rgb("+v+","+v+","+irnd(156,210)+")"; g.fillRect(irnd(0,127),irnd(0,127),irnd(1,3),irnd(1,2)); }
+  for(let i=0;i<16;i++){ g.fillStyle="rgba(105,110,114,.16)"; g.fillRect(irnd(0,110),irnd(0,110),irnd(6,18),irnd(4,10)); }
+  g.fillStyle="rgba(88,94,99,.85)"; g.fillRect(0,0,128,2); g.fillRect(0,0,2,128); g.fillRect(0,63,128,2); g.fillRect(63,0,2,128);
+  g.fillStyle="rgba(255,255,255,.28)"; g.fillRect(0,2,128,1); g.fillRect(2,0,1,128); });
+ return _tileTex; }
 /* gable (切妻) roof: ridge along x, slopes facing ±z, gable triangles at ±x. w/d include overhang. */
 function gableRoof(w,h,d,color,x,y,z,parent){
  const hw=w/2,hd=d/2;
@@ -1045,10 +1149,17 @@ function gableRoof(w,h,d,color,x,y,z,parent){
  return m;
 }
 /* framed window with mullions; faces +z in local space, rotate with ry */
+/* window glass is shared-material so dusk can light a warm subset of every window in town at once */
+const winDayMat=new THREE.MeshLambertMaterial({color:"#93aeb9"});
+const winNightMat=new THREE.MeshLambertMaterial({color:"#4d5c66"});
+const winLitMat=new THREE.MeshBasicMaterial({color:"#ffd489"});
+const winGlass=[];
 function addWindow(g,x,y,z,ry,w2,h2){
  const grp=new THREE.Group(); grp.position.set(x,y,z); grp.rotation.y=ry||0;
  box(w2+0.18,h2+0.18,0.09,"#efece4",0,0,0,grp,false);
- box(w2,h2,0.13,"#93aeb9",0,0,0.02,grp,false);
+ const glass=box(w2,h2,0.13,"#93aeb9",0,0,0.02,grp,false);
+ glass.material=winDayMat;
+ winGlass.push({m:glass,lit:hash2((g.position.x||0)*1.7+x*3.1,(g.position.z||0)*1.3+z*5.3)>0.42});
  box(0.07,h2,0.14,"#efece4",0,0,0.03,grp,false);
  box(w2,0.07,0.14,"#efece4",0,0,0.03,grp,false);
  box(w2+0.3,0.09,0.2,"#d8d2c4",0,-h2/2-0.1,0.03,grp,false); /* sill */
@@ -1090,8 +1201,12 @@ function makeLabel(text,opt){
  return sp;
 }
 const HAIR_PAL=["#3a2e28","#5a4632","#8a6a42","#2c2c30","#7a4a3a","#b8b0a0","#4a3a52"];
-function makeChar(bodyColor,skinColor){
+const PANT_PAL=["#4a5a68","#5d4a38","#3c4a3a","#6a5a7a","#7a4a3a","#2f3e50","#8a7a5a"];
+const BAG_PAL=["#c9533f","#3f6ab8","#57a047","#e0a83f","#8a5aa8","#5a8a99"];
+function makeChar(bodyColor,skinColor,seed){
  const g=new THREE.Group();
+ if(seed!==undefined){ /* per-person build: height and bulk vary a little so crowds stop looking cloned */
+  g.scale.set(0.96+hash2(seed*13.7,seed*3.1)*0.09,0.93+hash2(seed*7.9,seed*5.3)*0.15,0.96+hash2(seed*3.3,seed*11.1)*0.09); }
  const body=new THREE.Mesh(new THREE.CylinderGeometry(0.42,0.55,0.95,10),mat(bodyColor));
  body.position.y=0.95; body.castShadow=true; g.add(body); g.userData.bodyMat=body.material;
  const head=new THREE.Mesh(new THREE.SphereGeometry(0.42,14,12),mat(skinColor||"#ffd9b8"));
@@ -1102,16 +1217,27 @@ function makeChar(bodyColor,skinColor){
  hair.position.set(0,1.87,-0.05); hair.scale.set(1.02,0.8,1.02); g.add(hair);
  /* eyes */
  box(0.07,0.1,0.03,"#2c343a",-0.15,1.8,0.405,g,false); box(0.07,0.1,0.03,"#2c343a",0.15,1.8,0.405,g,false);
- const cap=new THREE.Mesh(new THREE.CylinderGeometry(0.45,0.46,0.16,12),mat(bodyColor));
- cap.position.y=2.08; g.add(cap);
- const brim=new THREE.Mesh(new THREE.CylinderGeometry(0.62,0.62,0.05,12),mat(bodyColor));
- brim.position.set(0,2.02,0.18); g.add(brim);
+ /* headwear varies per person (seeded): cap / bare hair / straw hat / topknot */
+ const style=seed===undefined?0:Math.floor(hash2(seed*3.7,seed*1.3)*4);
+ if(style===2){ const sbrim=new THREE.Mesh(new THREE.CylinderGeometry(0.8,0.82,0.06,12),mat("#e3c078"));
+   sbrim.position.set(0,2.04,0.02); g.add(sbrim);
+   const stop2=new THREE.Mesh(new THREE.CylinderGeometry(0.4,0.46,0.22,12),mat("#e3c078")); stop2.position.y=2.14; g.add(stop2); }
+ else if(style===3){ const bun=new THREE.Mesh(new THREE.SphereGeometry(0.2,8,7),hair.material);
+   bun.position.set(0,2.24,-0.24); g.add(bun); }
+ else if(style===0){ const cap=new THREE.Mesh(new THREE.CylinderGeometry(0.45,0.46,0.16,12),mat(bodyColor));
+   cap.position.y=2.08; g.add(cap);
+   const brim=new THREE.Mesh(new THREE.CylinderGeometry(0.62,0.62,0.05,12),mat(bodyColor));
+   brim.position.set(0,2.02,0.18); g.add(brim); }
+ /* a backpack on some backs */
+ if(seed!==undefined&&hash2(seed*5.3,seed*9.1)<0.24)
+  box(0.52,0.66,0.26,BAG_PAL[Math.floor(hash2(seed*17.3,seed*6.7)*BAG_PAL.length)],0,1.12,-0.52,g);
  /* arms hanging at the sides, sleeves in body colour with skin hands */
  const armL=box(0.17,0.6,0.21,bodyColor,-0.58,1.08,0,g); armL.rotation.z=0.1;
  const armR=box(0.17,0.6,0.21,bodyColor,0.58,1.08,0,g); armR.rotation.z=-0.1;
  box(0.15,0.16,0.19,skinColor||"#ffd9b8",-0.61,0.72,0,g,false); box(0.15,0.16,0.19,skinColor||"#ffd9b8",0.61,0.72,0,g,false);
  g.userData.arms=[armL,armR];
- const legL=box(0.2,0.5,0.24,"#4a5a68",-0.2,0.25,0,g), legR=box(0.2,0.5,0.24,"#4a5a68",0.2,0.25,0,g);
+ const pantCol=seed===undefined?"#4a5a68":PANT_PAL[Math.floor(hash2(seed*7.1,seed*2.9)*PANT_PAL.length)];
+ const legL=box(0.2,0.5,0.24,pantCol,-0.2,0.25,0,g), legR=box(0.2,0.5,0.24,pantCol,0.2,0.25,0,g);
  box(0.22,0.1,0.34,"#33393f",0,-0.22,0.05,legL,false); box(0.22,0.1,0.34,"#33393f",0,-0.22,0.05,legR,false); /* shoes ride with the legs */
  g.userData.legs=[legL,legR];
  return g;
@@ -1155,7 +1281,29 @@ function makeCarMesh(color){
  driver.position.set(-0.15,1.3,0); driver.visible=false; g.add(driver); g.userData.driver=driver;
  return g;
 }
+/* ---------- building placement: keep every lot clear of its neighbours ----------
+   Each building registers its footprint as it is built; a newcomer that would
+   overlap an existing lot (aprons and hedges included) is nudged to the nearest
+   clear, dry spot — streets read as planned blocks instead of piles of houses. */
+const PLACED_B=[];
+function bOverlap(x,z,w,d){ for(const p of PLACED_B){ if(Math.abs(x-p.x)<(w+p.w)/2+1.7&&Math.abs(z-p.z)<(d+p.d)/2+1.7)return p; } return null; }
+function resolveB(b){
+ const c0=bOverlap(b.x,b.z,b.w,b.d);
+ if(!c0){ PLACED_B.push({x:b.x,z:b.z,w:b.w,d:b.d}); return; }
+ /* push out along the axis of least penetration first — a diagonal neighbour
+    must never shove a building sideways into the street */
+ const dx=b.x-c0.x, dz=b.z-c0.z, sgn=v=>v===0?1:Math.sign(v);
+ const penX=Math.max(1.5,(b.w+c0.w)/2+1.7-Math.abs(dx)), penZ=Math.max(1.5,(b.d+c0.d)/2+1.7-Math.abs(dz));
+ const tries=[];
+ const firstX=penX<=penZ;
+ for(let s=0;s<=9;s+=1.5){ if(firstX)tries.push([b.x+sgn(dx)*(penX+s),b.z]); else tries.push([b.x,b.z+sgn(dz)*(penZ+s)]); }
+ for(let s=0;s<=9;s+=1.5){ if(firstX)tries.push([b.x,b.z+sgn(dz)*(penZ+s)]); else tries.push([b.x+sgn(dx)*(penX+s),b.z]); }
+ for(let s=3;s<=13;s+=2.5){ tries.push([b.x+s,b.z]); tries.push([b.x-s,b.z]); tries.push([b.x,b.z+s]); tries.push([b.x,b.z-s]); }
+ for(const t of tries){ if(!bOverlap(t[0],t[1],b.w,b.d)&&groundY(t[0],t[1])>0.25){ b.x=t[0]; b.z=t[1]; break; } }
+ PLACED_B.push({x:b.x,z:b.z,w:b.w,d:b.d});
+}
 function makeHouse(b){
+ resolveB(b);
  const g=new THREE.Group();
  const gy=terrainH(b.x,b.z);
  g.position.set(b.x,gy,b.z);
@@ -1280,8 +1428,11 @@ function buildWorld(){
    const n=vn(x*0.13,z*0.13), n2=vn(x*0.045+7,z*0.045-3);
    if(h>7.2||slope>1.6) c=(hash2(x,z)>0.5)?cRock:cRock2;
    else{
-    tmpC.copy(n<0.36?cGrass3:n<0.7?cGrass:cGrass2);
-    if(n2>0.78)tmpC.lerp(cDirt,0.45);            /* worn dirt patches */
+    tmpC.copy(n<0.30?cGrass3:n<0.62?cGrass:cGrass2);
+    if(n2>0.74)tmpC.lerp(cDirt,0.62);            /* worn dirt patches */
+    else if(n2<0.16)tmpC.lerp(tmpC2.set("#7fae56"),0.4); /* lush meadow patches */
+    const spk=hash2(x*2.7+31,z*3.1-17);          /* fine speckle so the variation reads at glancing angles */
+    if(spk>0.78)tmpC.offsetHSL(0,0.03,-0.055); else if(spk<0.13)tmpC.offsetHSL(0,0.01,0.05);
     if(slope>0.85)tmpC.lerp(cRock,clamp((slope-0.85)*0.8,0,0.6)); /* exposed rock on steeps */
     if(seasonNow===3)tmpC.lerp(tmpC2.set("#bccfbe"),0.5);
     if(seasonNow===2)tmpC.lerp(tmpC2.set("#9aa055"),0.28);
@@ -1480,7 +1631,7 @@ function buildWorld(){
  }
  /* sakura row: pink is ONLY for these cherry trees, planted at the park and the riverbank */
  {
-  const spots=[[-10.5,43.5],[-10.5,50.5],[6.5,43.5],[6.5,50.5],[-14,47],[10,47],[-12.5,31],[-13.5,9],[-12,-14]];
+  const spots=[[-10.5,43.5],[-10.5,50.5],[6.5,43.5],[6.5,50.5],[-14,47],[10,47],[-12.5,31],[-13.5,9],[-17.5,-14]];
   const n=spots.length;
   const trIM=new THREE.InstancedMesh(new THREE.CylinderGeometry(0.2,0.28,1.7,7),mat("#5d4630"),n);
   const skIM=new THREE.InstancedMesh(new THREE.SphereGeometry(1.55,10,8),mat("#ffffff"),n);
@@ -1555,7 +1706,7 @@ function buildWorld(){
  /* car */
  carG=makeCarMesh("#9fb6c3"); scene.add(carG);
  /* partner */
- partnerG=makeChar("#e8a0bf"); partnerG.visible=false; scene.add(partnerG);
+ partnerG=makeChar("#e8a0bf",undefined,7); partnerG.visible=false; scene.add(partnerG);
  partnerCarG=makeCarMesh("#b8c9d4"); partnerCarG.visible=false; scene.add(partnerCarG);
  /* name tags above heads (shown while online) */
  playerTag=makeLabel(S.playerName||"つりびと",{h:0.62,bg:"rgba(25,55,70,.8)",color:"#ffffff"});
@@ -1590,7 +1741,7 @@ function buildWorld(){
  lineObj.visible=false; scene.add(lineObj);
  /* NPC meshes */
  NPCS.forEach((n,i)=>{
-  const m=makeChar(n.col); scene.add(m);
+  const m=makeChar(n.col,undefined,i+1); scene.add(m);
   const label=textSprite(n.ic,140,1.7); label.position.y=3.3; m.add(label);
   const nm=makeLabel(n.n,{h:0.5}); nm.position.y=2.72; m.add(nm);
   if(n.bag){ box(0.36,0.46,0.22,"#ffffff",0.58,0.72,0.08,m); box(0.2,0.16,0.05,"#e56a50",0.58,1.0,0.08,m,false); } /* shopping bag */
@@ -1618,15 +1769,18 @@ function buildTownDetails(){
   pole.position.set(x,y+1.55,z); pole.castShadow=true; scene.add(pole);
   const lamp=new THREE.Mesh(new THREE.SphereGeometry(0.3,10,8),new THREE.MeshBasicMaterial({color:"#ffe9a0"}));
   lamp.position.set(x,y+3.25,z); scene.add(lamp);
+  addLampGlow(x,y+3.25,z,scene,1);
   colliders.push({x:x,z:z,r:0.3});
  });
+ /* warm spill in front of the high-street shops after dark */
+ [[-15,15.9],[1,14.9],[17,15.9],[30,21.5]].forEach(([x,z])=>addLampGlow(x,gy(x,z)+2.7,z,scene,0.85));
  /* guardrail along the beach road (gap left at the x=24 road) */
- [[-6,15],[33,42]].forEach(([x0,x1])=>{
+ [[1,15],[33,42]].forEach(([x0,x1])=>{
   for(let x=x0;x<=x1;x+=4.4){ box(0.16,0.75,0.16,"#c8d2d8",x,gy(x,52.5)+0.37,52.5,scene,false); }
   const mx=(x0+x1)/2; box(x1-x0,0.14,0.1,"#e8eef2",mx,gy(mx,52.5)+0.66,52.5,scene,false);
  });
- /* park with a fountain, south of the z=38 street */
- const fx=-2,fz=47, fy=gy(fx,fz);
+ /* park with a fountain, south of the z=38 street (east bank — the old spot sat in the river channel) */
+ const fx=4,fz=47.5, fy=gy(fx,fz);
  const basin=new THREE.Mesh(new THREE.CylinderGeometry(2.1,2.3,0.75,14),mat("#b9c4c9"));
  basin.position.set(fx,fy+0.37,fz); basin.castShadow=true; basin.receiveShadow=true; scene.add(basin);
  const fwater=new THREE.Mesh(new THREE.CircleGeometry(1.85,14),new THREE.MeshLambertMaterial({color:"#7fc4e8",transparent:true,opacity:0.9}));
@@ -1637,7 +1791,7 @@ function buildTownDetails(){
  ftop.position.set(fx,fy+1.95,fz); scene.add(ftop);
  colliders.push({x:fx,z:fz,r:2.2});
  /* flower beds around the park */
- [[-8,43],[3,43],[-8,51.5],[3,51.5]].forEach(([x,z])=>{
+ [[-11,43],[3,43],[-11,51.5],[3,51.5]].forEach(([x,z])=>{
   box(3.6,0.4,1.7,"#8a6a42",x,gy(x,z)+0.2,z,scene,false);
   for(let i=0;i<5;i++){ const s=textSprite(pick(["🌷","🌼","🌻","🌸","🌹"]),90,0.95);
    s.position.set(x-1.4+i*0.7,gy(x,z)+0.75,z+rnd(-0.4,0.4)); scene.add(s); }
@@ -1770,7 +1924,7 @@ function buildStreetProps(){
   colliders.push({x:x,z:z,r:0.5});
  }
  /* vending machines */
- [[13.5,15.8,"#d84a3a"],[-5,42.6,"#3a6ab8"],[95,11.5,"#e8e4da"]].forEach(([x,z,cc])=>{ const y=gy(x,z);
+ [[13.5,15.8,"#d84a3a"],[5.5,41.5,"#3a6ab8"],[95,11.5,"#e8e4da"]].forEach(([x,z,cc])=>{ const y=gy(x,z);
   box(1.15,1.95,0.78,cc,x,y+0.98,z,scene);
   box(0.92,1.25,0.06,"#eaf6ff",x,y+1.15,z+0.4,scene,false);
   box(0.92,0.22,0.06,"#2c343a",x,y+0.32,z+0.4,scene,false);
@@ -1783,6 +1937,66 @@ function buildStreetProps(){
   const lid=new THREE.Mesh(new THREE.CylinderGeometry(0.36,0.36,0.09,9),mat("#38523e"));
   lid.position.set(x,y+0.78,z); scene.add(lid);
   colliders.push({x:x,z:z,r:0.38});
+ });
+ /* ============ v9 density pass: street trees, parked cars, bicycles, planters, nobori ============ */
+ /* street trees in regular rows along the kerbs (instanced; skipped where a lot fronts the street) */
+ {
+  const spots=[];
+  const clearOfLots=(x,z,parent)=>{ for(const b of BUILDINGS3){ if(Math.abs(b.x-x)<b.w/2+2.4&&Math.abs(b.z-z)<b.d/2+2.4)return false; }
+   if(parent)return true; return terrainH(x,z)>0.8; };
+  for(let x=-50;x<=56;x+=13){ if(clearOfLots(x,18.6))spots.push([x,18.6,terrainH(x,18.6),scene]); }
+  for(let x=-44;x<=52;x+=17){ if(clearOfLots(x,29.6)&&Math.abs(x+26)>9&&Math.abs(x-26)>9&&Math.abs(x-54)>8&&Math.abs(x+44)>8)spots.push([x,29.6,terrainH(x,29.6),scene]); }
+  for(let x=-40;x<=42;x+=15){ if(clearOfLots(x,33.6)&&Math.abs(x-54)>8)spots.push([x,33.6,terrainH(x,33.6),scene]); if(clearOfLots(x,42.4))spots.push([x,42.4,terrainH(x,42.4),scene]); }
+  for(let x=-192;x<=-146;x+=15){ if(clearOfLots(x,21.9))spots.push([x,21.9,terrainH(x,21.9),scene]); }
+  const n=spots.length;
+  if(n){
+   const trIM=new THREE.InstancedMesh(new THREE.CylinderGeometry(0.16,0.24,1.6,7),mat("#6e4c2c"),n);
+   const canIM=new THREE.InstancedMesh(new THREE.SphereGeometry(1.35,9,7),mat("#ffffff"),n);
+   const canIM2=new THREE.InstancedMesh(new THREE.SphereGeometry(0.9,8,6),mat("#ffffff"),n);
+   const M=new THREE.Matrix4(),Q=new THREE.Quaternion(),P=new THREE.Vector3(),Sc=new THREE.Vector3();
+   spots.forEach((sp,i)=>{ const [x,z,y]=sp; const s=0.85+hash2(x*1.3,z*0.7)*0.4;
+    Sc.set(s,s,s); Q.identity();
+    P.set(x,y+0.8*s,z); M.compose(P,Q,Sc); trIM.setMatrixAt(i,M);
+    P.set(x,y+2.8*s,z); M.compose(P,Q,Sc); canIM.setMatrixAt(i,M);
+    canIM.setColorAt(i,new THREE.Color().setHSL(0.29+hash2(x,z)*0.04,0.38,0.27+hash2(z,x)*0.08));
+    P.set(x+0.7*s,y+2.3*s,z+0.25*s); M.compose(P,Q,Sc); canIM2.setMatrixAt(i,M);
+    canIM2.setColorAt(i,new THREE.Color().setHSL(0.29+hash2(x+5,z)*0.04,0.38,0.31+hash2(z,x+5)*0.08));
+    colliders.push({x:x,z:z,r:0.4});
+   });
+   [trIM,canIM,canIM2].forEach(m=>{ m.castShadow=true; m.instanceMatrix.needsUpdate=true; if(m.instanceColor)m.instanceColor.needsUpdate=true; scene.add(m); });
+  }
+ }
+ /* parked cars: west-town parking, the port, and one by the beach */
+ [[-171.5,28.6,0.12,"#8a4a3a"],[-164.5,33.5,-0.15,"#5a6e7e"],[95.5,9.8,0.3,"#d8b84a"]].forEach(([x,z,ry,cc])=>{
+  const c=makeCarMesh(cc); c.position.set(x,gy(x,z)+0.05,z); c.rotation.y=ry; scene.add(c);
+  colliders.push({x:x,z:z,r:1.7});
+ });
+ /* bicycles leaned near stations, home and the school gate */
+ function makeBike(cc){
+  const g=new THREE.Group();
+  const wg=new THREE.TorusGeometry(0.34,0.045,6,14);
+  [-0.55,0.55].forEach(dx=>{ const w=new THREE.Mesh(wg,mat("#2c343a")); w.position.set(dx,0.34,0); g.add(w); });
+  const bar=(w,h,d,x,y,z,rz)=>{ const m=box(w,h,d,cc,x,y,z,g,false); if(rz)m.rotation.z=rz; return m; };
+  bar(1.0,0.07,0.07,0,0.62,0,0.5); bar(0.8,0.07,0.07,-0.1,0.6,0,-0.45);
+  bar(0.07,0.5,0.07,0.42,0.75,0,0); bar(0.34,0.06,0.06,0.45,0.98,0,0);
+  bar(0.07,0.42,0.07,-0.45,0.72,0,0); bar(0.3,0.07,0.16,"#4a3a2c",-0.5,0.95,0,0);
+  return g;
+ }
+ [[52,19.8,0.4,"#c9533f"],[-19.5,20.4,-0.3,"#3f6ab8"],[29,1.2,0.9,"#57a047"],[-160,24.5,0.2,"#e0a83f"]].forEach(([x,z,ry,cc])=>{
+  const b=makeBike(cc); b.position.set(x,gy(x,z),z); b.rotation.y=ry; scene.add(b);
+  colliders.push({x:x,z:z,r:0.5});
+ });
+ /* planters + nobori flags dressing the shop fronts */
+ [[-19,15.6],[-11,15.6],[5,14.6],[13,15.6],[26,21],[34,21]].forEach(([x,z])=>{ const y=gy(x,z);
+  box(1.5,0.5,0.55,"#9a6a4a",x,y+0.25,z,scene,false);
+  box(1.4,0.22,0.45,"#557c46",x,y+0.6,z,scene,false);
+  const f=textSprite(pick(["🌷","🌼","🌹"]),80,0.8); f.position.set(x,y+1,z); scene.add(f);
+ });
+ [[-15,16.8,"#57b7cf"],[1,15.8,"#43c465"],[48,23.2,"#2f8fd0"]].forEach(([x,z,cc])=>{ const y=gy(x,z);
+  box(0.09,2.9,0.09,"#8a8f94",x,y+1.45,z,scene,false);
+  const flag=new THREE.Mesh(new THREE.PlaneGeometry(0.62,1.9),new THREE.MeshLambertMaterial({color:cc,side:THREE.DoubleSide}));
+  flag.position.set(x+0.36,y+1.95,z); flag.rotation.y=0.25; scene.add(flag);
+  colliders.push({x:x,z:z,r:0.25});
  });
 }
 /* ---------- outer areas: port industry, rice paddies, summit, west lamps, east rocks ---------- */
@@ -1833,6 +2047,7 @@ function buildOuterAreas(){
   pole.position.set(x,y+1.55,z); pole.castShadow=true; scene.add(pole);
   const lamp=new THREE.Mesh(new THREE.SphereGeometry(0.3,10,8),new THREE.MeshBasicMaterial({color:"#ffe9a0"}));
   lamp.position.set(x,y+3.25,z); scene.add(lamp);
+  addLampGlow(x,y+3.25,z,scene,1);
   colliders.push({x:x,z:z,r:0.3});
  });
  /* northern summit: torii gate + sign at the top of the trail */
@@ -1878,11 +2093,46 @@ function applyTimeOfDay(force){
  const ph=timeIdx(), [sky,fogC,sunC,sunI]=SKYCOL[ph];
  scene.background=skyGradTex(sky,fogC); scene.fog.color.set(fogC);
  sunLight.color.set(sunC); sunLight.intensity=sunI;
- hemiLight.intensity=ph===3?0.35:0.85;
+ hemiLight.intensity=ph===3?0.55:0.85;
  const ang=[0.9,1.25,0.45,-0.7][ph];
  sunLight.position.set(Math.cos(ang)*60,Math.max(14,Math.sin(ang)*70),30);
  if(lighthouseBeam)lighthouseBeam.visible=(ph===3);
  if(lighthouseLamp)lighthouseLamp.material.color.set(ph===3?"#fff3b0":"#ffe9a0");
+ /* night dressing: lamp halos + light pools, lit windows, tower facade, headlights */
+ const glowO=ph===3?0.85:ph===2?0.45:0, poolO=ph===3?0.32:ph===2?0.15:0;
+ for(const L of lampGlows){ L.sp.material.opacity=glowO; L.pool.material.opacity=poolO; L.sp.visible=L.pool.visible=glowO>0; }
+ for(const w of winGlass)w.m.material=ph>=2?(w.lit?winLitMat:winNightMat):winDayMat;
+ if(typeof cityTowerMat!=="undefined"&&cityTowerMat){ const want=ph>=2?facadeNightTex():facadeTex();
+  if(cityTowerMat.map!==want){ cityTowerMat.map=want; cityTowerMat.needsUpdate=true; } }
+ for(const m of trafficHeads)m.opacity=ph===3?0.9:ph===2?0.5:0.1;
+}
+/* ---------- night lights registry: halos + ground pools (sprites only, no real light sources) ---------- */
+let _glowTex=null;
+function glowTex(){ if(_glowTex)return _glowTex;
+ const c=document.createElement("canvas"); c.width=c.height=128; const g=c.getContext("2d");
+ const gr=g.createRadialGradient(64,64,4,64,64,62);
+ gr.addColorStop(0,"rgba(255,255,255,.9)"); gr.addColorStop(0.35,"rgba(255,255,255,.36)"); gr.addColorStop(1,"rgba(255,255,255,0)");
+ g.fillStyle=gr; g.fillRect(0,0,128,128);
+ _glowTex=new THREE.CanvasTexture(c); return _glowTex; }
+const lampGlows=[];
+function addLampGlow(x,y,z,parent,scale){
+ const sc=scale||1, par=parent||scene;
+ const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex(),color:"#ffc978",transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending}));
+ sp.scale.set(7.5*sc,7.5*sc,1); sp.position.set(x,y,z); sp.visible=false; par.add(sp);
+ const gy=(par.userData&&par.userData.gy!==undefined)?par.userData.gy:groundY(x,z);
+ const pool=new THREE.Mesh(new THREE.CircleGeometry(3.6*sc,14),new THREE.MeshBasicMaterial({map:glowTex(),color:"#ffbe6e",transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending}));
+ pool.rotation.x=-Math.PI/2; pool.position.set(x,gy+0.16,z); pool.visible=false; par.add(pool);
+ lampGlows.push({sp:sp,pool:pool});
+ return sp;
+}
+function addLampPost(x,z,parent,baseY){
+ const par=parent||scene, gy=baseY!==undefined?baseY:groundY(x,z);
+ const pole=new THREE.Mesh(new THREE.CylinderGeometry(0.09,0.12,3.1,7),mat("#3a4a55"));
+ pole.position.set(x,gy+1.55,z); pole.castShadow=true; par.add(pole);
+ const lamp=new THREE.Mesh(new THREE.SphereGeometry(0.3,10,8),new THREE.MeshBasicMaterial({color:"#ffe9a0"}));
+ lamp.position.set(x,gy+3.25,z); par.add(lamp);
+ addLampGlow(x,gy+3.25,z,par,1);
+ colliders.push({x:x,z:z,r:0.3});
 }
 /* pickups (3D sprites) */
 let pickups=[];
@@ -1918,7 +2168,7 @@ function checkPickup3D(px,pz){
 const player={x:S.px||0,z:(S.pz===undefined?34:S.pz),y:0,heading:2.6,vy:0,grounded:true,moving:false};
 const car={x:(S.carX===undefined?-30:S.carX),z:(S.carZ===undefined?46:S.carZ),heading:Math.PI/2,speed:0};
 const boat={x:133,z:6,heading:-Math.PI/2,moving:0};
-const NPC_START=[[-6,26],[44,30],[6,20],[86,4],[-24,26],[-40,16],[36,48],[100,0],[0,20],[100,4],[-2,46],[48,48],[-30,6]];
+const NPC_START=[[-11,31],[44,30],[6,20],[86,4],[-24,31.5],[-40,16],[36,48],[100,0],[0,20],[100,4],[7,44],[48,48],[-30,6]];
 const npcRt=NPCS.map((n,i)=>{ const st=NPC_START[i]||n.home||(NPC_ROUTES[n.id]?NPC_ROUTES[n.id][0]:[0,34]);
  return {def:n,x:st[0],z:st[1],tx:st[0],tz:st[1],wt:rnd(0,3),heading:0}; });
 let joyVec={x:0,y:0,active:false};
@@ -2040,6 +2290,7 @@ function mainLoop(ts){
  const dt=Math.min(0.05,(ts-lastTs)/1000||0.016); lastTs=ts;
  const t=ts/1000;
  updateWorld(dt,t,ts);
+ updateTraffic(dt,t);
  /* water / falls animation */
  if(waterMat&&waterMat.map)waterMat.map.offset.set(t*0.008,t*0.013);
  if(riverMat&&riverMat.map)riverMat.map.offset.y=-t*0.25;
@@ -2058,26 +2309,121 @@ function mainLoop(ts){
  renderer.render(scene,camera);
 }
 function startLoop(){ if(!running){ running=true; lastTs=0; requestAnimationFrame(mainLoop); } }
+/* ================= PEDESTRIAN ROUTES: sidewalks, not carriageways =================
+   NPC stroll targets are snapped off the asphalt onto the kerb band, and a stroll
+   that would cut across a road is detoured through that road's crosswalk. */
+const ROADS=[
+ {pts:[[-56,24],[-20,24],[20,24],[60,24],[96,14],[102,6]],w:5.4,cross:[[8,24],[-20,24]]},
+ {pts:[[-44,38],[44,38]],w:4.6,cross:[[24,38],[8,38]]},
+ {pts:[[-200,28],[-168,27],[-120,25],[-80,24],[-56,24]],w:5.0,cross:[[-168,27],[-100,25.5]]},
+ {pts:[[-168,8],[-168,54]],w:4.4,cross:[[-168,40]]},
+ {pts:[[-198,40],[-140,40]],w:4.4,cross:[[-168,40]]},
+ {pts:[[1412,-495],[1600,-495]],w:9,cross:[[1505,-495]]},
+ {pts:[[1505,-592],[1505,-398]],w:8,cross:[[1505,-495],[1505,-440]]},
+ {pts:[[1412,-440],[1600,-440]],w:6,cross:[[1505,-440]]},
+];
+function segInfo(px,pz,ax,az,bx,bz){ const dx=bx-ax,dz=bz-az,L2=dx*dx+dz*dz||1; let t=((px-ax)*dx+(pz-az)*dz)/L2; t=clamp(t,0,1);
+ const cx=ax+dx*t,cz=az+dz*t; return {d:Math.hypot(px-cx,pz-cz),cx:cx,cz:cz,tx:dx/Math.sqrt(L2),tz:dz/Math.sqrt(L2)}; }
+function roadInfo(x,z){ let best=null;
+ for(const r of ROADS)for(let i=0;i<r.pts.length-1;i++){ const s=segInfo(x,z,r.pts[i][0],r.pts[i][1],r.pts[i+1][0],r.pts[i+1][1]);
+  if(!best||s.d<best.d)best={d:s.d,cx:s.cx,cz:s.cz,road:r}; }
+ if(best&&best.d<best.road.w/2+1.35){ best.nx=(x-best.cx)/(best.d||1); best.nz=(z-best.cz)/(best.d||1); return best; }
+ return null; }
+function roadSnap(x,z){ let p=[x,z];
+ /* Snap clear of the carriageway with margin to spare: aim for w/2+2.2 from
+    the centreline (the carriageway test itself is w/2+1.35), then re-test —
+    at a junction the first push can land inside the crossing road's band. */
+ for(let k=0;k<4;k++){ const i=roadInfo(p[0],p[1]); if(!i)break;
+  const want=i.road.w/2+2.2; p=[i.cx+i.nx*want,i.cz+i.nz*want]; }
+ return p; }
+function roadSide(r,x,z){ let best=null;
+ for(let i=0;i<r.pts.length-1;i++){ const s=segInfo(x,z,r.pts[i][0],r.pts[i][1],r.pts[i+1][0],r.pts[i+1][1]); if(!best||s.d<best.d)best=s; }
+ if(!best)return {s:0,d:1e9};
+ const sd=(x-best.cx)*best.tz-(z-best.cz)*best.tx;
+ return {s:sd>=0?1:-1,d:best.d}; }
+function crossPoint(r,c,side){ let best=null;
+ for(let i=0;i<r.pts.length-1;i++){ const s=segInfo(c[0],c[1],r.pts[i][0],r.pts[i][1],r.pts[i+1][0],r.pts[i+1][1]); if(!best||s.d<best.d)best=s; }
+ const want=r.w/2+2.0; /* staging points sit on the kerb, clear of the w/2+1.35 carriageway test */
+ return [c[0]+best.tz*side*want,c[1]-best.tx*side*want]; }
+function stagePoint(r,c,side,hint){
+ /* Crosswalk staging point on the kerb of road r. At an intersection the raw
+    point can land on the CROSSING street (e.g. staging for the east-west road
+    at its junction sits on the north-south road's centreline, and the NPC
+    then walks down the middle of that street). Slide along r's kerb — toward
+    the hint point's side first — until the spot is clear of every
+    carriageway: the corner of the junction, where a pedestrian waits. */
+ let p=crossPoint(r,c,side);
+ if(!roadInfo(p[0],p[1]))return p;
+ let best=null;
+ for(let i=0;i<r.pts.length-1;i++){ const s=segInfo(c[0],c[1],r.pts[i][0],r.pts[i][1],r.pts[i+1][0],r.pts[i+1][1]); if(!best||s.d<best.d)best=s; }
+ if(!best)return p;
+ const tx=best.tx, tz=best.tz;
+ const pref=((hint[0]-p[0])*tx+(hint[1]-p[1])*tz)>=0?1:-1;
+ const offs=[0];
+ for(let d=2.5;d<=15;d+=2.5){ offs.push(pref*d); offs.push(-pref*d); }
+ for(const o of offs){ const q=[p[0]+tx*o,p[1]+tz*o]; if(!roadInfo(q[0],q[1]))return q; }
+ return p;
+}
+function setNpcTarget(n,x,z){
+ /* Build the waypoint queue. For EVERY road the straight line would cross,
+    detour through that road's crosswalk: a staging point on this side, then
+    one on the far side, nearest crossing first. The first waypoint becomes
+    the immediate target (the old code queued the crosswalk point BEHIND the
+    destination, so NPCs walked straight across the carriageway and only
+    visited the crosswalk after arriving). Arrival shifts the next waypoint
+    in, so the NPC crosses each road at its crosswalk, never mid-block. */
+ const legs=[];
+ for(const r of ROADS){ const a=roadSide(r,n.x,n.z), b=roadSide(r,x,z);
+  if(a.d<42&&b.d<42&&a.s!==b.s){ let best=null,bd=1e9;
+   for(const c of r.cross){ const d=Math.hypot(c[0]-(n.x+x)/2,c[1]-(n.z+z)/2); if(d<bd){bd=d;best=c;} }
+   if(best)legs.push({r:r,c:best,d:Math.hypot(best[0]-n.x,best[1]-n.z)}); } }
+ legs.sort((p,q)=>p.d-q.d);
+ n.q=[]; let cx=n.x, cz=n.z;
+ for(const L of legs){ const a=roadSide(L.r,cx,cz), b=roadSide(L.r,x,z);
+  if(a.s===b.s)continue; /* an earlier detour already put us on the far side */
+  const near=stagePoint(L.r,L.c,a.s,[cx,cz]), far=stagePoint(L.r,L.c,b.s,[x,z]);
+  n.q.push(near); n.q.push(far); cx=far[0]; cz=far[1]; }
+ n.q.push([x,z]);
+ const first=n.q.shift(); n.tx=first[0]; n.tz=first[1];
+}
 function updateWorld(dt,t,ts){
  /* NPC wander */
  npcRt.forEach((n,i)=>{
   n.wt-=dt;
   if(n.wt<=0){ n.wt=rnd(2.5,6);
    /* stroll around the anchor for this time of day (port in the morning,
-      shops at noon, home at night...) — far anchors mean a real walk over */
-   const anch=(NPC_ROUTES[n.def.id]||[])[timeIdx()];
-   const ax=anch?anch[0]:n.x, az=anch?anch[1]:n.z;
-   for(let k=0;k<8;k++){ const nx=ax+rnd(-8,8), nz=az+rnd(-7,7);
-    if(groundY(nx,nz)>0.2&&!collide(nx,nz,0.7)){ n.tx=nx; n.tz=nz; break; } }
+      shops at noon, home at night...) — far anchors mean a real walk over.
+      Targets are snapped onto sidewalks / plazas, never the carriageway.
+      Never re-plan mid-crossing: while on the carriageway the NPC keeps
+      walking to its current waypoint (the far kerb of the crosswalk) —
+      re-targeting there used to turn it around and send it diagonally
+      back across the asphalt. */
+   if(!roadInfo(n.x,n.z)){
+    const anch=(NPC_ROUTES[n.def.id]||[])[timeIdx()];
+    const ax=anch?anch[0]:n.x, az=anch?anch[1]:n.z;
+    for(let k=0;k<8;k++){ let nx=ax+rnd(-8,8), nz=az+rnd(-7,7);
+     const sn=roadSnap(nx,nz); nx=sn[0]; nz=sn[1];
+     if(groundY(nx,nz)>0.2&&!collide(nx,nz,0.7)&&!roadInfo(nx,nz)){ setNpcTarget(n,nx,nz); break; } }
+   }
   }
-  const dx=n.tx-n.x, dz=n.tz-n.z, dist=Math.hypot(dx,dz);
+  let dx=n.tx-n.x, dz=n.tz-n.z, dist=Math.hypot(dx,dz);
+  if(dist<0.35&&n.q&&n.q.length){ const q=n.q.shift(); n.tx=q[0]; n.tz=q[1]; dx=n.tx-n.x; dz=n.tz-n.z; dist=Math.hypot(dx,dz); }
   const m=npcMeshes[i];
+  const nearP=m&&(Math.abs(n.x-player.x)<130&&Math.abs(n.z-player.z)<130);
+  if(m)m.visible=!!nearP;
   if(dist>0.3){ const spd=dist>25?5.5:2.4; const sp=Math.min(dist,dt*spd); n.x+=dx/dist*sp; n.z+=dz/dist*sp; n.heading=Math.atan2(dx,dz);
-   if(m){ m.position.set(n.x,groundY(n.x,n.z),n.z); m.rotation.y=n.heading;
+   if(nearP){ m.rotation.y=n.heading;
     const lg=m.userData.legs; if(lg){ lg[0].rotation.x=Math.sin(t*9+i)*0.5; lg[1].rotation.x=-Math.sin(t*9+i)*0.5; }
     const am=m.userData.arms; if(am){ am[0].rotation.x=-Math.sin(t*9+i)*0.38; am[1].rotation.x=Math.sin(t*9+i)*0.38; } }
-  } else if(m){ const lg=m.userData.legs; if(lg){ lg[0].rotation.x=0; lg[1].rotation.x=0; }
+  } else if(nearP){ const lg=m.userData.legs; if(lg){ lg[0].rotation.x=0; lg[1].rotation.x=0; }
    const am=m.userData.arms; if(am){ am[0].rotation.x=0; am[1].rotation.x=0; } }
+  /* Kerb push: an NPC must never linger on the carriageway. If a step (or a
+     spawn) left it on the asphalt and it is not following a planned crosswalk
+     detour (queue non-empty) toward the far side, slide it out to the kerb. */
+  const ri=roadInfo(n.x,n.z);
+  if(ri&&!(n.q&&n.q.length)){ const cs=roadSide(ri.road,n.x,n.z), tsd=roadSide(ri.road,n.tx,n.tz);
+   if(tsd.s===cs.s){ const want=ri.road.w/2+1.6; n.x=ri.cx+ri.nx*want; n.z=ri.cz+ri.nz*want; } }
+  if(nearP)m.position.set(n.x,groundY(n.x,n.z),n.z); /* always sync: an idle NPC must never sit at the world origin */
  });
  if(MODE==="boat"){ updateBoat(dt,t); return; }
  if(MODE==="fish"){ updateFishVisual(dt,t); syncActorMeshes(t); return; }
@@ -2138,6 +2484,9 @@ function updateCamera(dt){
  else if(S.inCar){ tx=car.x; tz=car.z; ty=groundY(car.x,car.z)+1; dist=16; }
  else { tx=player.x; tz=player.z; ty=player.y+1.4; }
  if(MODE==="fish"&&FST&&FST.bob){ tx=(player.x+FST.bob.x)/2; tz=(player.z+FST.bob.z)/2; ty=1; dist=15; }
+ /* portrait: pull the camera back and raise the pitch a little so the same
+    surroundings fit the narrow frame (the FOV widening happens in onResize) */
+ if(portraitView){ dist*=1.38; pitch=Math.min(1.08,pitch+0.09); }
  const cx=tx-Math.sin(camYaw)*Math.cos(pitch)*dist;
  const cz=tz-Math.cos(camYaw)*Math.cos(pitch)*dist;
  const cy=ty+Math.sin(pitch)*dist;
@@ -2170,12 +2519,14 @@ function updateOrientation(){
  let typeLand=false;
  try{ typeLand=!!(window.screen&&screen.orientation&&String(screen.orientation.type||"").indexOf("landscape")===0); }catch(e){}
  const lockedLand = !portraitPx && (osLockHeld || typeLand);
- /* in-game + portrait + no OS landscape lock -> force landscape by rotating the app.
-    The title screen never rotates (its content is taller than a rotated viewport);
-    there the rotate-guidance overlay remains the final fallback instead.
-    When the device really turns landscape, portrait goes false and the rotated
-    display lifts automatically — the switch works in both directions. */
- const rot = portrait && !lockedLand && gameStarted && rotArm;
+ /* Portrait is a first-class orientation: by default (orientMode "auto") the
+    game simply follows the device — no rotate overlay, no rotated display.
+    The rotated display / OS lock only engage when the player explicitly
+    picks 画面の向き：横に固定 in the settings (orientMode "landscape").
+    When the device really turns landscape, portrait goes false and any
+    rotated display lifts automatically — the switch works both ways. */
+ const wantLand = !!(typeof S!=="undefined" && S && S.orientMode==="landscape");
+ const rot = wantLand && portrait && !lockedLand && gameStarted && rotArm;
  document.body.classList.toggle("rot-fallback",rot);
  document.body.classList.toggle("portrait",portrait && !rot);
  /* whenever the fallback flips, the renderer's buffer size must be rebuilt for
@@ -2223,7 +2574,13 @@ function onResize(){
     old ratio in some webviews. In rot-fallback s is the swapped size, so
     this is setSize(windowHeight, windowWidth) with aspect height/width. */
  renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
- renderer.setSize(s.w,s.h); camera.aspect=s.w/s.h; camera.updateProjectionMatrix();
+ renderer.setSize(s.w,s.h); camera.aspect=s.w/s.h;
+ /* portrait narrows the horizontal view: widen the FOV so the surroundings
+    stay as readable as in landscape. Recomputed on every resize, so turning
+    the device switches the camera automatically. */
+ portraitView = s.h>s.w;
+ camera.fov = portraitView?74:55;
+ camera.updateProjectionMatrix();
 }
 window.addEventListener("resize",onResize);
 window.addEventListener("orientationchange",()=>{ updateOrientation(); setTimeout(onResize,80); });
@@ -2265,6 +2622,105 @@ function updateCar(dt,t){
  player.x=car.x; player.z=car.z; player.y=groundY(car.x,car.z);
 }
 function parkName(){ const p=PARKINGS.find(p=>Math.hypot(p.x-car.x,p.z-car.z)<7); return p?p.n:"道路"; }
+/* ================= AMBIENT TRAFFIC + TRAIN (v9): the roads and rails are alive ================= */
+const traffic=[], trafficHeads=[];
+let trafficBuilt=false, train=null;
+function makeTrafficCar(color,pts,speed,phase,closed){
+ const g=makeCarMesh(color); g.userData.driver.visible=false;
+ const hl=new THREE.SpriteMaterial({map:glowTex(),color:"#ffe9b0",transparent:true,opacity:0.1,depthWrite:false,blending:THREE.AdditiveBlending});
+ const sp=new THREE.Sprite(hl); sp.scale.set(3.6,1.8,1); sp.position.set(2.2,0.75,0); g.add(sp); trafficHeads.push(hl);
+ [0.55,-0.55].forEach(oz=>{ const d=new THREE.Mesh(new THREE.SphereGeometry(0.09,6,6),new THREE.MeshBasicMaterial({color:"#fff3c4"})); d.position.set(1.83,0.72,oz); g.add(d); });
+ [0.55,-0.55].forEach(oz=>{ const d=new THREE.Mesh(new THREE.SphereGeometry(0.08,6,6),new THREE.MeshBasicMaterial({color:"#e0483a"})); d.position.set(-1.83,0.74,oz); g.add(d); });
+ scene.add(g);
+ const segs=[]; let total=0; const n=closed?pts.length:pts.length-1;
+ for(let i=0;i<n;i++){ const a=pts[i], b=pts[(i+1)%pts.length]; const L=Math.hypot(b[0]-a[0],b[1]-a[1]); segs.push({a:a,b:b,L:L,s0:total}); total+=L; }
+ const car={g:g,segs:segs,total:total,speed:speed,phase:phase||0,closed:!!closed,x:pts[0][0],z:pts[0][1]};
+ traffic.push(car); return car;
+}
+function pathPos(car,dist){
+ let d, rev=false;
+ if(car.closed){ d=((dist%car.total)+car.total)%car.total; }
+ else { const T=car.total*2; d=((dist%T)+T)%T; if(d>car.total){ d=T-d; rev=true; } }
+ for(const s of car.segs){ if(d<=s.s0+s.L||s===car.segs[car.segs.length-1]){ const t=s.L?clamp((d-s.s0)/s.L,0,1):0;
+   let dx=(s.b[0]-s.a[0])/(s.L||1), dz=(s.b[1]-s.a[1])/(s.L||1); if(rev){ dx=-dx; dz=-dz; }
+   return [s.a[0]+(s.b[0]-s.a[0])*t, s.a[1]+(s.b[1]-s.a[1])*t, dx, dz]; } }
+ return [0,0,1,0];
+}
+function buildTrain(){
+ const pts=[[-172,20.6],[-120,21.2],[-70,22.2],[-30,22.6],[0,21.6],[30,20.8],[58,19.6],[82,17.6],[100,15.2]];
+ makeRibbon(pts,2.4,0x6a655c,null); /* ballast bed */
+ const curve=new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(p[0],0,p[1])));
+ const len=curve.getLength(), n=Math.floor(len/2.3);
+ const slIM=new THREE.InstancedMesh(new THREE.BoxGeometry(0.34,0.07,1.9),mat("#5d4a36"),n);
+ const M=new THREE.Matrix4(),Q=new THREE.Quaternion(),P=new THREE.Vector3(),Sc=new THREE.Vector3(1,1,1),E=new THREE.Euler();
+ for(let i=0;i<n;i++){ const u=i/n, p=curve.getPoint(u), tan=curve.getTangent(u);
+  P.set(p.x,terrainH(p.x,p.z)+0.13,p.z); E.set(0,Math.atan2(tan.x,tan.z)+Math.PI/2,0); Q.setFromEuler(E); M.compose(P,Q,Sc); slIM.setMatrixAt(i,M); }
+ slIM.instanceMatrix.needsUpdate=true; scene.add(slIM);
+ [-0.72,0.72].forEach(off=>{ const rp=pts.map((p,i)=>{ const a=pts[Math.max(0,i-1)], b=pts[Math.min(pts.length-1,i+1)];
+   let dx=b[0]-a[0], dz=b[1]-a[1]; const L=Math.hypot(dx,dz)||1; dx/=L; dz/=L; return [p[0]-dz*off,p[1]+dx*off]; });
+  makeRibbon(rp,0.14,0xb9c1c7,null); });
+ const loco=new THREE.Group();
+ box(4.8,1.5,2.2,"#2f7f8a",0,1.15,0,loco);
+ box(4.9,0.35,2.3,"#f2f2ee",0,1.95,0,loco,false);
+ box(1.7,1.1,2.05,"#2f7f8a",-1.2,2.6,0,loco);
+ box(1.5,0.7,1.9,"#bfe0ea",-1.2,2.65,0.02,loco,false);
+ box(0.5,0.5,0.5,"#3a4046",1.9,2.2,0,loco,false);
+ [[1.7,0.8],[1.7,-0.8],[-1.7,0.8],[-1.7,-0.8]].forEach(([wx,wz])=>{ const w=new THREE.Mesh(new THREE.CylinderGeometry(0.42,0.42,0.2,10),mat("#22282d")); w.rotation.x=Math.PI/2; w.position.set(wx,0.42,wz); loco.add(w); });
+ const hl=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex(),color:"#ffe9b0",transparent:true,opacity:0.1,depthWrite:false,blending:THREE.AdditiveBlending}));
+ hl.scale.set(3,2,1); hl.position.set(2.7,1.5,0); loco.add(hl); trafficHeads.push(hl.material);
+ scene.add(loco);
+ const wag=new THREE.Group();
+ box(5.6,1.7,2.2,"#e8e4da",0,1.3,0,wag);
+ box(5.7,0.3,2.3,"#2f7f8a",0,2.3,0,wag,false);
+ box(5.0,0.62,2.26,"#bfe0ea",0,1.55,0,wag,false);
+ [[2.2,0.8],[2.2,-0.8],[-2.2,0.8],[-2.2,-0.8]].forEach(([wx,wz])=>{ const w=new THREE.Mesh(new THREE.CylinderGeometry(0.42,0.42,0.2,10),mat("#22282d")); w.rotation.x=Math.PI/2; w.position.set(wx,0.42,wz); wag.add(w); });
+ scene.add(wag);
+ const dwellX=[-160,-22,58,82], dwells=[];
+ for(let i=0;i<=240;i++){ const u=i/240, p=curve.getPoint(u); for(const sx of dwellX){ if(Math.abs(p.x-sx)<1.4&&!dwells.some(d=>Math.abs(d.x-sx)<3))dwells.push({s:u*len,x:sx}); } }
+ train={curve:curve,len:len,loco:loco,wag:wag,s:12,dir:1,dwell:0,dwells:dwells,lastDwell:-999};
+}
+function placeOnTrack(g,s){
+ const tr=train, u=clamp(s/tr.len,0,1), p=tr.curve.getPoint(u), tan=tr.curve.getTangent(u);
+ g.position.set(p.x,terrainH(p.x,p.z)+0.16,p.z);
+ g.rotation.y=Math.PI/2-Math.atan2(tan.x*tr.dir,tan.z*tr.dir);
+}
+function updateTrain(dt){
+ const tr=train; if(!tr)return;
+ const near=Math.abs(player.x)<540&&Math.abs(player.z-20)<540;
+ tr.loco.visible=tr.wag.visible=near; if(!near)return;
+ if(tr.dwell>0)tr.dwell-=dt;
+ else { tr.s+=tr.dir*8.2*dt;
+  if(tr.s>=tr.len-2){ tr.s=tr.len-2; tr.dir=-1; tr.dwell=3; }
+  else if(tr.s<=2){ tr.s=2; tr.dir=1; tr.dwell=3; }
+  else for(const d of tr.dwells){ if(Math.abs(tr.s-d.s)<0.9&&Math.abs(tr.lastDwell-d.s)>4){ tr.dwell=2.6; tr.lastDwell=d.s; break; } } }
+ placeOnTrack(tr.loco,tr.s);
+ placeOnTrack(tr.wag,tr.s-tr.dir*7.4);
+}
+function buildTraffic(){
+ if(trafficBuilt)return; trafficBuilt=true;
+ makeTrafficCar("#c8cdd2",[[-52,22.65],[58,22.65]],7.5,0,false);
+ makeTrafficCar("#a33f35",[[58,25.35],[-52,25.35]],7,40,false);
+ makeTrafficCar("#3f5a78",[[-196,29.6],[-168,28.6],[-120,26.6],[-80,25.6],[-58,25.4]],8,90,false);
+ makeTrafficCar("#d8d3c8",[[1420,-497.6],[1592,-497.6]],9,0,false);
+ makeTrafficCar("#7a8894",[[1592,-492.4],[1420,-492.4]],9,120,false);
+ makeTrafficCar("#4a4f55",[[1507.4,-584],[1507.4,-406]],8.5,60,false);
+ makeTrafficCar("#8a6a4a",[[1502.6,-406],[1502.6,-584]],8.5,180,false);
+ buildTrain();
+}
+function updateTraffic(dt,t){
+ if(!trafficBuilt){ if(typeof scene==="undefined"||!scene)return; buildTraffic(); }
+ for(const c of traffic){
+  const near=Math.abs(c.x-player.x)<240&&Math.abs(c.z-player.z)<240;
+  c.g.visible=near; if(!near)continue;
+  const p=pathPos(c,t*c.speed+c.phase);
+  c.x=p[0]; c.z=p[1];
+  c.g.position.set(p[0],groundY(p[0],p[1])+0.06,p[1]);
+  const target=Math.PI/2-Math.atan2(p[2],p[3]);
+  const diff=((target-c.g.rotation.y+Math.PI*3)%(Math.PI*2))-Math.PI;
+  c.g.rotation.y+=diff*Math.min(1,dt*4);
+ }
+ updateTrain(dt);
+}
 /* ================= CONTEXT ACTION ================= */
 let actCtx=null;
 function nearestWaterCast(){
@@ -2951,7 +3407,7 @@ function renderRecord(){
    return `<div class="kv"><span>${n.ic} ${n.n}</span><span class="heart">${hearts}</span></div>`; }).join("");
 }
 /* ================= ONLINE (PeerJS) ================= */
-const NET_PREFIX="fishingislands-"; const GAME_VER="8";
+const NET_PREFIX="fishingislands-"; const GAME_VER="9";
 let net={peer:null,conn:null,isHost:false,code:null,partner:null,lastPing:0,everConnected:false,joinTimer:null,joinTries:0,hostTries:0};
 /* PeerJS cloud (0.peerjs.com) + STUN + free TURN relay, so NAT越えでもつながりやすくする */
 const PEER_OPTS={debug:0,host:"0.peerjs.com",port:443,path:"/",secure:true,config:{iceServers:[
@@ -3099,11 +3555,12 @@ $("btnOnlineTop").addEventListener("click",()=>{ openPanel("panelOnline"); netSt
 /* ================= NAV / SETTINGS ================= */
 function goWorld(){
  gameStarted=true;
- /* Auto-landscape sequence: forceLandscape() (called from startGame) first
-    tries fullscreen + the OS orientation lock. ~0.8s after start we re-judge:
-    if the phone is still portrait, arm the CSS rotated display so it applies
-    automatically — the player never has to touch the OS rotation toggle.
-    A later re-check covers slow fullscreen transitions on webviews. */
+ /* Landscape sequence (only when the player picked 画面の向き：横に固定):
+    forceLandscape() first tries fullscreen + the OS orientation lock; ~0.8s
+    after start we re-judge and arm the CSS rotated display if the phone is
+    still portrait. In the default おまかせ mode nothing here rotates
+    anything — updateOrientation() gates the fallback on the setting, and
+    portrait simply plays as portrait. */
  rotArm=false; updateOrientation();
  setTimeout(()=>{ rotArm=true; updateOrientation(); onResize();
   if(document.body.classList.contains("rot-fallback")) toast("🔄 回転表示で横画面にしたよ（スマホは縦のままでOK）");
@@ -3179,15 +3636,15 @@ function startGame(){
  ac();
  if(typeof THREE==="undefined"){ toast("3Dライブラリを読み込めなかった…通信環境を確認してね"); return; }
  applyPlayerName();
- forceLandscape();
+ if(S.orientMode==="landscape")forceLandscape();
  goWorld();
  if(!S.guideSeen){ S.guideSeen=true; save(); setTimeout(()=>openPanel("panelHow"),400); }
 }
 $("btnStart").addEventListener("click",startGame);
 $("btnStartFs").addEventListener("click",startGame);
 $("btnForceFs").addEventListener("click",()=>{ if(curScreen==="title"){ startGame(); } else { forceLandscape(); } });
-$("btnRotateTitle").addEventListener("click",()=>{ forceLandscape(); });
-$("btnRotateHud").addEventListener("click",()=>{ forceLandscape(); });
+$("btnRotateTitle").addEventListener("click",()=>{ toggleOrient(); });
+$("btnRotateHud").addEventListener("click",()=>{ if(S.orientMode!=="landscape"){ toggleOrient(); } else { forceLandscape(); } });
 $("btnHowTitle").addEventListener("click",()=>openPanel("panelHow"));
 $("btnHow").addEventListener("click",()=>openPanel("panelHow"));
 $("btnDex").addEventListener("click",()=>{ renderDex(); openPanel("panelDex"); });
@@ -3209,6 +3666,17 @@ function refreshSettingsUI(){
  const e="🍀 かんたんモード："+(S.easy?"ON":"OFF"), a="🎯 オート合わせ："+(S.autoHook?"ON":"OFF");
  $("btnEasyTitle").textContent=e; $("btnAutoTitle").textContent=a;
  $("btnEasyHow").textContent=e; $("btnAutoHow").textContent=a;
+ const o="📐 画面の向き："+(S.orientMode==="landscape"?"横に固定":"おまかせ");
+ $("btnRotateTitle").textContent=o; $("btnOrientHow").textContent=o;
+}
+/* Orientation setting: おまかせ (default) follows the device as-is — portrait
+   plays as portrait. 横に固定 opts into the old behaviour: OS landscape lock
+   first, CSS rotated display as the fallback. */
+function toggleOrient(){
+ S.orientMode=(S.orientMode==="landscape")?"auto":"landscape"; save(); refreshSettingsUI(); se("pop");
+ if(S.orientMode==="landscape"){ forceLandscape(); toast("📐 画面の向き：横に固定（横画面で遊ぶよ）"); }
+ else { try{ if(window.screen&&screen.orientation&&screen.orientation.unlock)screen.orientation.unlock(); }catch(e){}
+  osLockHeld=false; rotArm=false; updateOrientation(); onResize(); toast("📐 画面の向き：おまかせ（端末の向きにそのまま合わせるよ）"); }
 }
 function toggleEasy(){ S.easy=!S.easy; save(); refreshSettingsUI(); toast(S.easy?"🍀 かんたんモード ON（連打が少なくて済むよ）":"かんたんモード OFF"); se("pop"); }
 function toggleAuto(){ S.autoHook=!S.autoHook; save(); refreshSettingsUI(); toast(S.autoHook?"🎯 オート合わせ ON（アタリで自動で合わせる）":"オート合わせ OFF（自分で合わせよう）"); se("pop"); }
@@ -3216,6 +3684,7 @@ $("btnEasyTitle").addEventListener("click",toggleEasy);
 $("btnAutoTitle").addEventListener("click",toggleAuto);
 $("btnEasyHow").addEventListener("click",toggleEasy);
 $("btnAutoHow").addEventListener("click",toggleAuto);
+$("btnOrientHow").addEventListener("click",()=>{ toggleOrient(); });
 /* ================= INIT ================= */
 $("nameInput").value=S.playerName||"つりびと";
 if(groundY(player.x,player.z)<0.15){ player.x=0; player.z=34; }
@@ -3271,10 +3740,10 @@ const CITY={x0:1395,x1:1615,z0:-605,z1:-385,cx:1505,cz:-495};
 /* dest: main {x,z} on 天音島 / ham id / city spot key / resort */
 const ST_MAIN={
  shiosai:{n:"潮騒",x:58,z:20,desc:"始発駅。自宅のある漁村・潮騒町の玄関"},
- kawabe:{n:"川辺",x:-22,z:30,desc:"川風川の橋のたもと。川釣りの拠点"},
+ kawabe:{n:"川辺",x:-44,z:36,desc:"町の西の玄関。公園と畑が近い、川風の通る駅"},
  minato:{n:"湊",x:82,z:18,desc:"港町。フェリー乗り場と魚市場が近い"},
  sunahama:{n:"砂浜",x:32,z:48,desc:"砂浜の立ち釣りスポット最寄り"},
- nishiumi:{n:"西凪",x:-160,z:22,desc:"西凪町の小さな駅"},
+ nishiumi:{n:"西凪",x:-160,z:34,desc:"西凪町の小さな駅"},
  yamanobori:{n:"山登",x:16,z:-96,desc:"北の山々への登山口"},
  ikenohotori:{n:"池ノ畔",x:-44,z:-2,desc:"眠の池のほとり。池釣りの名所"},
 };
@@ -3473,8 +3942,10 @@ function v5OnNewDay(slept){
 "use strict";
 /* ================= V5 WORLD BUILDING ================= */
 let v5Built=false, gResort=null, gCity=null, hamletGroups=[], catG=null, catRt={x:-18,z:38,tx:-18,tz:38,wt:2,heading:0};
+let cityTowerMat=null; /* buildCity registers the tower material so applyTimeOfDay can swap in the lit night facade */
 let wheelRide=null;
 function v5House(b,parent){
+ resolveB(b);
  const g=new THREE.Group();
  const gy=(parent&&parent.userData.gy!==undefined)?parent.userData.gy:terrainH(b.x,b.z);
  const baseY=(parent&&parent.userData.baseY!==undefined)?parent.userData.baseY:gy;
@@ -3550,6 +4021,7 @@ function v5Palm(x,z,s,parent,baseY){
  colliders.push({x:x,z:z,r:0.4*s});
  return g;
 }
+let _groundTexOverride=null; /* buildCity sets this to the pavement tiles while its ground mesh is built */
 function groundMesh(cx,cz,w,d,sx,sz,hFn,colFn){
  const geo=new THREE.PlaneGeometry(w,d,sx,sz); geo.rotateX(-Math.PI/2);
  const pos=geo.attributes.position, colors=[];
@@ -3560,7 +4032,7 @@ function groundMesh(cx,cz,w,d,sx,sz,hFn,colFn){
  }
  geo.setAttribute("color",new THREE.Float32BufferAttribute(colors,3));
  geo.computeVertexNormals();
- const gt=grainTex().clone(); gt.needsUpdate=true; gt.repeat.set(Math.max(2,w/7),Math.max(2,d/7));
+ const gt=(_groundTexOverride||grainTex()).clone(); gt.needsUpdate=true; gt.repeat.set(Math.max(2,w/7),Math.max(2,d/7));
  const m=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({vertexColors:true,map:gt}));
  m.position.set(cx,0,cz); m.receiveShadow=true;
  return m;
@@ -3569,11 +4041,14 @@ const C_GRASS=new THREE.Color("#5d8f52"),C_GRASS2=new THREE.Color("#6fa35f"),C_G
       C_DIRT=new THREE.Color("#8a7a56"),C_SAND=new THREE.Color("#ddd09a"),
       C_ROCK=new THREE.Color("#8a857c"),C_DEEP=new THREE.Color("#336e94"),C_SHAL=new THREE.Color("#6fb3a4"),
       C_ROAD=new THREE.Color("#9aa0a5"),C_CITY=new THREE.Color("#b4b9bd");
-const _stdTmp=new THREE.Color();
+const _stdTmp=new THREE.Color(), _stdTmp2=new THREE.Color();
 function stdCol(h,x,z){ if(h<-1.4)return C_DEEP; if(h<-0.15)return C_SHAL; if(h<0.75)return C_SAND; if(h>7.2)return C_ROCK;
  const n=vn(x*0.13,z*0.13);
- _stdTmp.copy(n<0.36?C_GRASS3:n<0.7?C_GRASS:C_GRASS2);
- if(vn(x*0.045+7,z*0.045-3)>0.78)_stdTmp.lerp(C_DIRT,0.45);
+ _stdTmp.copy(n<0.30?C_GRASS3:n<0.62?C_GRASS:C_GRASS2);
+ const n2=vn(x*0.045+7,z*0.045-3);
+ if(n2>0.74)_stdTmp.lerp(C_DIRT,0.62); else if(n2<0.16)_stdTmp.lerp(_stdTmp2.set("#7fae56"),0.4);
+ const spk=hash2(x*2.7+31,z*3.1-17);
+ if(spk>0.78)_stdTmp.offsetHSL(0,0.03,-0.055); else if(spk<0.13)_stdTmp.offsetHSL(0,0.01,0.05);
  return _stdTmp; }
 function buildV5World(){
  if(v5Built||typeof scene==="undefined"||!scene)return;
@@ -3601,6 +4076,9 @@ function buildResort(){
  B({x:1422,z:318,w:12,d:9,type:"v5",v5kind:"lodge",n:"夕凪ロッジ",ic:"🏨",c:"#e88a6a"});
  B({x:1452,z:320,w:9,d:8,type:"v5",v5kind:"souvenir",n:"お土産屋・夕凪",ic:"🎁",c:"#57b7cf"});
  B({x:1464,z:342,w:9,d:8,type:"v5",v5kind:"beachcafe",n:"ビーチカフェ",ic:"🏖️",c:"#f0a03f"});
+ addLampPost(1432,327,gResort,resortGround(1432,327));
+ addLampPost(1401,337,gResort,resortGround(1401,337));
+ addLampGlow(1422,resortGround(1422,326)+2.7,326,gResort,0.9);
  /* ferry dock west shore */
  box(16,0.3,4.4,"#a5713d",1396,0.62,344,gResort);
  const fs=textSprite("⛴️",150,3.6); fs.position.set(1392,3.4,344); gResort.add(fs);
@@ -3630,9 +4108,14 @@ function buildResort(){
 }
 function buildCity(){
  gCity=new THREE.Group(); scene.add(gCity);
+ _groundTexOverride=tileTex(); /* the whole city sits on pavement tiles, not grass */
  const terr=groundMesh(CITY.cx,CITY.cz,300,280,34,32,(x,z)=>{ const g=cityGround(x,z); return g===null?-2.5:g; },
   (h,x,z)=>{ if(h<-0.15)return C_SHAL; if(h<0.7)return C_SAND;
-   _stdTmp.copy(C_CITY); if(vn(x*0.2,z*0.2)>0.62)_stdTmp.offsetHSL(0,0,-0.045); return _stdTmp; });
+   const n=vn(x*0.16,z*0.16);
+   _stdTmp.copy(C_CITY); if(n>0.66)_stdTmp.offsetHSL(0,0,-0.075); else if(n<0.2)_stdTmp.offsetHSL(0,0,0.045);
+   if(Math.abs(z+495)<7||Math.abs(x-1505)<6.5)_stdTmp.offsetHSL(0,0,-0.03); /* avenues read slightly darker */
+   return _stdTmp; });
+ _groundTexOverride=null;
  gCity.add(terr);
  /* avenues */
  makeRibbonC([[1412,-495],[1505,-495],[1600,-495]],9,0x787f86,1.38);
@@ -3671,10 +4154,45 @@ function buildCity(){
   im.setColorAt(i,new THREE.Color(tintPal[Math.floor(hash2(s[0],s[1])*tintPal.length)]));
   colliders.push({x:s[0],z:s[1],r:4.6}); });
  im.instanceMatrix.needsUpdate=true; if(im.instanceColor)im.instanceColor.needsUpdate=true; gCity.add(im);
+ cityTowerMat=im.material;
+ /* rooftop clutter (AC housings, water tanks) so the towers stop reading as plain boxes from above */
+ const roofIM=new THREE.InstancedMesh(new THREE.BoxGeometry(2.2,1.1,1.8),mat("#9aa2a8"),spots.length);
+ spots.forEach((s,i)=>{ P.set(s[0]+(hash2(s[0],s[1])>0.5?1.6:-1.6),1.3+s[2]+0.55,s[1]+(hash2(s[1],s[0])>0.5?1.4:-1.4));
+  Sc.set(1,1,1); Q.identity(); M.compose(P,Q,Sc); roofIM.setMatrixAt(i,M); });
+ roofIM.instanceMatrix.needsUpdate=true; gCity.add(roofIM);
+ /* glowing shopfront signs on the big venues (unlit material: they shine day and night, neon after dark) */
+ [[1548,-526.6,"#ff5fd0","🕹️ プレイランド麗転"],[1435,-522.4,"#43d68a","🐟 麗転中央市場"],[1562,-456.4,"#ffc94d","🏬 麗転デパート"],[1505,-507.2,"#57b7cf","🚃 麗転駅"]].forEach(([x,z,cc,txt])=>{
+  const bd=box(9.6,1.15,0.24,cc,x,2.95,z,gCity,false); bd.material=new THREE.MeshBasicMaterial({color:cc});
+  const sl=makeLabel(txt,{h:0.82,bg:null,color:"#ffffff"}); sl.position.set(x,2.95,z+0.35); gCity.add(sl);
+ });
+ /* a couple of big rooftop ad boards on the tallest towers */
+ spots.slice().sort((a,b)=>b[2]-a[2]).slice(0,3).forEach((s,i)=>{
+  const bd=box(7.6,2.6,0.3,["#e0564a","#2f8fd0","#e8b84b"][i],s[0],1.3+s[2]+2.6,s[1],gCity,false);
+  bd.material=new THREE.MeshBasicMaterial({color:["#e0564a","#2f8fd0","#e8b84b"][i]});
+  const sl=makeLabel(["鈴田県 麗転市","🎣 つり島","🍣 うみづき"][i],{h:1.5,bg:null,color:"#ffffff"}); sl.position.set(s[0],1.3+s[2]+2.6,s[1]+0.4); gCity.add(sl);
+ });
  /* avenue centre dashes + a crosswalk at the central crossing */
  for(let x=1420;x<=1592;x+=9){ if(Math.abs(x-1505)<8)continue; box(3.4,0.05,0.4,"#f5f2e4",x,1.44,-495,gCity,false); }
  for(let z=-584;z<=-408;z+=9){ if(Math.abs(z+495)<8)continue; box(0.4,0.05,3.4,"#f5f2e4",1505,1.44,z,gCity,false); }
  for(let i=-2;i<=2;i++){ box(3.2,0.05,0.62,"#f7f7f2",1505,1.44,-488+i*1.15,gCity,false); box(0.62,0.05,3.2,"#f7f7f2",1498+i*1.15,1.44,-495,gCity,false); }
+ /* avenue lamps: the city stays lit all night */
+ for(let x=1432;x<=1592;x+=40)addLampPost(x,-489.8,gCity,1.3);
+ for(let x=1452;x<=1572;x+=40)addLampPost(x,-500.2,gCity,1.3);
+ [-578,-536,-452,-410].forEach(z=>addLampPost(1510.2,z,gCity,1.3));
+ [-557,-479,-431].forEach(z=>addLampPost(1499.8,z,gCity,1.3));
+ for(let x=1444;x<=1576;x+=44)addLampPost(x,-435.8,gCity,1.3);
+ for(let x=1466;x<=1554;x+=44)addLampPost(x,-444.2,gCity,1.3);
+ /* storefront spill at the venues */
+ [[1435,-521.5],[1472,-539],[1548,-525.5],[1562,-455.5],[1442,-441.5],[1505,-506]].forEach(([x,z])=>addLampGlow(x,4,z,gCity,1.05));
+ /* street trees in regular rows on the avenue sidewalks + cars parked along the kerbs */
+ for(let x=1424;x<=1588;x+=27){ if(Math.abs(x-1505)>10)v5Tree(x,-489.6,0.95,"#47884a",gCity,1.3); }
+ for(let x=1437;x<=1588;x+=27){ if(Math.abs(x-1505)>10)v5Tree(x,-500.4,0.95,"#47884a",gCity,1.3); }
+ for(let z=-580;z<=-412;z+=28){ if(Math.abs(z+495)>9&&Math.abs(z+440)>8)v5Tree(1499.4,z,0.95,"#47884a",gCity,1.3); }
+ for(let z=-566;z<=-412;z+=28){ if(Math.abs(z+495)>9&&Math.abs(z+440)>8)v5Tree(1510.6,z,0.95,"#47884a",gCity,1.3); }
+ [[1462,-501.8,0,"#b23a30"],[1552,-501.8,0,"#e9e9e6"],[1512.8,-468,Math.PI/2,"#3f5a78"],[1440,-434.4,0,"#4a4f55"]].forEach(([x,z,ry,cc])=>{
+  const c=makeCarMesh(cc); c.position.set(x,1.36,z); c.rotation.y=ry; gCity.add(c);
+  colliders.push({x:x,z:z,r:1.7});
+ });
  /* station signs at the other city stops */
  Object.keys(CITY_SPOTS).forEach(k=>{ if(k==="central")return; const s=CITY_SPOTS[k];
   const x=CITY.cx+s.dx, z=CITY.cz+s.dz;
@@ -3710,13 +4228,14 @@ function buildHamlet(h){
  /* vending machine + bench: the soul of a tiny station */
  box(1.15,1.95,0.78,"#d84a3a",h.x+5.4,hamletGround(h,h.x+5.4,h.z+10)+0.98,h.z+10,g);
  colliders.push({x:h.x+5.4,z:h.z+10,r:0.65});
+ addLampPost(h.x-6.5,h.z+10.5,g,hamletGround(h,h.x-6.5,h.z+10.5)); /* one warm lamp on every little platform */
  box(2.2,0.16,0.6,"#a5713d",h.x-4.5,hamletGround(h,h.x-4.5,h.z+10)+0.55,h.z+10,g,false);
  /* a few trees */
  for(let i=0;i<4;i++){ const x=h.x+rnd(-34,34), z=h.z+rnd(-30,6); const gy=hamletGround(h,x,z);
   if(gy>0.6)v5Tree(x,z,rnd(0.9,1.3),undefined,g,gy); }
  /* onsen at ゆのさと */
  if(h.id==="h_yuno"){
-  const ox=h.x+13,oz=h.z-4,oy=hamletGround(h,ox,oz);
+  const ox=h.x-18,oz=h.z+2,oy=hamletGround(h,ox,oz);
   const pool=new THREE.Mesh(new THREE.CylinderGeometry(3,3.3,0.8,14),mat("#8f8a82"));
   pool.position.set(ox,oy+0.4,oz); g.add(pool);
   const wtr=new THREE.Mesh(new THREE.CircleGeometry(2.7,14),new THREE.MeshLambertMaterial({color:"#aee2f5",transparent:true,opacity:0.92}));
@@ -3734,10 +4253,10 @@ function buildMainV5(){
  });
  /* --- restaurants in 潮騒町 --- */
  const R=(b)=>{ BUILDINGS3.push(b); makeHouse(b); };
- R({x:-52,z:18,w:9,d:8,type:"v5",v5kind:"ramen",n:"麺屋なみのり",ic:"🍜",c:"#e0564a"});
- R({x:48,z:20,w:9,d:8,type:"v5",v5kind:"sushi",n:"すし処うみづき",ic:"🍣",c:"#2f8fd0"});
- R({x:-58,z:36,w:9,d:8,type:"v5",v5kind:"cafe",n:"かふぇしおかぜ",ic:"☕",c:"#a5713d"});
- R({x:54,z:36,w:9,d:8,type:"v5",v5kind:"izakaya",n:"酒場よるねこ",ic:"🍶",c:"#5a4632"});
+ R({x:-53,z:16,w:9,d:8,type:"v5",v5kind:"ramen",n:"麺屋なみのり",ic:"🍜",c:"#e0564a"});
+ R({x:48,z:18,w:9,d:8,type:"v5",v5kind:"sushi",n:"すし処うみづき",ic:"🍣",c:"#2f8fd0"});
+ R({x:-58,z:30,w:9,d:8,type:"v5",v5kind:"cafe",n:"かふぇしおかぜ",ic:"☕",c:"#a5713d"});
+ R({x:54,z:30,w:9,d:8,type:"v5",v5kind:"izakaya",n:"酒場よるねこ",ic:"🍶",c:"#5a4632"});
  /* --- mailbox + garden + bulletin board near home --- */
  box(0.5,1.1,0.4,"#c94f3f",-20,terrainH(-20,37)+0.55,37,scene);
  const ml=makeLabel("📬 ポスト",{h:0.55}); ml.position.set(-20,terrainH(-20,37)+2,37); scene.add(ml);
