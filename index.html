@@ -61,6 +61,9 @@ button{font-family:inherit;cursor:pointer;touch-action:manipulation;}
 .title-menu{display:flex;flex-direction:column;gap:12px;width:min(340px,86vw);margin-top:26px;}
 .title-note{margin-top:18px;color:#eafcff;font-weight:700;font-size:13px;text-shadow:0 1px 3px rgba(20,80,110,.4);line-height:1.7;}
 .set-row{display:flex;gap:8px;width:min(340px,86vw);margin-top:12px;}
+.name-row{display:flex;gap:8px;align-items:center;width:min(340px,86vw);margin-top:16px;background:rgba(255,255,255,.94);border-radius:999px;padding:6px 10px 6px 16px;box-shadow:var(--shadow);}
+.name-row span{font-size:19px;flex:none;}
+#nameInput{flex:1;min-width:0;min-height:42px;border:none;background:transparent;font-family:inherit;font-weight:800;font-size:16px;letter-spacing:normal;text-transform:none;color:var(--ink);outline:none;padding:4px 2px;}
 .set-row .btn{flex:1;font-size:13px;padding:10px 6px;min-height:44px;}
 /* game / 3D */
 #scr-game{background:#79c7e3;}
@@ -122,8 +125,14 @@ button{font-family:inherit;cursor:pointer;touch-action:manipulation;}
   flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:10px;}
 #rotateMsg .ph{font-size:74px;animation:rot 2.2s ease-in-out infinite;}
 @keyframes rot{0%,25%{transform:rotate(0)}60%,100%{transform:rotate(90deg)}}
-body.portrait #rotateMsg{display:flex;}
-@media (orientation: portrait){#rotateMsg{display:flex;}}
+body.portrait:not(.rot-fallback) #rotateMsg{display:flex;}
+body.rot-fallback #rotateMsg{display:none !important;}
+/* forced-landscape fallback: when the OS orientation lock is unavailable and the
+   viewport stays portrait, rotate the whole app 90deg so it plays landscape.
+   #app is sized with swapped viewport units and spun around its centre. */
+body.rot-fallback #app{inset:auto;left:50%;top:50%;width:100vh;width:100dvh;height:100vw;height:100dvw;
+  transform:translate(-50%,-50%) rotate(90deg);}
+body.rot-fallback .sheet{max-height:94vw;}
 /* lists (panels) */
 .dex-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;}
 .dex-card{background:#fff;border-radius:14px;box-shadow:var(--shadow);padding:8px 6px;text-align:center;}
@@ -161,9 +170,11 @@ input[type=text]{width:100%;min-height:48px;border-radius:12px;border:2px solid 
 <section class="screen on" id="scr-title">
   <span class="title-fish">🐠</span>
   <div class="logo">つり島<span style="font-size:29px">🎣</span><span class="en">FISHING ISLANDS</span></div>
-  <div class="ver-badge">バージョン 2（3D）</div>
+  <div class="ver-badge">バージョン 3（3D）</div>
+  <div class="name-row"><span>🧑</span><input type="text" id="nameInput" maxlength="8" placeholder="なまえ（8文字まで）" autocomplete="off" /></div>
   <div class="title-menu">
     <button class="btn big coral" id="btnStart">▶ 島へ行く</button>
+    <button class="btn big sun" id="btnStartFs">⛶ 全画面で始める</button>
     <button class="btn big" id="btnHowTitle">📖 あそびかた</button>
     <button class="btn big ghost" id="btnSoundTitle">🔊 おと：ON</button>
   </div>
@@ -171,7 +182,7 @@ input[type=text]{width:100%;min-height:48px;border-radius:12px;border:2px solid 
     <button class="btn ghost" id="btnEasyTitle">🍀 かんたんモード：ON</button>
     <button class="btn ghost" id="btnAutoTitle">🎯 オート合わせ：ON</button>
   </div>
-  <p class="title-note">立体3Dの島を歩いて、好きな場所で釣り糸を垂らす。<br>釣って、売って、暮らして、図鑑をうめる島ライフ。<br>📱 横画面で遊んでね</p>
+  <p class="title-note">立体3Dの島を歩いて、好きな場所で釣り糸を垂らす。<br>釣って、売って、暮らして、図鑑をうめる島ライフ。<br>📱 「島へ行く」を押すと自動で横画面になるよ</p>
 </section>
 
 <!-- ===== GAME (3D) ===== -->
@@ -355,6 +366,7 @@ input[type=text]{width:100%;min-height:48px;border-radius:12px;border:2px solid 
   <div class="ph">📱</div>
   <div style="font-size:24px;font-weight:800">横画面にしてね！</div>
   <div style="font-weight:700;line-height:1.7">Fishing Islands は横画面専用だよ。<br>スマホを横向きに回してね🎣</div>
+  <button class="btn sun" id="btnForceFs" style="margin-top:10px">⛶ 全画面＋横画面を試す</button>
 </div>
 </div>
 <script>
@@ -494,6 +506,9 @@ const NPCS=[
  {id:"mio",n:"ミオ",ic:"👩‍🍳",col:"#e8b84b",lines:["食堂の海鮮丼、食べてって！","新鮮な魚が入ると店が賑わうの。","ごはんを食べると釣りの調子も上がるよ。"],fest:"今日は全品2割引！祭りバンザイ！"},
  {id:"kai",n:"カイ",ic:"👦",col:"#7ab8e8",lines:["ぼく船長になるのが夢！","ソナーで魚影を見つけるのが得意だよ。","沖にはマンボウがいるって本当？"],fest:"お祭りの太鼓、叩いてみたいな。"},
  {id:"hana",n:"ハナ",ic:"👵",col:"#c9a0e8",lines:["服屋のハナよ。おしゃれは人生を豊かにするわ。","池の金色のコイは幸運の印よ。","貝殻を集めるのが日課なの。"],fest:"祭りの浴衣、素敵でしょ？"},
+ {id:"yuta",n:"ユウタ",ic:"🧢",col:"#7ed491",lines:["公園の噴水、キラキラしてて好き！","ぼく貝殻を集めてるんだ。","新しい家が増えて、町がにぎやかだね。"],fest:"お祭りの太鼓、ぼくも叩いてみたい！"},
+ {id:"akari",n:"アカリ",ic:"👱‍♀️",col:"#f2c14e",bag:true,lines:["花畑のお花、今日もきれいだよ。","食堂の海鮮丼が大好き！","洗濯物が風に揺れてるのを見るのが好き。"],fest:"お祭りの日は浴衣を着るの♪"},
+ {id:"taro",n:"タロウ",ic:"🎣",col:"#5a8ab8",lines:["港で40年、船を見てきた男だ。","沖の魚影はソナーで探すのがコツだぞ。","若いもんにはまだまだ負けん。"],fest:"祭りの日は港が一番にぎわう！"},
 ];
 
 /* ================= STATE ================= */
@@ -591,6 +606,7 @@ function hintOf(f){
 }
 /* ================= SCREENS / PANELS ================= */
 let curScreen="title";
+let gameStarted=false; /* CSS rotate fallback only applies once the game has started */
 function show(id){ document.querySelectorAll(".screen").forEach(s=>s.classList.remove("on")); $(id).classList.add("on");
  curScreen=id.replace("scr-",""); window.scrollTo(0,0); }
 function openPanel(id){ $(id).classList.add("on"); }
@@ -657,6 +673,7 @@ $("btnSleep").addEventListener("click",()=>{
 let MODE="world"; /* world | fish | boat */
 let renderer, scene, camera, sunLight, hemiLight, waterMat, riverMat, fallMat, rainPts, lighthouseBeam, lighthouseLamp;
 let playerG, playerBodyMat, carG, partnerG, partnerCarG, boatG, myHouseRoofMat, partnerHouseRoofMat;
+let playerTag=null, partnerTag=null;
 let bobberG, fishShadowG, exclSprite, lineObj, rodObj;
 let npcMeshes=[], pickupMeshes=[], seaShadows=[], cloudGs=[];
 let camYaw=0.6, camPitch=0.46, camDist=14;
@@ -672,9 +689,14 @@ const BUILDINGS3=[
  {x:17,z:10,w:10,d:8,type:"cloth",n:"服屋",ic:"👕",c:"#e8a0bf"},
  {x:30,z:16,w:10,d:8,type:"food",n:"食堂",ic:"🍚",c:"#f0a03f"},
  {x:98,z:-2,w:9,d:7,type:"port",n:"港",ic:"⚓",c:"#8a9aad"},
+ {x:-36,z:14,w:9,d:8,type:"house2",n:"たなかさん家",ic:"🏠",c:"#f2d38a",plate:"たなか"},
+ {x:38,z:6,w:9,d:8,type:"house2",n:"すずきさん家",ic:"🏠",c:"#a8d8a0",plate:"すずき"},
+ {x:-14,z:45,w:9,d:8,type:"house2",n:"さとうさん家",ic:"🏠",c:"#f2a8c0",plate:"さとう"},
+ {x:16,z:47,w:9,d:8,type:"house2",n:"やまださん家",ic:"🏠",c:"#a0c8f2",plate:"やまだ"},
+ {x:88,z:12,w:9,d:8,type:"house2",n:"うみべさん家",ic:"🏠",c:"#ffd9a0",plate:"うみべ"},
 ];
 const PARKINGS=[{x:-30,z:46,n:"自宅前"},{x:100,z:12,n:"港の駐車場"},{x:24,z:56,n:"砂浜の駐車場"}];
-const BENCHES3=[{x:6,z:27},{x:-40,z:56}];
+const BENCHES3=[{x:6,z:27},{x:-40,z:56},{x:-6.5,z:47},{x:2.5,z:50.5}];
 const TREES3=[];
 function riverDist(x,z){
  let best=1e9;
@@ -739,6 +761,29 @@ function textSprite(text,size,scale){
  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthWrite:false}));
  sp.scale.set(scale||3,scale||3,1); return sp;
 }
+/* Text label sprite (name tags, name plates, shop signs). Redrawable via userData.setText. */
+function makeLabel(text,opt){
+ opt=opt||{};
+ const fs=opt.fs||46, padX=22, padY=12, H=opt.h||0.8;
+ const c=document.createElement("canvas");
+ const tex=new THREE.CanvasTexture(c);
+ const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthWrite:false}));
+ function draw(t){
+  const g=c.getContext("2d");
+  g.font="800 "+fs+"px 'M PLUS Rounded 1c','Hiragino Maru Gothic ProN',sans-serif";
+  c.width=Math.max(2,Math.ceil(g.measureText(t).width)+padX*2); c.height=fs+padY*2;
+  const x=c.getContext("2d");
+  if(opt.bg!==null){ x.fillStyle=opt.bg||"rgba(255,253,246,.95)";
+   const r=c.height/2; x.beginPath(); x.moveTo(r,0); x.lineTo(c.width-r,0); x.arc(c.width-r,r,r,-Math.PI/2,Math.PI/2);
+   x.lineTo(r,c.height); x.arc(r,r,r,Math.PI/2,Math.PI*1.5); x.closePath(); x.fill(); }
+  x.font="800 "+fs+"px 'M PLUS Rounded 1c','Hiragino Maru Gothic ProN',sans-serif";
+  x.fillStyle=opt.color||"#23404d"; x.textAlign="center"; x.textBaseline="middle";
+  x.fillText(t,c.width/2,c.height/2+2);
+  tex.needsUpdate=true; sp.scale.set(H*c.width/c.height,H,1);
+ }
+ draw(text); sp.userData.setText=draw;
+ return sp;
+}
 function makeChar(bodyColor,skinColor){
  const g=new THREE.Group();
  const body=new THREE.Mesh(new THREE.CylinderGeometry(0.42,0.55,0.95,10),mat(bodyColor));
@@ -779,10 +824,23 @@ function makeHouse(b){
  roof.castShadow=true; g.add(roof);
  if(b.type==="home")myHouseRoofMat=roofMat; if(b.type==="homeP")partnerHouseRoofMat=roofMat;
  box(1.5,2.3,0.25,"#8a5a2b",0,1.15,b.d/2+0.06,g);
+ box(1.5,1.3,0.1,"#ffffff",-b.w/4,2.1,b.d/2+0.03,g,false); box(1.5,1.3,0.1,"#ffffff",b.w/4,2.1,b.d/2+0.03,g,false);
  box(1.3,1.1,0.15,"#bfe6f5",-b.w/4,2.1,b.d/2+0.06,g,false); box(1.3,1.1,0.15,"#bfe6f5",b.w/4,2.1,b.d/2+0.06,g,false);
+ box(0.9,1.5,0.9,"#b08968",b.w/4,5.3,-b.d/5,g); /* chimney */
  const sign=textSprite(b.ic,150,2.6); sign.position.set(0,4.1,b.d/2+0.9); g.add(sign);
+ const isShop=["tackle","fishshop","cloth","food","port"].indexOf(b.type)>=0;
+ if(isShop){
+  /* shop signboard with the shop name + noren curtain over the door */
+  box(b.w*0.7,0.95,0.18,"#fff6e8",0,3.35,b.d/2+0.35,g);
+  const sl=makeLabel(b.ic+" "+b.n,{h:0.72,bg:null,color:"#5a4632"}); sl.position.set(0,3.35,b.d/2+0.5); g.add(sl);
+  for(let i=-1;i<=1;i++) box(0.52,0.95,0.07,b.c,i*0.56,1.95,b.d/2+0.32,g,false);
+ } else {
+  /* house name plate by the door */
+  const plateTxt=b.type==="home"?(S.playerName||"つりびと"):b.type==="homeP"?"ともだち":(b.plate||"");
+  if(plateTxt){ const pl=makeLabel(plateTxt,{h:0.52}); pl.position.set(1.45,1.7,b.d/2+0.3); g.add(pl); }
+ }
  scene.add(g);
- colliders.push({x:b.x,z:b.z,r:Math.max(b.w,b.d)*0.62});
+ colliders.push({x:b.x,z:b.z,r:Math.max(b.w,b.d)*0.40}); /* ~80% of the visual width */
  return g;
 }
 function makeTree(x,z,s){
@@ -791,11 +849,14 @@ function makeTree(x,z,s){
  trunk.position.y=0.8*s; trunk.castShadow=true; g.add(trunk);
  const season=seasonOf(S.day);
  const leafC=season===0?"#f2a8c0":season===2?"#e08a4a":season===3?"#5f8a6a":"#4da653";
- const leaf=new THREE.Mesh(new THREE.ConeGeometry(1.5*s,3.4*s,8),mat(leafC));
- leaf.position.y=(1.6+1.7)*s; leaf.castShadow=true; g.add(leaf);
- const leaf2=new THREE.Mesh(new THREE.SphereGeometry(1.15*s,8,7),mat(leafC));
- leaf2.position.y=2.6*s; leaf2.castShadow=true; g.add(leaf2);
- scene.add(g); colliders.push({x:x,z:z,r:0.8*s});
+ /* round, puffy canopy: three overlapping spheres on a trunk */
+ const c1=new THREE.Mesh(new THREE.SphereGeometry(1.5*s,10,8),mat(leafC));
+ c1.position.y=3.1*s; c1.castShadow=true; g.add(c1);
+ const c2=new THREE.Mesh(new THREE.SphereGeometry(1.02*s,9,7),mat(leafC));
+ c2.position.set(0.85*s,2.45*s,0.3*s); c2.castShadow=true; g.add(c2);
+ const c3=new THREE.Mesh(new THREE.SphereGeometry(0.95*s,9,7),mat(leafC));
+ c3.position.set(-0.8*s,2.55*s,-0.25*s); c3.castShadow=true; g.add(c3);
+ scene.add(g); colliders.push({x:x,z:z,r:0.45*s}); /* trunk-sized, not canopy-sized */
  return g;
 }
 function makeRibbon(points,width,color,y,opacity){
@@ -919,6 +980,7 @@ function buildWorld(){
  });
  /* buildings */
  BUILDINGS3.forEach(makeHouse);
+ buildTownDetails();
  /* port pier */
  const pierY=0.55;
  for(let i=0;i<7;i++) box(4.6,0.3,4.4,"#a5713d",110+i*4.6,pierY,6,scene);
@@ -939,7 +1001,7 @@ function buildWorld(){
  lighthouseBeam=new THREE.Mesh(new THREE.ConeGeometry(3.2,17,14,1,true),
    new THREE.MeshBasicMaterial({color:"#ffedb5",transparent:true,opacity:0.16,side:THREE.DoubleSide,depthWrite:false}));
  lighthouseBeam.rotation.z=Math.PI/2; lighthouseBeam.position.set(8.5,9.7,0); lh.add(lighthouseBeam);
- scene.add(lh); colliders.push({x:94,z:-58,r:3});
+ scene.add(lh); colliders.push({x:94,z:-58,r:1.9});
  /* lookout platform on peak */
  const pk=new THREE.Group(); pk.position.set(5,12.6,-64);
  const plat=new THREE.Mesh(new THREE.CylinderGeometry(4.4,4.4,0.35,14),mat("#a5713d")); plat.receiveShadow=true; plat.castShadow=true; pk.add(plat);
@@ -969,9 +1031,10 @@ function buildWorld(){
  /* rocks */
  for(let i=0;i<26;i++){ const x=rnd(-120,120), z=rnd(-90,90), h=terrainH(x,z);
   if(h<-1||h>10.5) continue;
-  const r=new THREE.Mesh(new THREE.DodecahedronGeometry(rnd(0.5,1.3)),mat("#9a938a"));
+  const rs=rnd(0.5,1.3);
+  const r=new THREE.Mesh(new THREE.DodecahedronGeometry(rs),mat("#9a938a"));
   r.position.set(x,h+0.2,z); r.rotation.set(rnd(0,3),rnd(0,3),0); r.castShadow=true; scene.add(r);
-  if(h>0.3)colliders.push({x:x,z:z,r:1});
+  if(h>0.3)colliders.push({x:x,z:z,r:rs*0.6});
  }
  /* flowers near town */
  for(let i=0;i<36;i++){ const x=rnd(-46,50), z=rnd(2,50), h=terrainH(x,z);
@@ -1005,6 +1068,12 @@ function buildWorld(){
  /* partner */
  partnerG=makeChar("#e8a0bf"); partnerG.visible=false; scene.add(partnerG);
  partnerCarG=makeCarMesh("#b8c9d4"); partnerCarG.visible=false; scene.add(partnerCarG);
+ /* name tags above heads (shown while online) */
+ playerTag=makeLabel(S.playerName||"つりびと",{h:0.62,bg:"rgba(25,55,70,.8)",color:"#ffffff"});
+ playerTag.position.y=2.85; playerTag.visible=false; playerG.add(playerTag);
+ partnerTag=makeLabel("ともだち",{h:0.62,bg:"rgba(25,55,70,.8)",color:"#ffffff"});
+ partnerTag.position.y=2.85; partnerG.add(partnerTag);
+ if(net.partner&&net.partner.name)partnerTag.userData.setText(net.partner.name);
  /* boat */
  boatG=new THREE.Group();
  box(4.6,0.7,2.2,"#e8e2d2",0,0.35,0,boatG);
@@ -1032,8 +1101,9 @@ function buildWorld(){
  /* NPC meshes */
  NPCS.forEach((n,i)=>{
   const m=makeChar(n.col); scene.add(m);
-  const label=textSprite(n.ic,140,2); label.position.y=2.9; m.add(label);
-  const nm=textSprite(n.n,110,1.7); /* kana drawn as text may be wide; keep icon only fallback */
+  const label=textSprite(n.ic,140,1.7); label.position.y=3.3; m.add(label);
+  const nm=makeLabel(n.n,{h:0.5}); nm.position.y=2.72; m.add(nm);
+  if(n.bag){ box(0.36,0.46,0.22,"#ffffff",0.58,0.72,0.08,m); box(0.2,0.16,0.05,"#e56a50",0.58,1.0,0.08,m,false); } /* shopping bag */
   npcMeshes.push(m);
  });
  /* sea fish shadows for boat mode */
@@ -1044,6 +1114,98 @@ function buildWorld(){
  respawnSeaShadows();
  applyWeather(); applyTimeOfDay(true);
  onResize();
+}
+/* ---------- town dressing: park, fields, lamps, laundry, port props ---------- */
+function buildTownDetails(){
+ const gy=(x,z)=>terrainH(x,z);
+ /* crosswalks over the main street */
+ [8,-20].forEach(cx=>{ for(let i=-2;i<=2;i++){ const z=24+i*1.15;
+  box(3.4,0.06,0.62,"#f7f7f2",cx,gy(cx,z)+0.1,z,scene,false); } });
+ /* street lamps along the roads */
+ [[-40,20.6],[-16,20.6],[16,20.6],[40,20.6],[64,20.6],[-24,41.4],[8,41.4],[36,41.4],[100,16]].forEach(([x,z])=>{
+  const y=gy(x,z);
+  const pole=new THREE.Mesh(new THREE.CylinderGeometry(0.09,0.12,3.1,7),mat("#3a4a55"));
+  pole.position.set(x,y+1.55,z); pole.castShadow=true; scene.add(pole);
+  const lamp=new THREE.Mesh(new THREE.SphereGeometry(0.3,10,8),new THREE.MeshBasicMaterial({color:"#ffe9a0"}));
+  lamp.position.set(x,y+3.25,z); scene.add(lamp);
+  colliders.push({x:x,z:z,r:0.3});
+ });
+ /* guardrail along the beach road (gap left at the x=24 road) */
+ [[-6,15],[33,42]].forEach(([x0,x1])=>{
+  for(let x=x0;x<=x1;x+=4.4){ box(0.16,0.75,0.16,"#c8d2d8",x,gy(x,52.5)+0.37,52.5,scene,false); }
+  const mx=(x0+x1)/2; box(x1-x0,0.14,0.1,"#e8eef2",mx,gy(mx,52.5)+0.66,52.5,scene,false);
+ });
+ /* park with a fountain, south of the z=38 street */
+ const fx=-2,fz=47, fy=gy(fx,fz);
+ const basin=new THREE.Mesh(new THREE.CylinderGeometry(2.1,2.3,0.75,14),mat("#b9c4c9"));
+ basin.position.set(fx,fy+0.37,fz); basin.castShadow=true; basin.receiveShadow=true; scene.add(basin);
+ const fwater=new THREE.Mesh(new THREE.CircleGeometry(1.85,14),new THREE.MeshLambertMaterial({color:"#7fc4e8",transparent:true,opacity:0.9}));
+ fwater.rotation.x=-Math.PI/2; fwater.position.set(fx,fy+0.72,fz); scene.add(fwater);
+ const pillar=new THREE.Mesh(new THREE.CylinderGeometry(0.26,0.36,1.5,8),mat("#9fb2ba"));
+ pillar.position.set(fx,fy+1.1,fz); pillar.castShadow=true; scene.add(pillar);
+ const ftop=new THREE.Mesh(new THREE.SphereGeometry(0.34,10,8),mat("#dcebf2"));
+ ftop.position.set(fx,fy+1.95,fz); scene.add(ftop);
+ colliders.push({x:fx,z:fz,r:2.2});
+ /* flower beds around the park */
+ [[-8,43],[3,43],[-8,51.5],[3,51.5]].forEach(([x,z])=>{
+  box(3.6,0.4,1.7,"#8a6a42",x,gy(x,z)+0.2,z,scene,false);
+  for(let i=0;i<5;i++){ const s=textSprite(pick(["🌷","🌼","🌻","🌸","🌹"]),90,0.95);
+   s.position.set(x-1.4+i*0.7,gy(x,z)+0.75,z+rnd(-0.4,0.4)); scene.add(s); }
+ });
+ /* vegetable field */
+ for(let rI=0;rI<4;rI++){ const z=44.5+rI*2.5;
+  box(11,0.28,1.35,"#8a6a42",48,gy(48,z)+0.12,z,scene,false);
+  for(let i=0;i<6;i++){ const cx=43.5+i*1.8;
+   const crop=new THREE.Mesh(new THREE.ConeGeometry(0.42,0.8,7),mat(rI%2?"#57a047":"#7ec850"));
+   crop.position.set(cx,gy(cx,z)+0.55,z); crop.castShadow=true; scene.add(crop); }
+ }
+ /* scarecrow */
+ { const x=41.5,z=48,y=gy(x,z);
+  box(0.16,1.9,0.16,"#8a5a2b",x,y+0.95,z,scene); box(1.5,0.14,0.14,"#8a5a2b",x,y+1.45,z,scene,false);
+  const hd=new THREE.Mesh(new THREE.SphereGeometry(0.34,10,8),mat("#f2d38a")); hd.position.set(x,y+2.05,z); hd.castShadow=true; scene.add(hd);
+  const hat=new THREE.Mesh(new THREE.CylinderGeometry(0.52,0.55,0.1,10),mat("#e8b84b")); hat.position.set(x,y+2.32,z); scene.add(hat);
+  box(0.62,0.8,0.1,"#e56a50",x,y+1.05,z,scene,false);
+  colliders.push({x:x,z:z,r:0.35}); }
+ /* flower meadow */
+ for(let i=0;i<26;i++){ const x=-48+rnd(-6,6), z=48+rnd(-5,5), h=gy(x,z);
+  if(h<0.6) continue;
+  const s=textSprite(pick(["🌷","🌼","🌻","🌸","🌹","💐"]),95,1.15); s.position.set(x,h+0.55,z); scene.add(s); }
+ /* laundry lines by the two houses */
+ [[-19.5,36.5],[30.5,36.5]].forEach(([x,z])=>{
+  const y=gy(x,z);
+  [0,3.4].forEach(dx=>{ const p=new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.06,2.3,6),mat("#9fb2ba"));
+   p.position.set(x+dx,y+1.15,z); scene.add(p); });
+  box(3.4,0.05,0.05,"#dfe6ea",x+1.7,y+2.2,z,scene,false);
+  ["#f28ba8","#ffffff","#7ab8e8"].forEach((cc,i)=> box(0.88,1.05,0.06,cc,x+0.6+i*1.1,y+1.62,z,scene,false));
+ });
+ /* parked cars at the port & beach parkings */
+ const pc1=makeCarMesh("#e8a0a0"); pc1.position.set(100,gy(100,12)+0.05,12); pc1.rotation.y=0.25; scene.add(pc1);
+ colliders.push({x:100,z:12,r:1.7});
+ const pc2=makeCarMesh("#a0d8a8"); pc2.position.set(24,gy(24,56)+0.05,56); pc2.rotation.y=-0.2; scene.add(pc2);
+ colliders.push({x:24,z:56,r:1.7});
+ /* town sign board */
+ { const x=12,z=19,y=gy(x,z);
+  box(0.18,1.7,0.18,"#7a4e26",x-1.5,y+0.85,z,scene,false); box(0.18,1.7,0.18,"#7a4e26",x+1.5,y+0.85,z,scene,false);
+  box(3.6,1.15,0.14,"#8a5a2b",x,y+1.55,z,scene);
+  const sl=makeLabel("みなとまち",{h:0.78,bg:null,color:"#fff6e8"}); sl.position.set(x,y+1.55,z+0.35); scene.add(sl);
+  colliders.push({x:x,z:z,r:0.5}); }
+ /* port props: crates, barrels, lifebuoys, rope, extra boats */
+ box(1.3,1.3,1.3,"#b08954",104,gy(104,3)+0.65,3,scene); box(1.1,1.1,1.1,"#c09a62",104,gy(104,3)+1.85,3,scene);
+ box(1.3,1.3,1.3,"#b08954",105.8,gy(105.8,1)+0.65,1,scene);
+ colliders.push({x:104,z:3,r:1},{x:105.8,z:1,r:0.9});
+ [[103,-4],[104.3,-4.7]].forEach(([x,z])=>{ const b=new THREE.Mesh(new THREE.CylinderGeometry(0.48,0.48,1.1,10),mat("#7a8a99"));
+  b.position.set(x,gy(x,z)+0.55,z); b.castShadow=true; scene.add(b); colliders.push({x:x,z:z,r:0.6}); });
+ [[112,3.6,"#e0564a"],[124,8.4,"#f4f6f7"]].forEach(([x,z,cc])=>{
+  const t=new THREE.Mesh(new THREE.TorusGeometry(0.5,0.17,8,16),mat(cc));
+  t.position.set(x,1.75,z); t.castShadow=true; scene.add(t); });
+ const rope=new THREE.Mesh(new THREE.TorusGeometry(0.55,0.15,8,16),mat("#c9b489"));
+ rope.rotation.x=Math.PI/2; rope.position.set(117,0.82,6); scene.add(rope);
+ [[124,-9,"#7ab8e8",0.4],[129,19,"#f2a03f",-0.35]].forEach(([x,z,cc,ry])=>{
+  const b=new THREE.Group();
+  box(3.4,0.6,1.6,cc,0,0.3,0,b); box(3.7,0.26,1.9,"#fff6e8",0,0.66,0,b);
+  box(0.9,0.5,0.9,"#8a5a2b",-0.8,0.85,0,b,false);
+  b.position.set(x,0.12,z); b.rotation.y=ry; scene.add(b);
+ });
 }
 function respawnSeaShadows(){
  seaShadows.forEach(s=>{
@@ -1103,13 +1265,21 @@ function checkPickup3D(px,pz){
 const player={x:S.px||0,z:(S.pz===undefined?34:S.pz),y:0,heading:2.6,vy:0,grounded:true,moving:false};
 const car={x:(S.carX===undefined?-30:S.carX),z:(S.carZ===undefined?46:S.carZ),heading:Math.PI/2,speed:0};
 const boat={x:133,z:6,heading:-Math.PI/2,moving:0};
-const npcRt=NPCS.map((n,i)=>({def:n,x:[-6,44,6,86,-24][i],z:[26,30,20,4,26][i],tx:0,tz:0,wt:rnd(0,3),heading:0}));
+const npcRt=NPCS.map((n,i)=>({def:n,x:[-6,44,6,86,-24,-40,36,100][i],z:[26,30,20,4,26,16,48,0][i],tx:0,tz:0,wt:rnd(0,3),heading:0}));
 npcRt.forEach(n=>{n.tx=n.x;n.tz=n.z;});
 let joyVec={x:0,y:0,active:false};
 let accelHeld=false, keys={};
 let clockAcc=0, stepSndT=0, fuelAcc=0;
 
 /* ================= INPUT: joystick / swipe camera / keys ================= */
+/* Pointer client coords are in screen space. While the CSS rotate(90deg)
+   fallback is active, convert a screen-space delta into app-local space:
+   local = (screenDy, -screenDx). Buttons/clicks need no fix (hit testing
+   already accounts for the transform); only manual clientX/Y math does. */
+function screenToLocalDelta(dx,dy){
+ if(document.body.classList.contains("rot-fallback")) return {x:dy,y:-dx};
+ return {x:dx,y:dy};
+}
 function bindInputs(){
  const joy=$("joy"), knob=$("joyKnob");
  let joyId=null;
@@ -1120,7 +1290,8 @@ function bindInputs(){
  joy.addEventListener("pointerup",joyEnd); joy.addEventListener("pointercancel",joyEnd);
  function joyMove(e){
   const r=joy.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2;
-  let dx=e.clientX-cx, dy=e.clientY-cy; const d=Math.hypot(dx,dy), max=44;
+  const conv=screenToLocalDelta(e.clientX-cx, e.clientY-cy);
+  let dx=conv.x, dy=conv.y; const d=Math.hypot(dx,dy), max=44;
   if(d>max){ dx*=max/d; dy*=max/d; }
   setKnob(dx,dy);
   joyVec={x:dx/max,y:dy/max,active:d>7};
@@ -1131,8 +1302,8 @@ function bindInputs(){
  let camId=null, camLX=0, camLY=0;
  gl.addEventListener("pointerdown",e=>{ if(e.target!==renderer.domElement)return; camId=e.pointerId; camLX=e.clientX; camLY=e.clientY; });
  gl.addEventListener("pointermove",e=>{ if(e.pointerId!==camId)return;
-  const dx=e.clientX-camLX, dy=e.clientY-camLY; camLX=e.clientX; camLY=e.clientY;
-  camYaw-=dx*0.006; camPitch=clamp(camPitch+dy*0.004,0.16,1.05);
+  const conv=screenToLocalDelta(e.clientX-camLX, e.clientY-camLY); camLX=e.clientX; camLY=e.clientY;
+  camYaw-=conv.x*0.006; camPitch=clamp(camPitch+conv.y*0.004,0.16,1.05);
  });
  const camEnd=e=>{ if(e.pointerId===camId)camId=null; };
  gl.addEventListener("pointerup",camEnd); gl.addEventListener("pointercancel",camEnd);
@@ -1167,6 +1338,13 @@ function inputVec(){
  const d=Math.hypot(x,y); if(d>1){ x/=d; y/=d; }
  return {x:x,y:y,mag:Math.min(1,Math.hypot(x,y))};
 }
+/* Stick -> world heading, camera-relative. The camera sits at
+   target-(sinYaw,cosYaw)*dist and looks along +(sinYaw,cosYaw), so its
+   screen-right on the ground is (-cosYaw,sinYaw). World dir must be
+   right*ix + forward*(-iy); expressed as an angle that is
+   camYaw + atan2(-ix,-iy). (Plain atan2(ix,-iy) mirrors left/right and,
+   combined with the old auto-follow, made forward feel reversed.) */
+function stickAngle(iv){ return camYaw+Math.atan2(-iv.x,-iv.y); }
 /* ================= COLLISION / MOVEMENT ================= */
 function collide(x,z,r){
  for(const c of colliders){ const d=Math.hypot(x-c.x,z-c.z); if(d<c.r+r) return c; }
@@ -1231,16 +1409,13 @@ function updateWorld(dt,t,ts){
  const speed=8.2;
  player.moving=iv.mag>0.08&&!anyPanelOpen();
  if(player.moving){
-  const ang=Math.atan2(iv.x,-iv.y)+camYaw;
+  const ang=stickAngle(iv);
   const nx=player.x+Math.sin(ang)*speed*iv.mag*dt;
   const nz=player.z+Math.cos(ang)*speed*iv.mag*dt;
   const ox=player.x, oz=player.z;
-  if(!tryMove(player,nx,nz,0.65)) { if(!tryMove(player,nx,oz,0.65)) tryMove(player,ox,nz,0.65); }
+  if(!tryMove(player,nx,nz,0.55)) { if(!tryMove(player,nx,oz,0.55)) tryMove(player,ox,nz,0.55); }
   if(player.x!==ox||player.z!==oz){
-   player.heading=ang;
-   /* gentle camera auto-follow behind movement */
-   let diff=((ang+Math.PI)-camYaw)%(Math.PI*2); if(diff>Math.PI)diff-=Math.PI*2; if(diff<-Math.PI)diff+=Math.PI*2;
-   camYaw+=diff*dt*0.55;
+   player.heading=ang; /* face the movement direction; camera NEVER auto-rotates */
    if(ts-stepSndT>340){ stepSndT=ts; se("step"); }
    S.px=player.x; S.pz=player.z; checkPickup3D(player.x,player.z); netSendPos();
   }
@@ -1256,6 +1431,7 @@ function updateWorld(dt,t,ts){
 function syncActorMeshes(t){
  /* player */
  playerG.visible=!S.inCar&&MODE!=="boat";
+ if(playerTag)playerTag.visible=!!(net.conn&&net.conn.open)&&playerG.visible;
  const bob=player.moving?Math.abs(Math.sin(t*10))*0.09:Math.sin(t*2)*0.02;
  playerG.position.set(player.x,player.y+bob,player.z);
  playerG.rotation.y=player.heading;
@@ -1296,17 +1472,30 @@ function updateCamera(dt){
 function updateOrientation(){
  let mq=false;
  try{ mq=window.matchMedia("(orientation: portrait)").matches; }catch(e){}
- document.body.classList.toggle("portrait", mq || window.innerHeight>window.innerWidth);
+ const portrait = mq || window.innerHeight>window.innerWidth;
+ let lockedLand=false;
+ try{ lockedLand=!!(window.screen&&screen.orientation&&String(screen.orientation.type||"").indexOf("landscape")===0); }catch(e){}
+ /* in-game + portrait + no OS landscape lock -> force landscape by rotating the app.
+    The title screen never rotates (its content is taller than a rotated viewport);
+    there the rotate-guidance overlay remains the final fallback instead. */
+ const rot = portrait && !lockedLand && gameStarted;
+ document.body.classList.toggle("rot-fallback",rot);
+ document.body.classList.toggle("portrait",portrait && !rot);
 }
 function onResize(){
  updateOrientation();
  document.body.classList.toggle("playing",curScreen==="game");
  if(!renderer)return;
- const w=window.innerWidth,h=window.innerHeight;
+ /* size to the #gl box itself: in rot-fallback it is the swapped (landscape) size */
+ const glEl=$("gl");
+ const w=(glEl&&glEl.clientWidth)||window.innerWidth;
+ const h=(glEl&&glEl.clientHeight)||window.innerHeight;
  renderer.setSize(w,h); camera.aspect=w/h; camera.updateProjectionMatrix();
 }
 window.addEventListener("resize",onResize);
 window.addEventListener("orientationchange",()=>{ updateOrientation(); setTimeout(onResize,80); });
+document.addEventListener("fullscreenchange",()=>setTimeout(onResize,80));
+document.addEventListener("webkitfullscreenchange",()=>setTimeout(onResize,80));
 try{
  const _omq=window.matchMedia("(orientation: portrait)");
  if(_omq.addEventListener)_omq.addEventListener("change",()=>{ updateOrientation(); onResize(); });
@@ -1318,7 +1507,7 @@ function updateCar(dt,t){
  const iv=inputVec();
  const want=(accelHeld||keys.accel)?1:0;
  if(iv.mag>0.15){
-  const targetA=Math.atan2(iv.x,-iv.y)+camYaw;
+  const targetA=stickAngle(iv);
   let diff=(targetA-car.heading)%(Math.PI*2); if(diff>Math.PI)diff-=Math.PI*2; if(diff<-Math.PI)diff+=Math.PI*2;
   car.heading+=clamp(diff,-2.4*dt,2.4*dt);
  }
@@ -1327,11 +1516,8 @@ function updateCar(dt,t){
   const nx=car.x+Math.sin(car.heading)*car.speed*dt;
   const nz=car.z+Math.cos(car.heading)*car.speed*dt;
   const ox=car.x,oz=car.z;
-  if(!tryMove(car,nx,nz,1.7,true)){ if(!tryMove(car,nx,oz,1.7,true)) { if(!tryMove(car,ox,nz,1.7,true)) car.speed*=0.4; } }
-  if(car.x!==ox||car.z!==oz){ S.carX=car.x; S.carZ=car.z; netSendPos();
-   let d2=((car.heading+Math.PI)-camYaw)%(Math.PI*2); if(d2>Math.PI)d2-=Math.PI*2; if(d2<-Math.PI)d2+=Math.PI*2;
-   camYaw+=d2*dt*0.5;
-  }
+  if(!tryMove(car,nx,nz,1.3,true)){ if(!tryMove(car,nx,oz,1.3,true)) { if(!tryMove(car,ox,nz,1.3,true)) car.speed*=0.4; } }
+  if(car.x!==ox||car.z!==oz){ S.carX=car.x; S.carZ=car.z; netSendPos(); }
  }
  player.x=car.x; player.z=car.z; player.y=groundY(car.x,car.z);
 }
@@ -1445,6 +1631,7 @@ function enterBuilding(b){
  if(b.type==="home"){ renderTank(); openPanel("panelHome"); return; }
  if(b.type==="homeP"){ renderPartnerHome(); return; }
  if(b.type==="port"){ toast("⚓ 桟橋の先まで歩くと船に乗れるよ"); return; }
+ if(b.type==="house2"){ toast("🔔 ピンポーン… "+b.n+"は留守みたいだ"); return; }
  if(b.type==="tackle"){ openShop("rod","🎣 釣具屋"); return; }
  if(b.type==="fishshop"){ openPanel("panelWell"); renderWell(); toast("🐟 魚屋「いい魚待ってるよ！」"); return; }
  if(b.type==="cloth"){ openShop("cloth","👕 服屋"); return; }
@@ -1779,7 +1966,7 @@ function updateBoat(dt,t){
  if(iv.mag>0.08&&!anyPanelOpen()){
   if(S.fuel<=0){ toast("⛽ ガソリン切れ！港で給油しよう"); }
   else {
-   const targetA=Math.atan2(iv.x,-iv.y)+camYaw;
+   const targetA=stickAngle(iv);
    let diff=(targetA-boat.heading)%(Math.PI*2); if(diff>Math.PI)diff-=Math.PI*2; if(diff<-Math.PI)diff+=Math.PI*2;
    boat.heading+=clamp(diff,-1.9*dt,1.9*dt);
    const sp=13*iv.mag;
@@ -1788,8 +1975,6 @@ function updateBoat(dt,t){
    else if(terrainH(nx,boat.z)<-0.55){ boat.x=nx; }
    else if(terrainH(boat.x,nz)<-0.55){ boat.z=nz; }
    fuelAcc+=dt; if(fuelAcc>2.4){ fuelAcc=0; S.fuel=Math.max(0,S.fuel-1); refreshHud(); }
-   let d2=((boat.heading+Math.PI)-camYaw)%(Math.PI*2); if(d2>Math.PI)d2-=Math.PI*2; if(d2<-Math.PI)d2+=Math.PI*2;
-   camYaw+=d2*dt*0.5;
    netSendPos();
   }
  }
@@ -1928,7 +2113,8 @@ function renderRecord(){
  const got=Object.keys(S.dex).length;
  const big=FISH.reduce((best,f)=>{ const d=S.dex[f.id]; if(d&&(!best||d.max>best.max))return{n:f.n,max:d.max}; return best; },null);
  $("recordBody").innerHTML=
-  `<div class="kv"><span>称号</span><span>${titleName()}</span></div>
+  `<div class="kv"><span>名前</span><span>🧑 ${S.playerName||"つりびと"}</span></div>
+   <div class="kv"><span>称号</span><span>${titleName()}</span></div>
    <div class="kv"><span>レベル</span><span>Lv.${S.lv}（あと ${S.lv*60-S.xp} XPで次）</span></div>
    <div class="kv"><span>日付</span><span>${SEASONS[seasonOf(S.day)].n} ／ ${S.day}日目</span></div>
    <div class="kv"><span>図鑑</span><span>${got} / ${FISH.length} 種</span></div>
@@ -1942,25 +2128,65 @@ function renderRecord(){
    return `<div class="kv"><span>${n.ic} ${n.n}</span><span class="heart">${hearts}</span></div>`; }).join("");
 }
 /* ================= ONLINE (PeerJS) ================= */
-const NET_PREFIX="fishingislands-"; const GAME_VER="2";
-let net={peer:null,conn:null,isHost:false,code:null,partner:null,lastPing:0,everConnected:false};
-function nlog(m){ const el=$("netLog"); if(!el)return; const t=new Date(); el.textContent+=("["+String(t.getMinutes()).padStart(2,"0")+":"+String(t.getSeconds()).padStart(2,"0")+"] "+m+"\n"); el.scrollTop=el.scrollHeight; }
-function netStatusUI(){ $("netStatus").textContent=net.conn&&net.conn.open?"🟢 接続中":(net.peer?"🟡 待機中…":"未接続");
+const NET_PREFIX="fishingislands-"; const GAME_VER="3";
+let net={peer:null,conn:null,isHost:false,code:null,partner:null,lastPing:0,everConnected:false,joinTimer:null,joinTries:0,hostTries:0};
+/* PeerJS cloud (0.peerjs.com) + STUN + free TURN relay, so NAT越えでもつながりやすくする */
+const PEER_OPTS={debug:0,host:"0.peerjs.com",port:443,path:"/",secure:true,config:{iceServers:[
+ {urls:"stun:stun.l.google.com:19302"},
+ {urls:"stun:stun1.l.google.com:19302"},
+ {urls:"turn:openrelay.metered.ca:80",username:"openrelayproject",credential:"openrelayproject"},
+ {urls:"turn:openrelay.metered.ca:443",username:"openrelayproject",credential:"openrelayproject"},
+ {urls:"turns:openrelay.metered.ca:443?transport=tcp",username:"openrelayproject",credential:"openrelayproject"}
+]}};
+function peerErrJP(type){
+ switch(type){
+  case "peer-unavailable": return "相手が見つからない（コードが違うか、相手がまだルームを作っていない）";
+  case "unavailable-id": return "そのコードは使用中";
+  case "network": return "通信エラー（ネット接続を確認してね）";
+  case "server-error": return "サーバーに接続できない（時間をおいて試してね）";
+  case "socket-error": case "socket-closed": return "通信が切れた";
+  case "browser-incompatible": return "このブラウザはオンラインに未対応";
+  case "invalid-id": return "コードの形式がおかしい";
+  case "ssl-unavailable": return "安全な接続が使えない環境です";
+  case "webrtc": return "WebRTCエラー（別のブラウザで試してね）";
+  default: return "エラー（"+type+"）";
+ }
+}
+function netStatusUI(){
+ let st;
+ if(net.conn&&net.conn.open)st="🟢 接続中";
+ else if(!net.peer)st="未接続";
+ else if(net.isHost)st="🟡 ルーム作成済み・相手待ち";
+ else st="🟡 接続を試み中…";
+ $("netStatus").textContent=st;
  $("netMyCode").textContent=net.code||"―"; $("netPeer").textContent=net.partner?(net.partner.name||"相手")+"（釣果 "+(net.partner.catches||0)+"）":"―"; }
-function netMakePeer(code){
+function netMakePeer(fullId){
  if(typeof Peer==="undefined"){ nlog("⚠️ 通信ライブラリを読み込めなかった（ネット環境を確認）"); toast("オンライン機能を読み込めなかった"); return null; }
- const p=new Peer(NET_PREFIX+code,{debug:0});
- p.on("error",e=>{ nlog("⚠️ エラー: "+e.type); if(e.type==="unavailable-id"){ toast("そのコードは使用中。別のコードで作り直してね"); } netStatusUI(); });
- p.on("disconnected",()=>{ nlog("🟡 シグナル切断…再接続を試みます"); try{p.reconnect();}catch(e){} });
+ const p=new Peer(fullId,PEER_OPTS);
+ p.on("error",e=>{
+  const msg=peerErrJP(e.type);
+  nlog("⚠️ "+msg+" ["+e.type+"]");
+  if(e.type==="peer-unavailable"){
+   if(!net.isHost&&net.code)netJoinRetry();
+  } else if(e.type==="unavailable-id"&&net.isHost){
+   if((net.hostTries||0)<2){ net.hostTries=(net.hostTries||0)+1; toast("コードが重なったので作り直すね"); setTimeout(()=>netStartHost(),600); }
+  } else if(["network","server-error","socket-error","socket-closed","browser-incompatible"].indexOf(e.type)>=0){
+   toast("⚠️ "+msg);
+  }
+  netStatusUI();
+ });
+ p.on("disconnected",()=>{ nlog("🟡 シグナルが一時切断…自動で再接続を試みます"); try{p.reconnect();}catch(e){} netStatusUI(); });
  return p;
 }
 function netWireConn(c){
  net.conn=c;
- c.on("open",()=>{ nlog("🟢 相手とつながった！"); net.everConnected=true; netSendHello(); netStatusUI(); toast("👥 オンライン接続！"); });
+ c.on("open",()=>{ clearTimeout(net.joinTimer); nlog("🟢 相手とつながった！"); net.everConnected=true; netSendHello(); netStatusUI(); toast("👥 オンライン接続！"); });
  c.on("data",d=>netOnData(d));
  c.on("close",()=>{ nlog("🔴 相手が切断した"); net.partner=null; netStatusUI(); toast("相手が切断しました"); });
  c.on("error",e=>nlog("⚠️ 接続エラー: "+e));
- c.on("iceStateChanged",st=>{ nlog("ICE: "+st); if(st==="disconnected"){ nlog("🟡 一時的な切断かも…様子見中（すぐ切断扱いにしない）"); } });
+ c.on("iceStateChanged",st=>{ nlog("ICE: "+st);
+  if(st==="disconnected")nlog("🟡 一時的な切断かも…様子見中（すぐ切断扱いにしない）");
+  if(st==="failed"){ nlog("🔴 通信経路を作れなかった"); toast("通信が不安定みたい。「再接続」を試してね"); } });
 }
 function netSendHello(){ if(net.conn&&net.conn.open)net.conn.send({t:"hello",name:S.playerName||"つりびと",ver:GAME_VER,tank:S.tank,house:S.houseColor,catches:S.totalCatch}); }
 function netSendState(){ if(net.conn&&net.conn.open)net.conn.send({t:"state",spot:MODE==="fish"?curSpot:null,inWorld:curScreen==="game"}); }
@@ -1980,6 +2206,7 @@ function addCatchLog(txt){ const el=$("catchLog"); el.style.display="block"; con
 function netOnData(d){
  if(!d||!d.t)return;
  if(d.t==="hello"){ net.partner=Object.assign(net.partner||{},{name:d.name,ver:d.ver,tank:d.tank||[],catches:d.catches||0});
+   if(partnerTag)partnerTag.userData.setText(d.name||"ともだち");
    if(partnerHouseRoofMat&&d.house)partnerHouseRoofMat.color.set(d.house);
    nlog("📩 相手の情報: "+d.name+" / ver "+d.ver+(d.ver!==GAME_VER?" ⚠️バージョン違い！":""));
    if(d.ver!==GAME_VER)toast("⚠️ 相手とバージョンが違うかも（自分 v"+GAME_VER+"）");
@@ -1995,33 +2222,60 @@ function netOnData(d){
  else if(d.t==="ping"){ if(net.conn&&net.conn.open)net.conn.send({t:"pong"}); }
 }
 setInterval(()=>{ if(net.conn&&net.conn.open){ try{net.conn.send({t:"ping"});}catch(e){} } },6000);
-$("btnHost").addEventListener("click",()=>{
- const code=Array.from({length:4},()=>"ABCDEFGHJKMNPQRSTUVWXYZ23456789"[irnd(0,30)]).join("");
+function netStartHost(fixedCode){
+ const code=fixedCode||Array.from({length:4},()=>"ABCDEFGHJKMNPQRSTUVWXYZ23456789"[irnd(0,30)]).join("");
  net.code=code; net.isHost=true;
  if(net.peer)try{net.peer.destroy();}catch(e){}
- net.peer=netMakePeer(code); if(!net.peer)return;
- net.peer.on("open",id=>{ nlog("🏠 ルーム作成: コード "+code); netStatusUI(); toast("コード "+code+" を相手に教えてね"); });
- net.peer.on("connection",c=>{ nlog("📥 参加リクエスト"); netWireConn(c); });
+ net.peer=netMakePeer(NET_PREFIX+code); if(!net.peer)return;
+ net.peer.on("open",id=>{ net.hostTries=0; nlog("🏠 ルーム作成: コード "+code+"（このコードを相手に教えてね）"); netStatusUI(); toast("コード "+code+" を相手に教えてね"); });
+ net.peer.on("connection",c=>{ nlog("📥 参加リクエストが来た！"); netWireConn(c); });
  netStatusUI();
-});
-$("btnJoin").addEventListener("click",()=>{
+}
+function netStartJoin(){
  const code=$("joinCode").value.trim().toUpperCase();
  if(code.length!==4){ toast("4文字のコードを入れてね"); return; }
- net.code=code; net.isHost=false;
+ net.code=code; net.isHost=false; net.joinTries=0;
  if(net.peer)try{net.peer.destroy();}catch(e){}
- const myId=code+"-"+irnd(1000,9999);
- net.peer=new Peer(NET_PREFIX+myId,{debug:0});
- net.peer.on("open",()=>{ nlog("📤 ルーム "+code+" に接続中…"); const c=net.peer.connect(NET_PREFIX+code,{reliable:true}); netWireConn(c); });
- net.peer.on("error",e=>{ nlog("⚠️ エラー: "+e.type); if(e.type==="peer-unavailable")toast("そのコードのルームが見つからない"); netStatusUI(); });
+ net.peer=netMakePeer(NET_PREFIX+code+"-"+irnd(1000,9999)); if(!net.peer)return;
+ nlog("📤 ルーム "+code+" への参加を開始します");
+ net.peer.on("open",()=>{ netJoinAttempt(); });
+ netStatusUI();
+}
+function netJoinAttempt(){
+ if(!net.peer||net.isHost||!net.code)return;
+ net.joinTries++;
+ nlog("📤 接続を試み中…（"+net.joinTries+"回目）");
+ const c=net.peer.connect(NET_PREFIX+net.code,{reliable:true});
+ netWireConn(c);
+ clearTimeout(net.joinTimer);
+ net.joinTimer=setTimeout(()=>{
+  if(net.conn&&net.conn.open)return;
+  if(net.joinTries<3){ nlog("⏱️ 10秒つながらなかったので再試行します"); netJoinAttempt(); }
+  else { nlog("⏱️ つながりませんでした。相手がルームを作っているか、コードが合っているか確認してね"); toast("⏱️ つながらない…相手のルームとコードを確認してね"); netStatusUI(); }
+ },10000);
+}
+function netJoinRetry(){
+ /* peer-unavailable: the host room may not exist yet; wait, then try again */
+ if((net.joinTries||0)>=3){ nlog("⚠️ 相手が見つからない。相手がルームを作ってから参加してね"); toast("⚠️ 相手が見つからない（ルームが無いみたい）"); netStatusUI(); return; }
+ nlog("🕐 相手のルームがまだ無いかも。2秒後に再試行します");
+ clearTimeout(net.joinTimer);
+ net.joinTimer=setTimeout(()=>netJoinAttempt(),2000);
+}
+$("btnHost").addEventListener("click",()=>netStartHost());
+$("btnJoin").addEventListener("click",()=>netStartJoin());
+$("btnReconnect").addEventListener("click",()=>{
+ nlog("🔄 再接続を試みます");
+ if(net.peer&&!net.peer.destroyed&&(net.isHost||net.conn)){ try{net.peer.reconnect();}catch(e){} }
+ if(!net.isHost&&net.code){ $("joinCode").value=net.code; netStartJoin(); }
+ else if(net.isHost&&(!net.peer||net.peer.destroyed)&&net.code){ netStartHost(net.code); }
  netStatusUI();
 });
-$("btnReconnect").addEventListener("click",()=>{ nlog("🔄 再接続を試みます"); if(net.peer){ try{net.peer.reconnect();}catch(e){} }
- if(net.isHost===false&&net.code){ $("btnJoin").click(); } netStatusUI(); });
 $("btnResend").addEventListener("click",()=>{ netSendHello(); netSendState(); netSendPos(); nlog("📤 状態を手動再送した"); toast("状態を再送したよ"); });
-$("btnDisconnect").addEventListener("click",()=>{ askConfirm("🚪 切断","オンライン接続を切る？",()=>{ if(net.conn)try{net.conn.close();}catch(e){} if(net.peer)try{net.peer.destroy();}catch(e){} net={peer:null,conn:null,isHost:false,code:null,partner:null,lastPing:0,everConnected:false}; nlog("🚪 切断した"); netStatusUI(); }); });
+$("btnDisconnect").addEventListener("click",()=>{ askConfirm("🚪 切断","オンライン接続を切る？",()=>{ clearTimeout(net.joinTimer); if(net.conn)try{net.conn.close();}catch(e){} if(net.peer)try{net.peer.destroy();}catch(e){} net={peer:null,conn:null,isHost:false,code:null,partner:null,lastPing:0,everConnected:false,joinTimer:null,joinTries:0,hostTries:0}; nlog("🚪 切断した"); netStatusUI(); }); });
 $("btnOnlineTop").addEventListener("click",()=>{ openPanel("panelOnline"); netStatusUI(); });
 /* ================= NAV / SETTINGS ================= */
 function goWorld(){
+ gameStarted=true; updateOrientation();
  show("scr-game");
  document.body.classList.add("playing");
  $("joy").style.display="block"; $("btnCol").style.display="flex"; $("questMini").style.display="block";
@@ -2030,12 +2284,51 @@ function goWorld(){
    spawnPickups(); bindInputs(); }
  onResize(); startLoop(); startMusic("world"); netSendState();
 }
-$("btnStart").addEventListener("click",()=>{
+/* Force landscape from a user gesture: fullscreen first, then
+   screen.orientation.lock('landscape') where supported (Android Chrome).
+   Every step is best-effort and never throws; where the lock is unavailable
+   (iPhone Safari etc.) updateOrientation() applies the CSS rotate fallback. */
+function forceLandscape(){
+ try{
+  const el=document.documentElement;
+  const req=el.requestFullscreen||el.webkitRequestFullscreen;
+  let p=null;
+  if(req&&!(document.fullscreenElement||document.webkitFullscreenElement)){
+   try{ p=req.call(el); }catch(e){}
+  }
+  const doLock=()=>{
+   try{
+    if(window.screen&&screen.orientation&&screen.orientation.lock){
+     const lp=screen.orientation.lock("landscape");
+     if(lp&&lp.catch)lp.catch(()=>{});
+    }
+   }catch(e){}
+   setTimeout(()=>{ updateOrientation(); onResize(); },60);
+  };
+  if(p&&typeof p.then==="function"){ p.then(doLock).catch(()=>doLock()); }
+  else doLock();
+  setTimeout(()=>{ updateOrientation(); onResize(); },450);
+ }catch(e){}
+}
+function applyPlayerName(){
+ let v=($("nameInput").value||"").trim().replace(/[<>&"']/g,"").slice(0,8);
+ if(!v)v="つりびと";
+ S.playerName=v; $("nameInput").value=v; save();
+ if(playerTag)playerTag.userData.setText(v);
+ if(net.conn&&net.conn.open)netSendHello();
+}
+$("nameInput").addEventListener("change",applyPlayerName);
+function startGame(){
  ac();
  if(typeof THREE==="undefined"){ toast("3Dライブラリを読み込めなかった…通信環境を確認してね"); return; }
+ applyPlayerName();
+ forceLandscape();
  goWorld();
  if(!S.guideSeen){ S.guideSeen=true; save(); setTimeout(()=>openPanel("panelHow"),400); }
-});
+}
+$("btnStart").addEventListener("click",startGame);
+$("btnStartFs").addEventListener("click",startGame);
+$("btnForceFs").addEventListener("click",()=>{ if(curScreen==="title"){ startGame(); } else { forceLandscape(); toast("⛶ 全画面＋横画面を試したよ"); } });
 $("btnHowTitle").addEventListener("click",()=>openPanel("panelHow"));
 $("btnHow").addEventListener("click",()=>openPanel("panelHow"));
 $("btnDex").addEventListener("click",()=>{ renderDex(); openPanel("panelDex"); });
@@ -2065,6 +2358,7 @@ $("btnAutoTitle").addEventListener("click",toggleAuto);
 $("btnEasyHow").addEventListener("click",toggleEasy);
 $("btnAutoHow").addEventListener("click",toggleAuto);
 /* ================= INIT ================= */
+$("nameInput").value=S.playerName||"つりびと";
 if(groundY(player.x,player.z)<0.15){ player.x=0; player.z=34; }
 ensureQuest(); refreshHud(); netStatusUI();
 setMuted(!!S.muted); refreshSettingsUI();
