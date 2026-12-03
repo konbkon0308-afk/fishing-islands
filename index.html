@@ -133,6 +133,12 @@ button{font-family:inherit;cursor:pointer;touch-action:manipulation;}
 @keyframes rot{0%,25%{transform:rotate(0)}60%,100%{transform:rotate(90deg)}}
 body.portrait:not(.rot-fallback) #rotateMsg{display:flex;}
 body.rot-fallback #rotateMsg{display:none !important;}
+/* small badge shown while the CSS rotated display is doing the landscape job */
+#rotBadge{position:absolute;top:calc(96px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:25;display:none;
+  background:rgba(25,55,70,.85);color:#fff;font-size:11.5px;font-weight:800;border-radius:999px;padding:4px 12px;pointer-events:none;white-space:nowrap;}
+body.rot-fallback #rotBadge{display:block;}
+.auto-note{display:inline-block;margin-top:12px;color:#fff;font-weight:800;font-size:13px;background:rgba(20,90,110,.38);
+  border-radius:999px;padding:6px 16px;text-shadow:0 1px 2px rgba(20,80,110,.35);}
 /* forced-landscape fallback: when the OS orientation lock is unavailable and the
    viewport stays portrait, rotate the whole app 90deg so it plays landscape.
    #app is sized with swapped viewport units and spun around its centre. */
@@ -176,7 +182,7 @@ input[type=text]{width:100%;min-height:48px;border-radius:12px;border:2px solid 
 <section class="screen on" id="scr-title">
   <span class="title-fish">🐠</span>
   <div class="logo">つり島<span style="font-size:29px">🎣</span><span class="en">FISHING ISLANDS</span></div>
-  <div class="ver-badge">バージョン 5（3D）</div>
+  <div class="ver-badge">バージョン 6（3D）</div>
   <div class="name-row"><span>🧑</span><input type="text" id="nameInput" maxlength="8" placeholder="なまえ（8文字まで）" autocomplete="off" /></div>
   <div class="title-menu">
     <button class="btn big coral" id="btnStart">▶ 島へ行く</button>
@@ -185,11 +191,12 @@ input[type=text]{width:100%;min-height:48px;border-radius:12px;border:2px solid 
     <button class="btn big" id="btnHowTitle">📖 あそびかた</button>
     <button class="btn big ghost" id="btnSoundTitle">🔊 おと：ON</button>
   </div>
+  <div><span class="auto-note">▶「島へ行く」を押すと自動で横画面になるよ</span></div>
   <div class="set-row">
     <button class="btn ghost" id="btnEasyTitle">🍀 かんたんモード：ON</button>
     <button class="btn ghost" id="btnAutoTitle">🎯 オート合わせ：ON</button>
   </div>
-  <p class="title-note">立体3Dの島を歩いて、好きな場所で釣り糸を垂らす。<br>釣って、売って、暮らして、図鑑をうめる島ライフ。<br>📱 「島へ行く」を押すと自動で横画面になるよ</p>
+  <p class="title-note">立体3Dの島を歩いて、好きな場所で釣り糸を垂らす。<br>釣って、売って、暮らして、図鑑をうめる島ライフ。<br>📱 回転ロックがONのままでも、画面だけ横向きに表示されるよ</p>
 </section>
 
 <!-- ===== GAME (3D) ===== -->
@@ -210,6 +217,7 @@ input[type=text]{width:100%;min-height:48px;border-radius:12px;border:2px solid 
     <button class="icon-btn" id="btnMapTop" title="マップ・路線図">🗺️</button>
   </div>
   <div id="placeTag" class="chip">🏝️ 島の広場</div>
+  <div id="rotBadge">🔄 回転表示中（スマホは縦のままでOK）</div>
   <div class="quest-mini" id="questMini">
     <div class="row"><b>📜 今日のお題</b><span class="grow"></span><span class="chip" id="questProg">0/3</span></div>
     <div id="questText">―</div>
@@ -1884,16 +1892,25 @@ function updateCamera(dt){
  sunLight.position.z=fz+30;
 }
 let _rotState=false, _rsW=0, _rsH=0;
+/* osLockHeld: set true only when screen.orientation.lock('landscape') actually
+   resolved — orientation.type alone can be stale right after fullscreen, which
+   used to block the rotate fallback even though the screen stayed portrait.
+   rotArm: the CSS rotate fallback arms ~0.8s after game start, giving the OS
+   lock a fair chance first; after that it applies automatically, no questions. */
+let osLockHeld=false, rotArm=false;
 function updateOrientation(){
  let mq=false;
  try{ mq=window.matchMedia("(orientation: portrait)").matches; }catch(e){}
  const portrait = mq || window.innerHeight>window.innerWidth;
- let lockedLand=false;
- try{ lockedLand=!!(window.screen&&screen.orientation&&String(screen.orientation.type||"").indexOf("landscape")===0); }catch(e){}
+ let typeLand=false;
+ try{ typeLand=!!(window.screen&&screen.orientation&&String(screen.orientation.type||"").indexOf("landscape")===0); }catch(e){}
+ const lockedLand = osLockHeld || typeLand;
  /* in-game + portrait + no OS landscape lock -> force landscape by rotating the app.
     The title screen never rotates (its content is taller than a rotated viewport);
-    there the rotate-guidance overlay remains the final fallback instead. */
- const rot = portrait && !lockedLand && gameStarted;
+    there the rotate-guidance overlay remains the final fallback instead.
+    When the device really turns landscape, portrait goes false and the rotated
+    display lifts automatically — the switch works in both directions. */
+ const rot = portrait && !lockedLand && gameStarted && rotArm;
  document.body.classList.toggle("rot-fallback",rot);
  document.body.classList.toggle("portrait",portrait && !rot);
  /* whenever the fallback flips, the renderer's buffer size must be rebuilt for
@@ -1938,6 +1955,16 @@ try{
  const _omq=window.matchMedia("(orientation: portrait)");
  if(_omq.addEventListener)_omq.addEventListener("change",()=>{ updateOrientation(); onResize(); });
  else if(_omq.addListener)_omq.addListener(()=>{ updateOrientation(); onResize(); });
+}catch(e){}
+try{
+ if(window.screen&&screen.orientation&&screen.orientation.addEventListener){
+  screen.orientation.addEventListener("change",()=>{
+   /* keep the lock flag honest: if the OS reports portrait again, the lock
+      is gone and the rotate fallback may take over (and vice versa). */
+   try{ osLockHeld=String(screen.orientation.type||"").indexOf("landscape")===0; }catch(e){}
+   updateOrientation(); setTimeout(onResize,80);
+  });
+ }
 }catch(e){}
 updateOrientation();
 /* ================= CAR ================= */
@@ -2646,7 +2673,7 @@ function renderRecord(){
    return `<div class="kv"><span>${n.ic} ${n.n}</span><span class="heart">${hearts}</span></div>`; }).join("");
 }
 /* ================= ONLINE (PeerJS) ================= */
-const NET_PREFIX="fishingislands-"; const GAME_VER="5";
+const NET_PREFIX="fishingislands-"; const GAME_VER="6";
 let net={peer:null,conn:null,isHost:false,code:null,partner:null,lastPing:0,everConnected:false,joinTimer:null,joinTries:0,hostTries:0};
 /* PeerJS cloud (0.peerjs.com) + STUN + free TURN relay, so NAT越えでもつながりやすくする */
 const PEER_OPTS={debug:0,host:"0.peerjs.com",port:443,path:"/",secure:true,config:{iceServers:[
@@ -2793,7 +2820,17 @@ $("btnDisconnect").addEventListener("click",()=>{ askConfirm("🚪 切断","オ�
 $("btnOnlineTop").addEventListener("click",()=>{ openPanel("panelOnline"); netStatusUI(); });
 /* ================= NAV / SETTINGS ================= */
 function goWorld(){
- gameStarted=true; updateOrientation();
+ gameStarted=true;
+ /* Auto-landscape sequence: forceLandscape() (called from startGame) first
+    tries fullscreen + the OS orientation lock. ~0.8s after start we re-judge:
+    if the phone is still portrait, arm the CSS rotated display so it applies
+    automatically — the player never has to touch the OS rotation toggle.
+    A later re-check covers slow fullscreen transitions on webviews. */
+ rotArm=false; updateOrientation();
+ setTimeout(()=>{ rotArm=true; updateOrientation(); onResize();
+  if(document.body.classList.contains("rot-fallback")) toast("🔄 回転表示で横画面にしたよ（スマホは縦のままでOK）");
+ },800);
+ setTimeout(()=>{ updateOrientation(); onResize(); },1800);
  show("scr-game");
  document.body.classList.add("playing");
  $("joy").style.display="block"; $("btnCol").style.display="flex"; $("questMini").style.display="block";
@@ -2809,6 +2846,7 @@ function goWorld(){
    The outcome is always reported with a toast so the player can tell whether
    the OS lock held or the in-page rotated display took over. */
 function forceLandscape(){
+ if(gameStarted) rotArm=true; /* a manual 🔄 retry applies the fallback at once */
  try{
   const el=document.documentElement;
   const req=el.requestFullscreen||el.webkitRequestFullscreen;
@@ -2829,8 +2867,8 @@ function tryOrientationLock(){
   }
  }catch(e){}
  if(lp&&typeof lp.then==="function"){
-  lp.then(()=>{ toast("🔄 横画面に固定したよ"); setTimeout(()=>{ updateOrientation(); onResize(); },80); })
-    .catch(()=>{ rotFallbackNotice(); });
+  lp.then(()=>{ osLockHeld=true; toast("🔄 横画面に固定したよ"); setTimeout(()=>{ updateOrientation(); onResize(); },80); })
+    .catch(()=>{ osLockHeld=false; rotFallbackNotice(); });
  } else {
   rotFallbackNotice();
  }
@@ -2843,6 +2881,8 @@ function rotFallbackNotice(){
   updateOrientation(); onResize();
   if(document.body.classList.contains("rot-fallback")){
    toast("🔄 この機種は自動で回転表示に切り替えたよ");
+  } else if(gameStarted&&window.innerHeight>window.innerWidth){
+   toast("🔄 自動で横画面表示に切り替えるね");
   } else if(window.innerHeight>window.innerWidth){
    toast("📱 スマホを横に回してみてね");
   }
