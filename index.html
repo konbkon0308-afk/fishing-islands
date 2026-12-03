@@ -182,7 +182,7 @@ input[type=text]{width:100%;min-height:48px;border-radius:12px;border:2px solid 
 <section class="screen on" id="scr-title">
   <span class="title-fish">🐠</span>
   <div class="logo">つり島<span style="font-size:29px">🎣</span><span class="en">FISHING ISLANDS</span></div>
-  <div class="ver-badge">バージョン 7（3D）</div>
+  <div class="ver-badge">バージョン 8（3D）</div>
   <div class="name-row"><span>🧑</span><input type="text" id="nameInput" maxlength="8" placeholder="なまえ（8文字まで）" autocomplete="off" /></div>
   <div class="title-menu">
     <button class="btn big coral" id="btnStart">▶ 島へ行く</button>
@@ -2025,10 +2025,18 @@ let lastTs=0, running=false, _frameN=0;
 function mainLoop(ts){
  if(curScreen!=="game"){ running=false; return; }
  requestAnimationFrame(mainLoop);
- /* self-heal: if the canvas buffer no longer matches the display size (late
-    fullscreen/orientation settle, webview quirks), rebuild it. Cheap check. */
- if(renderer&&((_frameN++%45)===0)){ const s=displaySize();
-  if(s.w&&s.h&&(Math.abs(s.w-_rsW)>2||Math.abs(s.h-_rsH)>2)) onResize(); }
+ /* self-heal: if the canvas no longer matches the display size, rebuild it.
+    Three-way check every 30 frames (cheap): the expected size bookkeeping,
+    the canvas's on-screen CSS size, and its drawing-buffer size — a late
+    fullscreen/orientation settle or a webview quirk can desync any one of
+    them while the others still agree, which is how the rotated view could
+    stay broken (portrait buffer, sky only) even with the flip handler. */
+ if(renderer&&((_frameN++%30)===0)){ const s=displaySize();
+  if(s.w&&s.h){ const cv=renderer.domElement, pr=renderer.getPixelRatio()||1;
+   const bad=(Math.abs(s.w-_rsW)>2||Math.abs(s.h-_rsH)>2)
+    ||(cv&&(Math.abs(cv.clientWidth-s.w)>2||Math.abs(cv.clientHeight-s.h)>2))
+    ||(cv&&(Math.abs(cv.width-Math.floor(s.w*pr))>4||Math.abs(cv.height-Math.floor(s.h*pr))>4));
+   if(bad) onResize(); } }
  const dt=Math.min(0.05,(ts-lastTs)/1000||0.016); lastTs=ts;
  const t=ts/1000;
  updateWorld(dt,t,ts);
@@ -2151,10 +2159,17 @@ let osLockHeld=false, rotArm=false;
 function updateOrientation(){
  let mq=false;
  try{ mq=window.matchMedia("(orientation: portrait)").matches; }catch(e){}
- const portrait = mq || window.innerHeight>window.innerWidth;
+ /* Pixel dims are the ground truth. If the window itself is still
+    portrait-shaped, no OS landscape lock is actually in effect — whatever
+    screen.orientation.type claims (it can be stale right after fullscreen,
+    or report the panel's natural orientation inside webviews). Trusting a
+    stale "landscape" type here vetoed the rotate fallback for good and
+    left the blue rotate overlay sitting on top of the game. */
+ const portraitPx = window.innerHeight>window.innerWidth;
+ const portrait = portraitPx || (window.innerHeight===window.innerWidth && mq);
  let typeLand=false;
  try{ typeLand=!!(window.screen&&screen.orientation&&String(screen.orientation.type||"").indexOf("landscape")===0); }catch(e){}
- const lockedLand = osLockHeld || typeLand;
+ const lockedLand = !portraitPx && (osLockHeld || typeLand);
  /* in-game + portrait + no OS landscape lock -> force landscape by rotating the app.
     The title screen never rotates (its content is taller than a rotated viewport);
     there the rotate-guidance overlay remains the final fallback instead.
@@ -2170,6 +2185,7 @@ function updateOrientation(){
  if(rot!==_rotState){ _rotState=rot;
   requestAnimationFrame(()=>onResize());
   setTimeout(onResize,160); setTimeout(onResize,420);
+  setTimeout(onResize,750); setTimeout(onResize,1200);
  }
 }
 /* The size the 3D view should occupy right now. In rot-fallback the app box is
@@ -2178,10 +2194,17 @@ function updateOrientation(){
 function displaySize(){
  const vw=window.innerWidth||0, vh=window.innerHeight||0;
  if(document.body.classList.contains("rot-fallback")){
+  /* Deterministic: the rotated app box is exactly the window dims swapped
+     (CSS width:100dvh / height:100dvw), so derive the render size from the
+     window itself. Reading #gl.clientWidth mid-flip can return the stale
+     portrait layout in slow webviews, which sized the canvas portrait,
+     showed only the sky strip of the frame and read as "all blue". */
+  const w=Math.max(vw,vh), h=Math.min(vw,vh);
+  if(w>h&&h>0) return {w:w,h:h};
   const glEl=$("gl");
   const gw=glEl?glEl.clientWidth:0, gh=glEl?glEl.clientHeight:0;
-  if(gw>gh&&gw>0) return {w:gw,h:gh}; /* rotated layout already in place */
-  return {w:Math.max(vw,vh), h:Math.min(vw,vh)};
+  if(gw>0&&gh>0) return {w:gw,h:gh};
+  return {w:w,h:h};
  }
  const glEl=$("gl");
  let w=(glEl&&glEl.clientWidth)||vw, h=(glEl&&glEl.clientHeight)||vh;
@@ -2195,6 +2218,11 @@ function onResize(){
  const s=displaySize();
  if(!s.w||!s.h)return;
  _rsW=s.w; _rsH=s.h;
+ /* re-apply the pixel ratio together with the size: a bare setSize after an
+    orientation/fullscreen transition can leave the drawing buffer at the
+    old ratio in some webviews. In rot-fallback s is the swapped size, so
+    this is setSize(windowHeight, windowWidth) with aspect height/width. */
+ renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
  renderer.setSize(s.w,s.h); camera.aspect=s.w/s.h; camera.updateProjectionMatrix();
 }
 window.addEventListener("resize",onResize);
@@ -2923,7 +2951,7 @@ function renderRecord(){
    return `<div class="kv"><span>${n.ic} ${n.n}</span><span class="heart">${hearts}</span></div>`; }).join("");
 }
 /* ================= ONLINE (PeerJS) ================= */
-const NET_PREFIX="fishingislands-"; const GAME_VER="7";
+const NET_PREFIX="fishingislands-"; const GAME_VER="8";
 let net={peer:null,conn:null,isHost:false,code:null,partner:null,lastPing:0,everConnected:false,joinTimer:null,joinTries:0,hostTries:0};
 /* PeerJS cloud (0.peerjs.com) + STUN + free TURN relay, so NAT越えでもつながりやすくする */
 const PEER_OPTS={debug:0,host:"0.peerjs.com",port:443,path:"/",secure:true,config:{iceServers:[
