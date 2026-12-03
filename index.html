@@ -8,7 +8,13 @@
 <title>Fishing Islands</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet" />
+<!-- The webfont stylesheet must never block the first paint: a plain
+     rel=stylesheet in <head> holds ALL rendering until it arrives, which
+     inside a stalled in-app WebView is another way to get a blank page.
+     Load it as print-media (non-blocking) and swap it in on arrival;
+     until then the system font fallback paints the title immediately. -->
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet" /></noscript>
 <!-- NOTE: the peerjs / three.js CDN scripts are intentionally NOT loaded here.
      Synchronous scripts in <head> block HTML parsing entirely: when the CDN
      stalls inside an in-app WebView (LINE etc.) the player gets a silent
@@ -29,17 +35,33 @@ button{font-family:inherit;cursor:pointer;touch-action:manipulation;}
 /* #app height: CSS gives 100dvh as the baseline, then syncAppSize() in the
    main script overrides it with the *measured* visualViewport height so the
    app never gets pushed/clipped by an in-app browser's title/address bars. */
-#app{position:fixed;left:0;top:0;width:100%;height:100%;height:100dvh;}
-/* boot loading: plain DOM shown from the very first paint, before any
-   library arrives, so the screen is never a silent blank while loading. */
-#bootLoad{position:fixed;inset:0;z-index:900;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
-  background:linear-gradient(180deg,#9fdcf2 0%,#cdeffb 40%,#a8e0d2 100%);color:var(--ink);}
-#bootLoad .boot-spin{width:52px;height:52px;border-radius:50%;border:6px solid rgba(255,255,255,.75);border-top-color:var(--teal);
+#app{position:fixed;left:0;top:0;width:100%;height:100%;height:100dvh;min-height:300px;}
+/* ===== FIRST PAINT (v12) =====
+   #bootLoad is the very first element in <body> and is deliberately PLAIN:
+   normal flow, margin auto, no position, no transform, no viewport-unit
+   sizing anywhere in it. The title logo and the 読み込み中 text are raw
+   HTML inside it, so they paint the moment the HTML arrives — even if
+   every script on the page is dead, the CDN never answers, or the
+   WebView's fixed-position/viewport machinery is broken (the failure
+   that kept producing a silent solid-blue page: both the old boot
+   overlay and #app were position:fixed + dvh-sized, so when the
+   WebView's viewport collapsed they collapsed with it and only the
+   body background gradient was left). In-flow content cannot collapse
+   that way: it always takes its natural height at the top of the page.
+   The boot guard hides this block once the real title screen is live. */
+#bootLoad{display:block;margin:0 auto;padding:44px 16px 26px;text-align:center;color:var(--ink);}
+#bootLoad .boot-spin{width:52px;height:52px;margin:20px auto 14px;border-radius:50%;border:6px solid rgba(255,255,255,.75);border-top-color:var(--teal);
   animation:bootspin .8s linear infinite;}
 @keyframes bootspin{to{transform:rotate(360deg)}}
 #bootLoad .boot-txt{font-weight:800;font-size:17px;}
-#bootLoad .boot-sub{font-weight:700;font-size:13px;color:var(--ink2);max-width:82vw;text-align:center;line-height:1.6;}
+#bootLoad .boot-sub{font-weight:700;font-size:13px;color:var(--ink2);max-width:340px;margin:6px auto 0;text-align:center;line-height:1.6;}
 @media (prefers-reduced-motion:reduce){#bootLoad .boot-spin{animation-duration:2.4s;}}
+/* in-app WebView simple mode (html.wv, set by the UA sniff before this
+   block): no boot theatre at all — the loading block shrinks to the logo
+   and one line, and the title screen takes over immediately. */
+html.wv #bootLoad{padding-top:26px;}
+html.wv #bootLoad .boot-spin{display:none;}
+html.wv .title-fish{animation:none;}
 /* title load-failure notice: shown by the boot guard when three.js did not
    arrive, so a failed load explains itself and offers a reload. */
 #loadErr{display:none;width:min(340px,86vw);margin-top:14px;background:#fff;border:2px solid #f0a49c;border-radius:16px;
@@ -47,6 +69,13 @@ button{font-family:inherit;cursor:pointer;touch-action:manipulation;}
 #loadErr .btn{margin-top:10px;}
 .screen{display:none;position:absolute;inset:0;flex-direction:column;}
 .screen.on{display:flex;}
+/* v12: the title screen is visible by CSS default, not by JS favour.
+   #scr-title is display:flex unless the game is actually playing
+   (body.playing outranks it) — so even if the class-toggling script
+   never runs, the first thing on the page is the title, never a void.
+   show() still toggles .on for the game screen exactly as before. */
+#scr-title{display:flex;}
+body.playing #scr-title{display:none;}
 .btn{border:none;border-radius:999px;padding:12px 20px;font-size:16px;font-weight:800;background:var(--teal);color:#fff;
   box-shadow:0 3px 0 var(--teal-d),var(--shadow);min-height:48px;min-width:48px;transition:transform .06s,filter .15s;}
 .btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--teal-d);}
@@ -72,7 +101,11 @@ button{font-family:inherit;cursor:pointer;touch-action:manipulation;}
   pointer-events:none;transition:.25s;z-index:300;max-width:88vw;text-align:center;box-shadow:var(--shadow);}
 #toast.on{opacity:1;transform:translateX(-50%) translateY(0);}
 /* title */
-#scr-title{text-align:center;padding:24px 18px;overflow-y:auto;}
+/* the title screen carries the sky gradient itself (same as the body) so
+   that while the libraries load it fully covers the in-flow first-paint
+   block underneath #app instead of double-printing the logo. */
+#scr-title{text-align:center;padding:24px 18px;overflow-y:auto;
+  background:linear-gradient(180deg,#9fdcf2 0%,#cdeffb 40%,#a8e0d2 100%);}
 /* title contents live in one wrapper centred with margin:auto inside the
    scrollable flex screen: centred when there is room, and when the content
    is taller than a short WebView viewport it scrolls from the very top
@@ -218,10 +251,30 @@ input[type=text]{width:100%;min-height:48px;border-radius:12px;border:2px solid 
 </style>
 </head>
 <body>
-<!-- boot loading: first thing in the DOM, visible before any script or
-     library loads. The boot guard at the end of <body> hides it once the
-     title screen is wired up; the timer below speaks up if loading stalls. -->
+<script>
+/* v12: in-app WebView sniff, before anything else in the body. LINE /
+   Snapchat / Facebook / Instagram / generic Android WebViews are the
+   environments where this page kept arriving as a silent blue screen,
+   so they get simple mode (html.wv): no boot spinner theatre, the
+   first-paint block stays minimal and the title screen shows at once.
+   Pure UA string check, no dependencies; failure here changes nothing. */
+try{
+  var _ua=navigator.userAgent||"";
+  if(/LINE\/|Snapchat|FBAN|FBAV|FB_IAB|Instagram|Twitter|; wv\)/i.test(_ua)){
+    document.documentElement.classList.add("wv"); window.__WV=true;
+  }
+}catch(e){}
+</script>
+<!-- FIRST PAINT: the first real element in the DOM. The title logo and
+     the 読み込み中 line below are plain HTML in normal flow — no script,
+     no library, no positioning maths — so they are on screen the moment
+     the HTML arrives, even with JavaScript fully disabled. The boot
+     guard at the end of <body> hides this block once the interactive
+     title screen is wired up; the timer below speaks up if loading
+     stalls. -->
 <div id="bootLoad">
+  <span class="title-fish">🐠</span>
+  <div class="logo">つり島<span style="font-size:29px">🎣</span><span class="en">FISHING ISLANDS</span></div>
   <div class="boot-spin"></div>
   <div class="boot-txt">🎣 読み込み中…</div>
   <div class="boot-sub" id="bootSub">島の準備をしているよ</div>
@@ -236,7 +289,7 @@ setTimeout(function(){ if(!window.__bootDone){ var s=document.getElementById("bo
  <div class="title-inner">
   <span class="title-fish">🐠</span>
   <div class="logo">つり島<span style="font-size:29px">🎣</span><span class="en">FISHING ISLANDS</span></div>
-  <div class="ver-badge">バージョン 11（3D）</div>
+  <div class="ver-badge">バージョン 12（3D）</div>
   <div id="loadErr">⚠️ 3Dライブラリを読み込めなかったよ。<br>通信環境を確認して、もう一度読み込んでね。<br><button class="btn coral" id="btnReload">🔄 再読み込み</button></div>
   <div class="name-row"><span>🧑</span><input type="text" id="nameInput" maxlength="8" placeholder="なまえ（8文字まで）" autocomplete="off" /></div>
   <div class="title-menu">
@@ -2646,7 +2699,27 @@ function updateCamera(dt){
 function syncAppSize(){
  const app=document.getElementById("app"); if(!app)return;
  const vv=window.visualViewport;
- const w=Math.round(vv?vv.width:(window.innerWidth||0)), h=Math.round(vv?vv.height:(window.innerHeight||0));
+ let w=Math.round(vv?vv.width:(window.innerWidth||0)), h=Math.round(vv?vv.height:(window.innerHeight||0));
+ /* v12: never trust a broken viewport reading. Some in-app WebViews
+    report visualViewport heights of 0 or a few dozen px at first paint;
+    writing that straight into #app squashed the whole game off-screen
+    and left only the background colour. A real phone viewport is never
+    under 240px tall/wide, so anything smaller (or 0) is a lie: fall
+    back to the largest honest candidate — innerWidth/Height first, then
+    the physical screen size (screen.width/height, orientation-swapped
+    to match the current shape). The CSS min-height on #app is the
+    second belt on these braces. */
+ const iw=window.innerWidth||0, ih=window.innerHeight||0;
+ if(iw>w)w=iw; if(ih>h)h=ih;
+ if(w<240||h<240){
+  const sw=(window.screen&&screen.width)||0, sh=(window.screen&&screen.height)||0;
+  if(sw>0&&sh>0){
+   const portraitShape = h>=w;
+   const pw=portraitShape?Math.min(sw,sh):Math.max(sw,sh);
+   const ph=portraitShape?Math.max(sw,sh):Math.min(sw,sh);
+   if(w<240)w=pw; if(h<240)h=ph;
+  }
+ }
  if(document.body.classList.contains("rot-fallback")){
   if(w>0&&h>0){ app.style.width=Math.max(w,h)+"px"; app.style.height=Math.min(w,h)+"px"; }
  } else {
@@ -2718,6 +2791,16 @@ function displaySize(){
  const glEl=$("gl");
  let w=(glEl&&glEl.clientWidth)||vw, h=(glEl&&glEl.clientHeight)||vh;
  if(!w)w=vw; if(!h)h=vh;
+ /* v12: same broken-viewport guard as syncAppSize — a sub-240px height
+    here would size the canvas to a sliver and read as a blank screen. */
+ if(h<240||w<240){
+  const sw=(window.screen&&screen.width)||0, sh=(window.screen&&screen.height)||0;
+  if(sw>0&&sh>0){
+   const portraitShape=h>=w;
+   if(w<240)w=portraitShape?Math.min(sw,sh):Math.max(sw,sh);
+   if(h<240)h=portraitShape?Math.max(sw,sh):Math.min(sw,sh);
+  }
+ }
  return {w:w,h:h};
 }
 function onResize(){
@@ -3574,7 +3657,7 @@ function renderRecord(){
    return `<div class="kv"><span>${n.ic} ${n.n}</span><span class="heart">${hearts}</span></div>`; }).join("");
 }
 /* ================= ONLINE (PeerJS) ================= */
-const NET_PREFIX="fishingislands-"; const GAME_VER="11";
+const NET_PREFIX="fishingislands-"; const GAME_VER="12";
 let net={peer:null,conn:null,isHost:false,code:null,partner:null,lastPing:0,everConnected:false,joinTimer:null,joinTries:0,hostTries:0};
 /* PeerJS cloud (0.peerjs.com) + STUN + free TURN relay, so NAT越えでもつながりやすくする */
 const PEER_OPTS={debug:0,host:"0.peerjs.com",port:443,path:"/",secure:true,config:{iceServers:[
