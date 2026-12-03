@@ -176,7 +176,7 @@ input[type=text]{width:100%;min-height:48px;border-radius:12px;border:2px solid 
 <section class="screen on" id="scr-title">
   <span class="title-fish">🐠</span>
   <div class="logo">つり島<span style="font-size:29px">🎣</span><span class="en">FISHING ISLANDS</span></div>
-  <div class="ver-badge">バージョン 4（3D）</div>
+  <div class="ver-badge">バージョン 5（3D）</div>
   <div class="name-row"><span>🧑</span><input type="text" id="nameInput" maxlength="8" placeholder="なまえ（8文字まで）" autocomplete="off" /></div>
   <div class="title-menu">
     <button class="btn big coral" id="btnStart">▶ 島へ行く</button>
@@ -207,6 +207,7 @@ input[type=text]{width:100%;min-height:48px;border-radius:12px;border:2px solid 
     <button class="icon-btn" id="btnMute">🔊</button>
     <button class="icon-btn" id="btnRotateHud" title="横画面にする">🔄</button>
     <button class="icon-btn" id="btnOnlineTop">👥</button>
+    <button class="icon-btn" id="btnMapTop" title="マップ・路線図">🗺️</button>
   </div>
   <div id="placeTag" class="chip">🏝️ 島の広場</div>
   <div class="quest-mini" id="questMini">
@@ -331,6 +332,11 @@ input[type=text]{width:100%;min-height:48px;border-radius:12px;border:2px solid 
     <p>👥 <b>オンライン協力</b><br>右上の👥から4文字コードで合流。相手のアバターと車が見えて、お互いの家と水槽も訪問できる。釣果は共有カウント！</p>
     <p>🍀 <b>難易度</b><br>タイトル画面で「かんたんモード」と「オート合わせ」のON/OFFを切り替えられるよ。</p>
   </div>
+    <p>🚃 <b>電車と旅行（v5）</b><br>天音島には4路線・全40駅のローカル線が走っているよ。駅で切符を買って、車窓の景色を眺めながら街から街へ。港からはフェリーで離島リゾート「夕凪島」へ、都会「麗転市」へは電車が直通。ホテルに泊まれば翌朝＆セーブの旅行気分。</p>
+    <p>🍜 <b>飲食店と寿司</b><br>ラーメン屋・カフェ・居酒屋、そして寿司屋では釣った魚を持ち込むと高値で握ってくれる「持ち込み寿司」が目玉。店ごとに違う釣りバフ付き。</p>
+    <p>🕹️ <b>ゲーセン</b><br>麗転市の大型ゲーセンにはクレーンゲーム・太鼓リズム・スロットの3つ。チケットを貯めて景品（ぬいぐるみ・レアエサ）と交換。自宅に飾れるよ。</p>
+    <p>🏠 <b>ホームの安心感</b><br>自宅前にはポスト（手紙や贈り物が届く）と小さな畑、野良猫もいる。よく眠ると翌日は釣りの調子が上がる。曜日と定休日、明日の天気予報、駅前の「島だより」掲示板もチェック。</p>
+    <p>🗺️ <b>マップ</b><br>右上の🗺️ボタンで全体マップと路線図が開ける。自分の居場所と、オンライン時は相方の位置も分かるよ。</p>
   <div class="set-row" style="width:100%">
     <button class="btn ghost" id="btnEasyHow">🍀 かんたんモード：ON</button>
     <button class="btn ghost" id="btnAutoHow">🎯 オート合わせ：ON</button>
@@ -379,6 +385,92 @@ input[type=text]{width:100%;min-height:48px;border-radius:12px;border:2px solid 
   <button class="btn sun" id="btnForceFs" style="margin-top:10px">🔄 横画面にする（強制）</button>
 </div>
 </div>
+<!-- ===== V5 PANELS ===== -->
+<style>
+#v5chip{position:absolute;top:calc(104px + env(safe-area-inset-top));left:calc(10px + env(safe-area-inset-left));z-index:20;background:rgba(255,253,246,.94);border-radius:12px;padding:5px 10px;font-size:12px;font-weight:800;box-shadow:var(--shadow);cursor:pointer;display:none;line-height:1.5;}
+#rideOverlay{position:fixed;inset:0;z-index:400;background:linear-gradient(180deg,#79b8dd 0%,#a8d8ef 55%,#7fb273 56%,#5d9a52 100%);display:none;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;}
+#rideOverlay.on{display:flex;}
+#rideOverlay.sea{background:linear-gradient(180deg,#8fd0ee 0%,#bfe9f7 45%,#2f9ec4 46%,#1f7fa8 100%);}
+.ride-window{width:min(760px,92vw);height:min(330px,52vh);border:14px solid #4a3828;border-radius:26px;background:linear-gradient(180deg,#a5dcf5 0%,#cdeffb 62%,#8fce7e 63%,#6db35e 100%);position:relative;overflow:hidden;box-shadow:0 18px 50px rgba(10,40,60,.4);}
+#rideOverlay.sea .ride-window{background:linear-gradient(180deg,#a5dcf5 0%,#cdeffb 40%,#3fa8cf 41%,#2f8fb8 100%);}
+.ride-scene{position:absolute;left:0;bottom:0;height:100%;width:300%;font-size:64px;white-space:nowrap;animation:rideScroll 7s linear infinite;line-height:2.6;letter-spacing:26px;}
+@keyframes rideScroll{from{transform:translateX(0)}to{transform:translateX(-62%)}}
+.ride-vehicle{position:absolute;left:50%;bottom:8%;transform:translateX(-50%);font-size:88px;animation:rideBob 1.6s ease-in-out infinite;}
+@keyframes rideBob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-7px)}}
+#rideTitle{color:#fff;font-size:24px;font-weight:800;text-shadow:0 2px 8px rgba(10,50,80,.5);margin-bottom:12px;text-align:center;padding:0 14px;}
+#rideSub{color:#fff;font-weight:700;text-shadow:0 1px 5px rgba(10,50,80,.5);margin-top:12px;text-align:center;padding:0 16px;line-height:1.6;}
+.map-wrap{overflow:auto;max-height:66vh;border-radius:14px;background:#dcefe8;border:2px solid #bcd8ce;}
+#mapCanvas{display:block;}
+.stn-row{display:flex;gap:7px;align-items:center;background:#fff;border-radius:12px;box-shadow:var(--shadow);padding:8px 10px;margin-bottom:7px;}
+.stn-dot{width:15px;height:15px;border-radius:50%;flex:none;border:2.5px solid #fff;box-shadow:0 0 0 1.5px rgba(0,0,0,.18);}
+.arc-screen{background:#20303a;border-radius:16px;padding:12px;color:#eaf6ff;}
+.arc-btn{min-height:64px;font-size:19px;}
+.note-lane{position:relative;height:118px;background:#2c3e4a;border-radius:12px;overflow:hidden;margin:8px 0;}
+.note-hit{position:absolute;right:64px;top:0;bottom:0;width:54px;border:3px solid #ffc94d;border-radius:50%/12px;background:rgba(255,201,77,.12);}
+.note{position:absolute;top:50%;width:44px;height:44px;margin-top:-22px;border-radius:50%;font-size:24px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;}
+.slot-reel{font-size:52px;background:#fff;border-radius:14px;width:84px;height:84px;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 3px 8px rgba(0,0,0,.18);}
+.crane-track{position:relative;height:54px;background:#3a5a6a;border-radius:12px;overflow:hidden;margin:8px 0;}
+.crane-zone{position:absolute;top:0;bottom:0;background:rgba(67,196,101,.55);}
+.crane-claw{position:absolute;top:2px;font-size:34px;transform:translateX(-50%);}
+.garden-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+.garden-cell{background:#8a6a42;border-radius:12px;min-height:74px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:13px;padding:6px;text-align:center;}
+</style>
+<div class="panel" id="panelTrain"><div class="sheet">
+  <h2>🚃 電車に乗る <span class="chip" id="trainFrom">―</span><button class="x" data-close>✖</button></h2>
+  <p class="muted" id="trainInfo">路線を選んで、行き先の駅をタップ。運賃は距離制（1駅 60🪙＋基本100🪙）。電車は各駅停車、車窓から景色が流れるよ。</p>
+  <div class="tabs" id="trainTabs"></div>
+  <div id="trainList"></div>
+</div></div>
+<div class="panel" id="panelFerry"><div class="sheet">
+  <h2>⛴️ フェリー <span class="chip" id="ferryFrom">―</span><button class="x" data-close>✖</button></h2>
+  <p class="muted">フェリーは毎時 00分 / 30分 に出航。乗り遅れたら次の便まで時間が進むよ（遠出の気分！）。</p>
+  <div id="ferryList"></div>
+</div></div>
+<div class="panel" id="panelEatery"><div class="sheet">
+  <h2 id="eateryTitle">🍽️ お店<button class="x" data-close>✖</button></h2>
+  <p class="muted" id="eateryNote"></p>
+  <div id="eateryList"></div>
+</div></div>
+<div class="panel" id="panelArcade"><div class="sheet">
+  <h2>🕹️ プレイランド麗転 <span class="chip">🎟️ <span id="arcTickets">0</span></span><button class="x" data-close>✖</button></h2>
+  <div class="tabs">
+    <button class="tab on" data-arc="top">ゲーム</button>
+    <button class="tab" data-arc="prize">景品交換</button>
+  </div>
+  <div id="arcBody"></div>
+</div></div>
+<div class="panel" id="panelMap"><div class="sheet" style="width:min(880px,96vw)">
+  <h2>🗺️ マップ・路線図<button class="x" data-close>✖</button></h2>
+  <div class="tabs">
+    <button class="tab on" data-map="world">全体マップ</button>
+    <button class="tab" data-map="route">路線図（4路線40駅）</button>
+    <span class="grow"></span>
+    <button class="tab" id="mapZoomOut">➖</button>
+    <button class="tab" id="mapZoomIn">➕</button>
+  </div>
+  <div class="map-wrap" id="mapWrap"><canvas id="mapCanvas" width="860" height="600"></canvas></div>
+  <p class="muted" id="mapLegend">🔴＝自分　🔵＝オンラインの相方　🏠自宅 🚃駅 ⛴️港 🕹️ゲーセン 🐠水族館 🏨ホテル</p>
+</div></div>
+<div class="panel" id="panelBoard"><div class="sheet">
+  <h2>📰 島だより掲示板<button class="x" data-close>✖</button></h2>
+  <div id="boardBody"></div>
+</div></div>
+<div class="panel" id="panelJob"><div class="sheet">
+  <h2 id="jobTitle">🧑‍🍳 バイト<button class="x" data-close>✖</button></h2>
+  <p class="muted">注文された魚をタップで出すミニゲーム。30秒で何品出せる？ 1品 30🪙 の給料だよ。</p>
+  <div id="jobBody"></div>
+</div></div>
+<div class="panel" id="panelV5Shop"><div class="sheet">
+  <h2 id="v5shopTitle">🛒 お店 <span class="chip">🪙 <span id="v5shopCoins">0</span></span><button class="x" data-close>✖</button></h2>
+  <div id="v5shopList"></div>
+</div></div>
+<div id="rideOverlay">
+  <div id="rideTitle">🚃 あまね線</div>
+  <div class="ride-window"><div class="ride-scene" id="rideScene">🌲🏠🌲🐄🌾🏠🌲🌻🌲🏠🌾🌲🏯🌲🏠🌾</div><div class="ride-vehicle" id="rideVehicle">🚃</div></div>
+  <div id="rideSub">出発進行！</div>
+  <button class="btn sun" id="btnRideSkip" style="margin-top:14px">⏩ スキップ</button>
+</div>
+
 <script>
 "use strict";
 /* ================= DATA ================= */
@@ -524,6 +616,37 @@ const NPCS=[
  {id:"rin",n:"リン",ic:"👧",col:"#f2d38a",lines:["学校の帰りに公園で遊ぶの！","大きな魚、私も釣ってみたいな。","バス停の前で友達と待ち合わせするんだ。"],fest:"お祭り！わたあめ食べたい！"},
  {id:"koji",n:"コウジ",ic:"👷",col:"#a88a5a",lines:["田んぼの水加減が大事なんだ。","畑の野菜、食堂にも卸してるよ。","山の天気は変わりやすいから気をつけな。"],fest:"祭りの日は田んぼも休みだ！"},
  {id:"yuki",n:"ユキ",ic:"👩‍💼",col:"#8ab8d8",lines:["役場で島の案内をしてます。","釣り大会の申込は役場まで！","西町にも新しい家が増えました。"],fest:"島まつりの準備、役場は大忙しです。"},
+ /* hometown additions (quest givers: locals of the spawn town) */
+ {id:"fumi",n:"フミ",ic:"👵",col:"#d8a0b8",quest:true,home:[16,40],lines:["あら、いい天気ねえ。釣りの帰り？","近所の猫のみかん、今日も元気よ。","この町に住んでもう50年。安心な場所よ。"],fest:"祭りの日は町中が明るいのう。"},
+ {id:"hayate",n:"ハヤテ",ic:"📮",col:"#e8734a",quest:true,home:[0,24],lines:["郵便配達中！手紙はポストをチェックしてね。","島の外からも時々手紙が届くんだ。","麗転行きの電車、郵便も運んでるんだよ。"],fest:"祭りの日は配達もお休み！"},
+ /* ===== v5 townspeople: conversation & local info only (no errand quests) ===== */
+ {id:"satoru",n:"サトル",ic:"🚉",col:"#4a6ab8",quest:false,home:[1505,-478],lines:["麗転駅へようこそ。県庁所在地の玄関駅です。","天音線は潮騒まで各駅停車ですよ。","乗り換えは路線図で確認を。"],fest:"祭りの日は臨時列車が出ます。"},
+ {id:"uomi",n:"ウオミ",ic:"🐟",col:"#43a05a",quest:false,home:[1435,-515],lines:["市場は朝が勝負！いい魚はすぐ売れる。","日曜は市場が定休日だから気をつけて。","寿司屋に持ち込むと高く売れる魚もあるよ。"],fest:"祭りの日は市場も大賑わい！"},
+ {id:"piko",n:"ピコ",ic:"🕹️",col:"#d84fd0",quest:false,home:[1548,-520],lines:["プレイランド麗転へようこそ！","太鼓リズム、得意なんでしょ？噂聞いたよ。","チケットは景品交換所で使えるよ。"],fest:"祭りの日は全台サービスデー！"},
+ {id:"reiko",n:"レイコ",ic:"💄",col:"#b85a8a",quest:false,home:[1562,-450],lines:["デパートへようこそ。おしゃれは心の栄養よ。","都会のジャケット、新作が入ったわ。","たまには自分へのご褒美も大事よ。"],fest:"祭りのセール、見ていってね。"},
+ {id:"jin",n:"ジン",ic:"🏨",col:"#8a6ab8",quest:false,home:[1442,-436],lines:["ホテル麗転へようこそ。ご宿泊はいかがですか。","旅の疲れは良い睡眠で。翌朝スッキリですよ。","水族館は当ホテルのすぐ近くです。"],fest:"祭りの夜は満室御礼です。"},
+ {id:"haru",n:"ハル",ic:"🌳",col:"#7ed491",quest:false,home:[1585,-415],lines:["海辺公園、風が気持ちいいよ。","都会にも緑は必要だよね。","夕方の公園はカップルでいっぱい。"],fest:"祭りの屋台、公園にも出るんだ。"},
+ {id:"nagisa",n:"ナギサ",ic:"🏝️",col:"#f2a0b5",quest:false,home:[1422,330],lines:["夕凪ロッジへようこそ！","観覧車からの眺め、最高だよ。","ラグーンには珍しい魚がいるらしい。"],fest:"島まつりは本土の話。ここは静かだよ。"},
+ {id:"koko",n:"ココ",ic:"🥥",col:"#e8b84b",quest:false,home:[1470,362],lines:["南国の風、最高でしょ！","ビーチカフェのジュース飲んだ？","ジンベエザメ見たら奇跡だよ。"],fest:"ビーチでのんびりが一番！"},
+ {id:"ten",n:"テン",ic:"🎡",col:"#57b7cf",quest:false,home:[1448,278],lines:["観覧車、今日も回ってるよ。","頂上からは天音島まで見えるんだ。","高いところは苦手？ゆっくりだから大丈夫。"],fest:"観覧車のライトアップ見た？"},
+ {id:"yuzu",n:"ユズ",ic:"♨️",col:"#f08a6a",quest:false,home:[-470,896],lines:["湯之里温泉、いい湯だよ〜。","釣りの疲れは温泉でほぐそう。","温泉たまごも名物だよ。"],fest:"祭りの日は温泉も賑やか。"},
+ {id:"bacha",n:"ミツばあ",ic:"👵",col:"#a8b87a",quest:false,home:[-492,908],lines:["湯之里に60年住んどる。","川の魚はこの辺が一番じゃ。","若いもんは元気が一番。"],fest:"祭りは若いもんに任せるわい。"},
+ {id:"sho",n:"ショウ",ic:"🏪",col:"#e08a00",quest:false,home:[-260,894],lines:["賑町商店街、いらっしゃい！","うちの賑町焼き、名物だよ。","商店街は元気が取り柄！"],fest:"祭りの日は商店街も総出だ！"},
+ {id:"miseko",n:"ミセコ",ic:"👩",col:"#c9741e",quest:false,home:[-248,908],lines:["賑町は人情の町よ。","電車で来たの？ようこそ。","ご当地の魚、池にいるらしいわよ。"],fest:"屋台の準備で大忙し！"},
+ {id:"ineko",n:"イネコ",ic:"🌾",col:"#a5dd8e",quest:false,home:[-700,894],lines:["田圃前の新米、美味しいよ。","池の魚ものんびりしてるね。","直売所は朝がおすすめ。"],fest:"祭りの日は田んぼも休み。"},
+ {id:"hashi",n:"ハシ",ic:"🌉",col:"#57b7cf",quest:false,home:[-40,894],lines:["大橋の上からの景色が自慢だよ。","海釣りならこの辺が穴場。","橋を渡れば賑町だよ。"],fest:"橋のライトアップがきれいだよ。"},
+ {id:"iwao",n:"イワオ",ic:"🪨",col:"#8f8a82",quest:false,home:[180,894],lines:["岩鼻の岩場、足元に気をつけて。","花のようなカサゴがいるらしい。","灯台守の家系なんだ、俺。"],fest:"岩場から花火が見えるんだ。"},
+ {id:"yu",n:"ユウ",ic:"🌇",col:"#f08a4b",quest:false,home:[400,894],lines:["夕日ヶ丘の夕日、見た？","サイダー片手に黄昏るのが最高。","海に沈む夕日は毎日違うんだ。"],fest:"祭りの夜も夕日はきれい。"},
+ {id:"sei",n:"セイ",ic:"🏞️",col:"#43a05a",quest:false,home:[-700,1174],lines:["清流の水は夏でも冷たいよ。","この辺のイワナは特別らしい。","吊り橋は少し揺れるけど安全。"],fest:"清流で涼むのが祭りより好き。"},
+ {id:"taki",n:"タキ",ic:"💧",col:"#2f8fd0",quest:false,home:[-480,1174],lines:["滝見の滝、迫力あるでしょ。","滝を登るアマゴの伝説があるんだ。","ラムネは滝の水で冷やしてるよ。"],fest:"滝の音で太鼓が聞こえないや。"},
+ {id:"mori",n:"モリ",ic:"🌲",col:"#38663f",quest:false,home:[-260,1174],lines:["森ノ里は静かが自慢。","きのこシチュー、食べてって。","池の魚は森の恵みだね。"],fest:"森の祭りは蛍が主役。"},
+ {id:"kita",n:"キタ",ic:"⛰️",col:"#7a8a99",quest:false,home:[-40,1174],lines:["北山は空気が澄んでるよ。","山の幸鍋で温まろう。","池の主は大きいらしい。"],fest:"山の上から祭りが見えるよ。"},
+ {id:"hoshi",n:"ホシ",ic:"⭐",col:"#5a6ab8",quest:false,home:[180,1174],lines:["星空の池、夜がおすすめ。","星屑模様のメダカがいるんだって。","プリン食べながら星を見るのが好き。"],fest:"祭りの夜も星は負けない。"},
+ {id:"mine",n:"ミネ",ic:"🍡",col:"#a88a5a",quest:false,home:[400,1174],lines:["峰渡の風は茶屋だんごの匂い。","沢のカジカ、小さいけど味がある。","尾根歩きは気持ちいいよ。"],fest:"峠から祭りの灯りが見える。"},
+ {id:"tenbo",n:"テンボウ",ic:"☁️",col:"#c9930a",quest:false,home:[620,1174],lines:["天望台、雲海の日は最高だよ。","コーヒー片手に絶景をどうぞ。","山頂の池、静かだねえ。"],fest:"雲の上は祭りと無縁さ。"},
+ {id:"waka",n:"ワカ",ic:"🌱",col:"#7ec850",quest:false,home:[620,894],lines:["若葉の水田、もうすぐ田植え。","川のせせらぎが子守唄。","わかば餅、柔らかいよ。"],fest:"祭りの日は餅つき大会！"},
+ {id:"sui",n:"スイ",ic:"🛖",col:"#4a90b8",quest:false,home:[-920,894],lines:["水車小屋、現役で回ってるよ。","うどんは水車の粉から作るんだ。","川の音が一日中聞こえる集落さ。"],fest:"水車も祭りは休みなし。"},
+ {id:"hanako",n:"ハナコ",ic:"🌸",col:"#e59db4",quest:false,home:[-920,1174],lines:["花畑の池、花びら色の魚がいるの。","はちみつトースト食べてって。","花の香りに包まれて暮らしてるよ。"],fest:"花畑でピクニックが祭り気分。"},
 ];
 /* where each villager spends [朝, 昼, 夕, 夜] — they stroll between these
    anchors along the streets, so the town feels lived-in all day */
@@ -541,6 +664,35 @@ const NPC_ROUTES={
  rin:[[36,4],[-2,46],[6,18],[-16,42]],
  koji:[[166,72],[182,84],[48,48],[20,42]],
  yuki:[[-32,4],[-28,10],[0,26],[-36,20]],
+ fumi:[[16,40],[8,34],[20,46],[14,38]],
+ hayate:[[0,24],[40,20],[-14,14],[60,16]],
+ satoru:[[1505,-478],[1492,-498],[1520,-466],[1505,-478]],
+ uomi:[[1435,-515],[1448,-500],[1422,-520],[1438,-508]],
+ piko:[[1548,-520],[1560,-500],[1536,-512],[1550,-522]],
+ reiko:[[1562,-450],[1550,-436],[1572,-458],[1560,-448]],
+ jin:[[1442,-436],[1452,-452],[1432,-444],[1444,-438]],
+ haru:[[1585,-415],[1572,-404],[1592,-426],[1582,-414]],
+ nagisa:[[1422,330],[1436,340],[1412,322],[1424,332]],
+ koko:[[1470,362],[1484,352],[1458,368],[1472,360]],
+ ten:[[1448,278],[1456,268],[1440,282],[1450,276]],
+ yuzu:[[-470,896],[-462,906],[-478,890],[-468,898]],
+ bacha:[[-492,908],[-484,898],[-498,914],[-490,906]],
+ sho:[[-260,894],[-250,904],[-270,888],[-258,896]],
+ miseko:[[-248,908],[-240,898],[-256,912],[-246,906]],
+ ineko:[[-700,894],[-690,904],[-710,888],[-698,896]],
+ hashi:[[-40,894],[-30,904],[-50,888],[-38,896]],
+ iwao:[[180,894],[190,904],[170,888],[182,896]],
+ yu:[[400,894],[410,904],[390,888],[402,896]],
+ sei:[[-700,1174],[-690,1184],[-710,1168],[-698,1176]],
+ taki:[[-480,1174],[-470,1184],[-490,1168],[-478,1176]],
+ mori:[[-260,1174],[-250,1184],[-270,1168],[-258,1176]],
+ kita:[[-40,1174],[-30,1184],[-50,1168],[-38,1176]],
+ hoshi:[[180,1174],[190,1184],[170,1168],[182,1176]],
+ mine:[[400,1174],[410,1184],[390,1168],[402,1176]],
+ tenbo:[[620,1174],[630,1184],[610,1168],[622,1176]],
+ waka:[[620,894],[630,904],[610,888],[622,896]],
+ sui:[[-920,894],[-910,904],[-930,888],[-918,896]],
+ hanako:[[-920,1174],[-910,1184],[-930,1168],[-918,1176]],
 };
 
 /* ================= STATE ================= */
@@ -558,7 +710,12 @@ function defSave(){return{
  px:0, pz:34, sharedCatch:0,
  carX:-30, carZ:46, inCar:false, playerName:"つりびと", houseColor:"#e88a6a",
  easy:true, autoHook:true, v2:true,
+ tickets:0, plushies:[], garden:[null,null,null,null], mail:null,
+ weatherTomorrow:-1, jobsDone:0, arcadePlays:0, wheelRides:0, hotelStays:0,
+ trainRides:0, ferryRides:0, sushiCount:0, visitedStations:[],
 };}
+/* v5 save migration: older saves get the new fields with defaults (called from the v5 module, after load()) */
+function v5MigrateSave(){ if(!S)return; const d=defSave(); for(const k in d){ if(S[k]===undefined)S[k]=d[k]; } }
 function load(){ try{ const j=localStorage.getItem(SAVE_KEY); if(j){ const old=JSON.parse(j); S=Object.assign(defSave(),old); if(S.baitInv) S.baitInv.bread=Infinity;
    if(!old.v2){ /* v1 save: tile coords -> reset positions to v2 world spawn */ S.px=0; S.pz=34; S.carX=-30; S.carZ=46; S.inCar=false; }
    return; } }catch(e){} S=defSave(); }
@@ -689,6 +846,7 @@ function advanceDay(slept){
  if((S.day-1)%5===0&&S.day>1)toast(sn.ic+" 季節が変わった："+sn.n+"になった！",3200);
  if(Math.random()<0.5)S.weather=irnd(0,2);
  applyWeather(); save();
+ if(typeof v5OnNewDay==="function")v5OnNewDay(slept);
 }
 $("btnSleep").addEventListener("click",()=>{
  let msg="";
@@ -730,7 +888,7 @@ const BUILDINGS3=[
  {x:-44,z:12,w:9,d:8,type:"food",n:"パン屋",ic:"🥐",c:"#e8b04a"},
  {x:44,z:12,w:9,d:8,type:"cloth",n:"くつ・かばん屋",ic:"👜",c:"#a0b8e8"},
  /* public buildings */
- {x:-32,z:-4,w:14,d:10,type:"office",n:"島役場",ic:"🏛️",c:"#aebbc2",flat:true},
+ {x:-32,z:-4,w:14,d:10,type:"office",n:"潮騒町役場",ic:"🏛️",c:"#aebbc2",flat:true},
  {x:36,z:-5,w:16,d:9,type:"school",n:"つり島小学校",ic:"🏫",c:"#dfc98f",flat:true},
  /* west town (にしまち) residences */
  {x:-150,z:15,w:9,d:8,type:"house2",n:"かわださん家",ic:"🏠",c:"#f2c9a0",plate:"かわだ"},
@@ -802,11 +960,13 @@ function terrainH(x,z){
  return h;
 }
 function groundY(x,z){
+ const vg=(typeof v5Ground==="function")?v5Ground(x,z):null; if(vg!==null&&vg!==undefined)return vg;
  if(x>106&&x<143&&Math.abs(z-6)<2.8) return 0.72; /* pier deck */
  for(const b of BRIDGES){ if(Math.abs(x-b.x)<b.hw&&Math.abs(z-b.z)<b.hd) return b.y; }
  return terrainH(x,z);
 }
 function waterTypeAt(x,z){
+ const vw=(typeof v5Water==="function")?v5Water(x,z):null; if(vw)return vw;
  if(Math.hypot(x-POND.x,z-POND.z)<POND.r+3) return "pond";
  if(riverDist(x,z)<6.5) return "river";
  if(terrainH(x,z)<-0.05) return "sea";
@@ -1294,7 +1454,7 @@ function buildTownDetails(){
  { const x=12,z=19,y=gy(x,z);
   box(0.18,1.7,0.18,"#7a4e26",x-1.5,y+0.85,z,scene,false); box(0.18,1.7,0.18,"#7a4e26",x+1.5,y+0.85,z,scene,false);
   box(3.6,1.15,0.14,"#8a5a2b",x,y+1.55,z,scene);
-  const sl=makeLabel("みなとまち",{h:0.78,bg:null,color:"#fff6e8"}); sl.position.set(x,y+1.55,z+0.35); scene.add(sl);
+  const sl=makeLabel("潮騒町",{h:0.78,bg:null,color:"#fff6e8"}); sl.position.set(x,y+1.55,z+0.35); scene.add(sl);
   colliders.push({x:x,z:z,r:0.5}); }
  /* port props: crates, barrels, lifebuoys, rope, extra boats */
  box(1.3,1.3,1.3,"#b08954",104,gy(104,3)+0.65,3,scene); box(1.1,1.1,1.1,"#c09a62",104,gy(104,3)+1.85,3,scene);
@@ -1504,8 +1664,9 @@ function checkPickup3D(px,pz){
 const player={x:S.px||0,z:(S.pz===undefined?34:S.pz),y:0,heading:2.6,vy:0,grounded:true,moving:false};
 const car={x:(S.carX===undefined?-30:S.carX),z:(S.carZ===undefined?46:S.carZ),heading:Math.PI/2,speed:0};
 const boat={x:133,z:6,heading:-Math.PI/2,moving:0};
-const npcRt=NPCS.map((n,i)=>({def:n,x:[-6,44,6,86,-24,-40,36,100,0,100,-2,48,-30][i],z:[26,30,20,4,26,16,48,0,20,4,46,48,6][i],tx:0,tz:0,wt:rnd(0,3),heading:0}));
-npcRt.forEach(n=>{n.tx=n.x;n.tz=n.z;});
+const NPC_START=[[-6,26],[44,30],[6,20],[86,4],[-24,26],[-40,16],[36,48],[100,0],[0,20],[100,4],[-2,46],[48,48],[-30,6]];
+const npcRt=NPCS.map((n,i)=>{ const st=NPC_START[i]||n.home||(NPC_ROUTES[n.id]?NPC_ROUTES[n.id][0]:[0,34]);
+ return {def:n,x:st[0],z:st[1],tx:st[0],tz:st[1],wt:rnd(0,3),heading:0}; });
 let joyVec={x:0,y:0,active:false};
 let accelHeld=false, keys={};
 let clockAcc=0, stepSndT=0, fuelAcc=0;
@@ -1819,6 +1980,7 @@ function nearestWaterCast(){
  return null;
 }
 function spotFromWater(wt){
+ if(wt==="resort")return"resort"; if(wt==="city")return"city";
  if(wt==="pond")return"pond"; if(wt==="river")return"river";
  if(wt==="sea"){ const gy=groundY(player.x,player.z);
   if(player.z>44&&gy<1.1) return "beach"; return "sea"; }
@@ -1834,6 +1996,7 @@ function currentAction(){
    $("carUI").style.display="none";
    toast("車を降りた（"+parkName()+"）"); se("pop"); save(); netSendPos();
  }};
+ const v5a=(typeof v5Action==="function")?v5Action():null; if(v5a)return v5a;
  const px=player.x,pz=player.z;
  if(Math.hypot(car.x-px,car.z-pz)<3.6)return{label:"🚗 車に乗る",fn:()=>{
    S.inCar=true; $("carUI").style.display="block";
@@ -1863,6 +2026,7 @@ function updateActBtn(){ if(curScreen!=="game"||MODE!=="world")return;
  if(tag!==updateActBtn._pt){ updateActBtn._pt=tag; if(tag){ pt.style.display=""; pt.textContent=tag; } else pt.style.display="none"; }
 }
 function placeName(){
+ if(typeof v5PlaceName==="function"){ const vn=v5PlaceName(); if(vn)return vn; }
  const px=player.x,pz=player.z;
  const b=BUILDINGS3.find(bb=>Math.hypot(px-bb.x,pz-(bb.z+bb.d))<7);
  if(b)return b.ic+" "+(b.type==="home"?"マイホーム":b.type==="homeP"?"ともだちの家":b.n);
@@ -1899,7 +2063,7 @@ function talkTo(npc){
   if(wi>=0){ S.well.splice(wi,1); addCoins(q.reward); S.friends[d.id]=(S.friends[d.id]||0)+2;
    toast("🎁 お願い達成！ "+q.reward+"🪙 もらった（仲良し度+2）"); S.npcQuest=null; se("coin"); refreshHud(); save(); showTalk(d.n,"ありがとう！"+f.n+"、ずっと釣りたかったんだ。助かったよ！"); return; }
   extra="\n（お願い中： "+f.n+" を生け簀に入れて持ってきてね）";
- } else if(!S.npcQuest&&Math.random()<0.4){
+ } else if(!S.npcQuest&&npc.def.quest!==false&&Math.random()<0.4){ /* errand quests come only from hometown locals */
   const pool=FISH.filter(f=>f.r<=3&&f.sp.some(s=>["sea","river","pond","beach"].includes(s))); const f=pick(pool);
   S.npcQuest={npc:d.id,fish:f.id,reward:200+f.r*150};
   extra="\n"+f.n+"を1匹釣ってきてくれない？お礼に"+S.npcQuest.reward+"🪙あげる！";
@@ -1911,10 +2075,11 @@ function talkTo(npc){
 function showTalk(who,txt){ $("talkWho").textContent=who; $("talkTxt").textContent=txt; $("talkBox").style.display="block"; se("pop"); }
 $("talkBox").addEventListener("click",()=>{ $("talkBox").style.display="none"; });
 function enterBuilding(b){
+ if(typeof v5Enter==="function"&&v5Enter(b))return;
  if(b.type==="home"){ renderTank(); openPanel("panelHome"); return; }
  if(b.type==="homeP"){ renderPartnerHome(); return; }
  if(b.type==="port"){ toast("⚓ 桟橋の先まで歩くと船に乗れるよ"); return; }
- if(b.type==="office"){ toast("🏛️ 島役場「ようこそ つり島へ。釣り大会は3日ごと開催中です」"); return; }
+ if(b.type==="office"){ toast("🏛️ 鈴田県 天音島・潮騒町役場「ようこそ潮騒町へ。釣り大会は3日ごと開催中です」"); return; }
  if(b.type==="school"){ toast("🏫 つり島小学校。子どもたちの元気な声が聞こえる"); return; }
  if(b.type==="house2"){ toast("🔔 ピンポーン… "+b.n+"は留守みたいだ"); return; }
  if(b.type==="tackle"){ openShop("rod","🎣 釣具屋"); return; }
@@ -2222,10 +2387,15 @@ function startBite(){
 }
 function chooseFish(zone){
  const ti=timeIdx(), wx=S.weather, sn=seasonOf(S.day);
+ const effSpots=curSpot==="resort"?["resort","beach"]:curSpot==="city"?["city","boat","sea"]:[curSpot];
+ const areaId=(typeof v5AreaAt==="function")?v5AreaAt(player.x,player.z):"main";
  let pool=[];
  for(const f of FISH){
-   if(!f.sp.includes(curSpot))continue;
+   if(f.area&&f.area!==areaId)continue;
+   if(!f.sp.some(s=>effSpots.includes(s)))continue;
    let w=Math.pow(0.42,f.r-1)*100;
+   if(curSpot==="resort"&&!f.sp.includes("resort"))w*=0.4;
+   if(curSpot==="city"&&!f.sp.includes("city"))w*=0.35;
    if(f.zn!=="any"&&f.zn!==zone)w*=0.16;
    if(f.tm>=0)w*=(f.tm===ti?2.6:0.24);
    if(f.wx>=0)w*=(f.wx===wx?2.4:0.3);
@@ -2233,6 +2403,7 @@ function chooseFish(zone){
    if(f.bt!=="bread"&&(S.bait===f.bt||S.bait==="any"))w*=2.3;
    if(f.bt==="lure"&&S.bait!=="lure"&&S.bait!=="any")w*=0.45;
    if(S.buff==="rare"&&f.r>=3)w*=1.8;
+   if(S.buff==="rest"&&f.r>=3)w*=1.4;
    pool.push([f,w]);
  }
  let tot=pool.reduce((a,[,w])=>a+w,0); if(tot<=0)return null;
@@ -2475,7 +2646,7 @@ function renderRecord(){
    return `<div class="kv"><span>${n.ic} ${n.n}</span><span class="heart">${hearts}</span></div>`; }).join("");
 }
 /* ================= ONLINE (PeerJS) ================= */
-const NET_PREFIX="fishingislands-"; const GAME_VER="4";
+const NET_PREFIX="fishingislands-"; const GAME_VER="5";
 let net={peer:null,conn:null,isHost:false,code:null,partner:null,lastPing:0,everConnected:false,joinTimer:null,joinTries:0,hostTries:0};
 /* PeerJS cloud (0.peerjs.com) + STUN + free TURN relay, so NAT越えでもつながりやすくする */
 const PEER_OPTS={debug:0,host:"0.peerjs.com",port:443,path:"/",secure:true,config:{iceServers:[
@@ -2733,6 +2904,1145 @@ if(groundY(player.x,player.z)<0.15){ player.x=0; player.z=34; }
 ensureQuest(); refreshHud(); netStatusUI();
 setMuted(!!S.muted); refreshSettingsUI();
 onResize();
+</script>
+<script>
+"use strict";
+/* ============================================================
+   V5 MODULE — 大規模拡張：電車40駅・フェリー・離島リゾート・都会
+   飲食店＆寿司持ち込み・ゲーセン・ホーム演出・地図/路線図
+   The main script calls into here through small typeof-guarded hooks:
+   v5Ground / v5Water / v5PlaceName / v5Action / v5Enter / v5OnNewDay / v5AreaAt
+============================================================ */
+v5MigrateSave();
+SPOTS.resort={n:"リゾート釣り（夕凪島）",ic:"🏝️"};
+SPOTS.city={n:"都会の港釣り（麗転港）",ic:"🏙️"};
+SCALES.resort=[262,294,330,349,392,440,523];
+SCALES.city=[220,262,294,330,392,440];
+
+/* ---------- original place names ---------- */
+const PLACES={
+ prefecture:"鈴田県", capital:"麗転市",
+ island:"天音島", homeTown:"潮騒町", westTown:"西凪町",
+ resort:"夕凪島", city:"麗転市", river:"川風川", pond:"眠の池",
+};
+/* ---------- hamlets (small station towns) ---------- */
+/* water: pond|river|sea — the little fishing spot each hamlet is proud of */
+const HAMLETS=[
+ {id:"h_tanbo", n:"田圃前", x:-700, z:900,  col:"#7ec850", water:"pond", size:1, spec:"田んぼと直売所の集落", food:"新米おにぎり"},
+ {id:"h_yuno",  n:"湯之里",   x:-480, z:900,  col:"#e0564a", water:"river", size:2, spec:"温泉のある山あいの街", food:"温泉たまご"},
+ {id:"h_akinai",n:"賑町",   x:-260, z:900,  col:"#e08a00", water:"pond", size:3, spec:"商店街が元気な中規模の街", food:"賑町焼き"},
+ {id:"h_hashi", n:"橋渡", x:-40,  z:900,  col:"#57b7cf", water:"sea",  size:1, spec:"大橋のたもとの漁村", food:"橋みそ汁"},
+ {id:"h_iwa",   n:"岩鼻",   x:180,  z:900,  col:"#8f8a82", water:"sea",  size:1, spec:"岩場と灯台守の集落", food:"岩のり弁当"},
+ {id:"h_yuhi",  n:"夕日ヶ丘",x:400, z:900,  col:"#f08a4b", water:"sea",  size:1, spec:"夕日の美しい丘の集落", food:"夕焼けサイダー"},
+ {id:"h_keiryu",n:"清流", x:-700, z:1180, col:"#43a05a", water:"river", size:1, spec:"渓流と吊り橋の集落", food:"山菜そば"},
+ {id:"h_takimi",n:"滝見",     x:-480, z:1180, col:"#2f8fd0", water:"river", size:1, spec:"大きな滝のふもと", food:"滝しぶきラムネ"},
+ {id:"h_mori",  n:"森ノ里", x:-260, z:1180, col:"#38663f", water:"pond", size:1, spec:"森に囲まれた静かな集落", food:"きのこシチュー"},
+ {id:"h_kita",  n:"北山",   x:-40,  z:1180, col:"#7a8a99", water:"pond", size:1, spec:"北の山の小さな集落", food:"山の幸鍋"},
+ {id:"h_hoshi", n:"星空",   x:180,  z:1180, col:"#5a6ab8", water:"pond", size:1, spec:"星空のきれいな高原", food:"星空プリン"},
+ {id:"h_mine",  n:"峰渡", x:400,  z:1180, col:"#a88a5a", water:"river", size:1, spec:"尾根を渡る風の集落", food:"峠の茶屋だんご"},
+ {id:"h_tenbo", n:"天望",   x:620,  z:1180, col:"#c9930a", water:"pond", size:1, spec:"見晴らし台のある山頂の駅", food:"雲海コーヒー"},
+ {id:"h_wakaba",n:"若葉",     x:620,  z:900,  col:"#a5dd8e", water:"river", size:1, spec:"若葉と水田の集落", food:"わかば餅"},
+ {id:"h_suisha",n:"水車",   x:-920, z:900,  col:"#4a90b8", water:"river", size:1, spec:"水車小屋のある集落", food:"水車うどん"},
+ {id:"h_hana",  n:"花畑", x:-920, z:1180, col:"#e59db4", water:"pond", size:1, spec:"花畑いっぱいの集落", food:"花はちみつトースト"},
+];
+const HAM={}; HAMLETS.forEach(h=>HAM[h.id]=h);
+/* ---------- resort & city anchors ---------- */
+const RESORT={x:1500,z:320,rx:155,rz:115};
+const CITY={x0:1395,x1:1615,z0:-605,z1:-385,cx:1505,cz:-495};
+/* ---------- stations & lines ---------- */
+/* dest: main {x,z} on 天音島 / ham id / city spot key / resort */
+const ST_MAIN={
+ shiosai:{n:"潮騒",x:58,z:20,desc:"始発駅。自宅のある漁村・潮騒町の玄関"},
+ kawabe:{n:"川辺",x:-22,z:30,desc:"川風川の橋のたもと。川釣りの拠点"},
+ minato:{n:"湊",x:82,z:18,desc:"港町。フェリー乗り場と魚市場が近い"},
+ sunahama:{n:"砂浜",x:32,z:48,desc:"砂浜の立ち釣りスポット最寄り"},
+ nishiumi:{n:"西凪",x:-160,z:22,desc:"西凪町の小さな駅"},
+ yamanobori:{n:"山登",x:16,z:-96,desc:"北の山々への登山口"},
+ ikenohotori:{n:"池ノ畔",x:-44,z:-2,desc:"眠の池のほとり。池釣りの名所"},
+};
+const CITY_SPOTS={
+ central:{n:"麗転",dx:0,dz:10,desc:"鈴田県の県庁所在地・麗転市の中心駅。デパートと駅前広場"},
+ south:{n:"南麗転",dx:-60,dz:80,desc:"南の住宅街と公園"},
+ market:{n:"市場前",dx:-70,dz:-30,desc:"大きな卸売市場の最寄り"},
+ port:{n:"麗転港",dx:30,dz:95,desc:"都会の港。フェリーと海釣り"},
+ park:{n:"海辺公園",dx:80,dz:80,desc:"海辺の公園と遊歩道"},
+ hill:{n:"未来の丘",dx:85,dz:-70,desc:"高台の展望スポット"},
+};
+function stDestName(d){ if(d.main)return ST_MAIN[d.main].n; if(d.ham)return HAM[d.ham].n; if(d.city)return CITY_SPOTS[d.city].n; return PLACES.resort; }
+function stDestPos(d){
+ if(d.main){ const s=ST_MAIN[d.main]; return {x:s.x,z:s.z}; }
+ if(d.ham){ const h=HAM[d.ham]; return {x:h.x,z:h.z+16}; }
+ if(d.city){ const s=CITY_SPOTS[d.city]; return {x:CITY.cx+s.dx,z:CITY.cz+s.dz}; }
+ return {x:RESORT.x-95,z:RESORT.z+18};
+}
+function stDestDesc(d){ if(d.main)return ST_MAIN[d.main].desc; if(d.ham)return HAM[d.ham].spec; if(d.city)return CITY_SPOTS[d.city].desc; return "南の離島リゾート"; }
+const LINES=[
+ {id:"amane", n:"天音線", col:"#d84a3a", ic:"🚃", stations:[
+   {main:"shiosai"},{main:"kawabe"},{ham:"h_tanbo"},{ham:"h_yuno"},{ham:"h_akinai"},{ham:"h_hashi"},{city:"south"},{city:"central"},{city:"market"},{city:"port"}]},
+ {id:"yamanobo", n:"山登線", col:"#57a047", ic:"🚞", stations:[
+   {main:"shiosai"},{main:"yamanobori"},{ham:"h_keiryu"},{ham:"h_takimi"},{ham:"h_yuno"},{ham:"h_mori"},{ham:"h_kita"},{ham:"h_hoshi"},{ham:"h_mine"},{ham:"h_tenbo"}]},
+ {id:"kawakaze", n:"川風線", col:"#2f8fd0", ic:"🚋", stations:[
+   {main:"minato"},{main:"ikenohotori"},{main:"kawabe"},{ham:"h_wakaba"},{ham:"h_tanbo"},{ham:"h_suisha"},{ham:"h_akinai"},{ham:"h_hana"},{city:"south"},{city:"park"}]},
+ {id:"yuhi", n:"夕日線", col:"#e08a00", ic:"🚈", stations:[
+   {main:"minato"},{main:"sunahama"},{main:"nishiumi"},{ham:"h_iwa"},{ham:"h_hashi"},{ham:"h_yuhi"},{city:"port"},{city:"market"},{city:"central"},{city:"hill"}]},
+];
+function destKey(d){ return d.main?("m:"+d.main):d.ham?("h:"+d.ham):d.city?("c:"+d.city):"r"; }
+function currentStationDest(){
+ /* nearest station destination to the player (within 26 units) = "current station" */
+ let best=null,bd=26;
+ const all=[];
+ LINES.forEach(L=>L.stations.forEach(d=>all.push(d)));
+ const seen={};
+ for(const d of all){ const k=destKey(d); if(seen[k])continue; seen[k]=1;
+  const p=stDestPos(d); const dist=Math.hypot(p.x-player.x,p.z-player.z);
+  if(dist<bd){ bd=dist; best=d; } }
+ return best;
+}
+/* ---------- new fish (v5): total 83 -> 105 ---------- */
+const F5=(n,sp,r,mn,mx,pr,c,pt,zn,tm,wx,sn,bt,ds,area)=>{ const f=F(n,sp,r,mn,mx,pr,c,pt,zn,tm,wx,sn,bt,ds); if(area)f.area=area; f.id=FISH.length; FISH.push(f); return f; };
+F5("クマノミ",["resort"],2,3,8,240,["#f08a3f","#ffffff"],1,"near",1,-1,1,"shrimp","イソギンチャクと仲良し。南の島の人気者。");
+F5("ナンヨウハギ",["resort"],3,10,30,620,["#3f6bd8","#23232e"],1,"mid",1,-1,1,"lure","青と黒の鮮やかな南国の魚。");
+F5("ハリセンボン",["resort"],2,15,40,300,["#d8c8a0","#a8906a"],0,"near",-1,-1,1,"shrimp","膨らむとトゲトゲボール。針は千本ない。");
+F5("チョウチョウウオ",["resort"],3,10,20,540,["#f0d060","#8a6a2f"],1,"mid",1,-1,1,"shrimp","蝶のようにひらひら泳ぐ。");
+F5("タツノオトシゴ",["resort"],3,5,12,700,["#e8a84b","#b87a2f"],0,"near",-1,-1,1,"any","海草に巻きつく小さな竜。オスが子育てする。");
+F5("アオウミガメ",["resort"],4,60,110,2400,["#57a047","#38663f"],4,"mid",1,-1,1,"any","夕凪島の守り神。優しく見守ってあげよう。");
+F5("ジンベエザメ",["resort","boat"],5,300,900,16000,["#7a8a9e","#4a5a6e"],4,"far",1,-1,1,"any","世界最大の魚。夕凪島沖に姿を現すという。");
+F5("イシモチ",["city"],1,10,25,55,["#d8d3c0","#a39a7d"],0,"near",-1,-1,-1,"shrimp","都会の港の足元に群れる小魚。");
+F5("シャコ",["city"],2,10,18,160,["#c9a87a","#8f6f42"],0,"near",3,-1,-1,"shrimp","パンチが速すぎて目に見えない。");
+F5("ワタリガニ",["city"],3,15,30,420,["#7a9ab8","#4a6a8a"],4,"near",-1,-1,-1,"shrimp","市場で高値の泳ぐカニ。ハサミ注意。");
+F5("ギンガメアジ",["city"],4,30,70,1350,["#cfd6d9","#7d929b"],3,"mid",-1,-1,-1,"lure","銀色のトルネードを作る大群の主。");
+F5("ユノサトマス",["river"],4,25,45,1250,["#e8b8a0","#b87a5f"],3,"mid",-1,-1,-1,"lure","温泉街の川に棲む、ほんのり温かい幻のマス。","h_yuno");
+F5("ケイリュウイワナ",["river"],4,20,38,980,["#8a9a72","#57663f"],2,"mid",-1,-1,-1,"worm","清流の沢にしかいないイワナ。","h_keiryu");
+F5("タキアマゴ",["river"],5,18,35,3900,["#f0c8a8","#d84f6a"],1,"mid",-1,-1,0,"lure","滝を登るという伝説のアマゴ。滝見の宝。","h_takimi");
+F5("ホシゾラメダカ",["pond"],3,2,5,880,["#a8b8e8","#5a6ab8"],0,"near",3,-1,-1,"bread","星屑模様のメダカ。星空高原の池限定。","h_hoshi");
+F5("ハナタナゴ",["pond"],3,4,9,760,["#f2a8c8","#c96a96"],0,"near",-1,-1,0,"bread","花畑の池に棲む、花びら色のタナゴ。","h_hana");
+F5("イワバナカサゴ",["sea"],3,12,32,690,["#b85a7a","#7a3049"],0,"near",-1,-1,-1,"shrimp","岩場に咲く花のようなカサゴ。","h_iwa");
+F5("ミネカジカ",["river"],3,8,18,540,["#a89a72","#6f6242"],0,"near",-1,-1,3,"worm","尾根の沢に棲む小さなカジカ。","h_mine");
+F5("ニシキウナギ",["river"],4,40,95,1480,["#c9930a","#7a4e26"],2,"any",3,-1,2,"worm","錦模様のウナギ。秋の夜にだけ姿を見せる。");
+F5("ホウセキウオ",["deep"],4,10,25,1750,["#7ad8c9","#2f8f7a"],0,"far",3,-1,-1,"any","体が宝石のように透き通る深海魚。");
+F5("ユメザメ",["deep"],5,150,320,9800,["#8a7ab8","#4a3f6e"],4,"far",3,-1,-1,"any","夢の中に現れるという紫のサメ。実在した。");
+F5("ハルノサクラダイ",["sea"],3,15,30,520,["#f2b8c8","#d87a9a"],2,"mid",-1,-1,0,"shrimp","春の海に桜色の群れを作る。");
+/* v5 shop rods/clothes are pre-registered in a fixed order, so the indices
+   stored in saves (rodsOwned / clothOwned / rod / cloth) stay valid across reloads */
+if(!RODS.some(r=>r.n==="麗転竿"))RODS.push({n:"麗転竿",pr:2600,pow:2.5,line:30,ds:"都会の名工が作った竿（パワー2.5）"});
+if(!RODS.some(r=>r.n==="夕凪竿"))RODS.push({n:"夕凪竿",pr:1900,pow:2.3,line:28,ds:"南国デザインの竿（パワー2.3）"});
+[["都会のジャケット","#3a4a68","きちんと感のある都会スタイル"],["星空コート","#2c3550","夜の都会に映えるコート"],["アロハシャツ","#e8734a","リゾート気分満点"],["ゲーセンTシャツ","#d84fd0","プレイランド麗転の限定T"]].forEach(([n,c,d])=>{ if(!CLOTHS.some(x=>x.n===n))CLOTHS.push({n:n,pr:0,c:c,ds:d}); });
+if(!RODS[S.rod])S.rod=0;
+if(!CLOTHS[S.cloth])S.cloth=0;
+
+/* ---------- area helpers (hooks used by the main script) ---------- */
+function v5AreaAt(x,z){
+ if(Math.hypot((x-RESORT.x)/RESORT.rx,(z-RESORT.z)/RESORT.rz)<1.15)return "resort";
+ if(x>CITY.x0-25&&x<CITY.x1+25&&z>CITY.z0-25&&z<CITY.z1+25)return "city";
+ for(const h of HAMLETS){ if(Math.hypot(x-h.x,z-h.z)<64)return h.id; }
+ return "main";
+}
+function resortGround(x,z){
+ const d=Math.hypot((x-RESORT.x)/RESORT.rx,(z-RESORT.z)/RESORT.rz);
+ let h;
+ if(d>=1)h=-Math.min(4.5,(d-1)*11+0.6);
+ else h=3.2*Math.pow(1-Math.pow(d,2.3),1.1)+0.2;
+ h+=5.5*Math.exp(-(((x-1448)*(x-1448))/1600+((z-268)*(z-268))/1100)); /* wheel hill */
+ const dd=Math.hypot((x-1436)/30,(z-332)/24); if(dd<1)h=lerp(1.25,h,Math.pow(dd,1.5)); /* dock & village flat */
+ h-=2.4*Math.exp(-(((x-1562)*(x-1562))/500+((z-368)*(z-368))/320)); /* lagoon */
+ return h;
+}
+function cityGround(x,z){
+ if(x<CITY.x0-30||x>CITY.x1+30||z<CITY.z0-30||z>CITY.z1+40)return null;
+ let h=1.3;
+ if(z>CITY.z1-6)h=1.3-(z-(CITY.z1-6))*0.22;         /* south waterfront slope */
+ if(x<CITY.x0)h=Math.min(h,1.3-(CITY.x0-x)*0.3);
+ if(x>CITY.x1)h=Math.min(h,1.3-(x-CITY.x1)*0.3);
+ if(z<CITY.z0)h=Math.min(h,1.3-(CITY.z0-z)*0.3);
+ return h;
+}
+function hamletGround(h,x,z){
+ const dx=x-h.x,dz=z-h.z, d=Math.hypot(dx,dz);
+ if(d>66)return null;
+ let g=1.15+0.12*Math.sin(x*0.11)+0.1*Math.cos(z*0.13);
+ if(d>52)g=lerp(g,-2.2,clamp((d-52)/12,0,1));       /* little island edges sink to the sea */
+ if(h.water==="pond"){ const pd=Math.hypot(dx-15,dz-11); if(pd<10)g=Math.min(g,lerp(-0.65,g,clamp((pd-6)/4,0,1))); }
+ if(h.water==="river"){ const rd=Math.abs(dz-7); if(rd<4.2)g=Math.min(g,lerp(-0.6,g,clamp((rd-2.4)/1.8,0,1))); }
+ if(h.water==="sea"){ if(dx>15)g=Math.min(g,1.15-(dx-15)*0.24); }
+ return g;
+}
+function v5Ground(x,z){
+ const a=v5AreaAt(x,z);
+ if(a==="resort")return resortGround(x,z);
+ if(a==="city")return cityGround(x,z);
+ if(a!=="main")return hamletGround(HAM[a],x,z);
+ return null;
+}
+function v5Water(x,z){
+ const a=v5AreaAt(x,z);
+ if(a==="main")return null;
+ const g=v5Ground(x,z);
+ if(g===null||g>-0.05)return null;
+ if(a==="resort")return "resort";
+ if(a==="city")return "city";
+ return HAM[a].water; /* pond | river | sea */
+}
+function v5PlaceName(){
+ const a=v5AreaAt(player.x,player.z);
+ if(a==="resort")return "🏝️ "+PLACES.resort+"（離島リゾート）";
+ if(a==="city")return "🏙️ "+PLACES.city;
+ if(a!=="main")return "🏘️ "+HAM[a].n+"集落";
+ if(Math.hypot(player.x+26,player.z-30)<15)return "🏠 "+PLACES.homeTown+"・自宅前（なんだか安心する）";
+ if(Math.hypot((player.x-2)/46,(player.z-24)/30)<1)return "🏘️ "+PLACES.homeTown;
+ if(Math.hypot((player.x+168)/62,(player.z-30)/44)<1)return "🏘️ "+PLACES.westTown;
+ return null;
+}
+/* ---------- v5 props & buildings ---------- */
+const v5Props=[]; /* {x,z,r,label,fn,when} */
+function v5Action(){
+ if(MODE!=="world"||S.inCar)return null;
+ for(const p of v5Props){
+  const pp=p.dyn?p.dyn():p;
+  if(p.when&&!p.when())continue;
+  if(Math.hypot(pp.x-player.x,pp.z-player.z)<(p.r||3.2))return {label:p.label,fn:p.fn};
+ }
+ return null;
+}
+function v5Enter(b){
+ if(b.type!=="v5")return false;
+ const k=b.v5kind;
+ if(k==="station")openTrainPanel();
+ else if(k==="ramen")openEatery("ramen");
+ else if(k==="sushi")openEatery("sushi");
+ else if(k==="cafe")openEatery("cafe");
+ else if(k==="izakaya"){ if(timeIdx()!==3){ toast("🌙 酒場「よるねこ」は夜だけ営業だよ"); } else openEatery("izakaya"); }
+ else if(k==="arcade")openArcade();
+ else if(k==="hotel")openHotel(false);
+ else if(k==="lodge")openHotel(true);
+ else if(k==="aquarium")openAquarium();
+ else if(k==="market")openV5Shop("market");
+ else if(k==="dept")openV5Shop("dept");
+ else if(k==="souvenir")openV5Shop("souvenir");
+ else if(k==="beachcafe")openEatery("beachcafe");
+ else if(k==="hamletshop")openEatery("hamlet");
+ else return false;
+ return true;
+}
+/* ---------- calendar / forecast / new day ---------- */
+const WEEKDAYS=["月","火","水","木","金","土","日"];
+function weekday(){ return (S.day-1)%7; }
+function weekdayName(){ return WEEKDAYS[weekday()]+"曜日"; }
+function v5OnNewDay(slept){
+ if(S.weatherTomorrow>=0){ S.weather=S.weatherTomorrow; }
+ S.weatherTomorrow=irnd(0,2);
+ /* garden grows one stage per day */
+ if(Array.isArray(S.garden))S.garden=S.garden.map(g=>{ if(!g)return null; g.age++; return g; });
+ /* mailbox: letters & gifts arrive on some mornings */
+ if(!S.mail&&Math.random()<0.45){
+  const gifts=[
+   {from:"ゲンじい",text:"若いの、元気か。畑の野菜が採れすぎた。おすそわけじゃ。",coins:80},
+   {from:"ミオ",text:"いつも食堂に来てくれてありがとう！次はデザートおまけするね。",coins:0},
+   {from:"ソラ",text:"大物釣れた？あたしは昨日すごいの見たよ。今度教えて！",coins:0},
+   {from:"潮騒町役場",text:"ゴミ拾いへのご協力ありがとうございます。ささやかなお礼です。",coins:120},
+   {from:"ハナ",text:"新しい服が入荷したわ。似合うと思うの、見に来てね。",coins:0},
+   {from:"カイ",text:"船の整備しといたよ！沖の魚影、今日もバッチリだと思う。",coins:0},
+  ];
+  S.mail=pick(gifts);
+  toast("📬 ポストに手紙が届いているみたい",3000);
+ }
+ if(slept){ S.buff="rest"; toast("🌅 よく眠れた！今日は釣りの調子が良さそう（レア魚アップ）",3200); }
+ if(typeof applyWeather==="function")applyWeather();
+ if(typeof refreshHud==="function")refreshHud();
+ save();
+}
+</script>
+<script>
+"use strict";
+/* ================= V5 WORLD BUILDING ================= */
+let v5Built=false, gResort=null, gCity=null, hamletGroups=[], catG=null, catRt={x:-18,z:38,tx:-18,tz:38,wt:2,heading:0};
+let wheelRide=null;
+function v5House(b,parent){
+ const g=new THREE.Group();
+ const gy=(parent&&parent.userData.gy!==undefined)?parent.userData.gy:terrainH(b.x,b.z);
+ const baseY=(parent&&parent.userData.baseY!==undefined)?parent.userData.baseY:gy;
+ g.position.set(b.x,baseY,b.z);
+ box(b.w+0.5,1.5,b.d+0.5,"#b9b0a2",0,-0.55,0,g);
+ box(b.w,3.4,b.d,"#fff6e8",0,1.7,0,g);
+ if(b.flatRoof){
+  box(b.w+0.7,0.42,b.d+0.7,b.c||"#7d8891",0,3.62,0,g);
+ } else {
+  const roof=new THREE.Mesh(new THREE.ConeGeometry(Math.max(b.w,b.d)*0.78,2.6,4),mat(b.c));
+  roof.position.y=4.7; roof.rotation.y=Math.PI/4; roof.scale.set(b.w/Math.max(b.w,b.d),1,b.d/Math.max(b.w,b.d));
+  roof.castShadow=true; g.add(roof);
+ }
+ box(1.5,2.3,0.25,"#8a5a2b",0,1.15,b.d/2+0.06,g);
+ box(1.3,1.1,0.15,"#bfe6f5",-b.w/4,2.1,b.d/2+0.06,g,false); box(1.3,1.1,0.15,"#bfe6f5",b.w/4,2.1,b.d/2+0.06,g,false);
+ const sign=textSprite(b.ic,150,2.6); sign.position.set(0,4.1,b.d/2+0.9); g.add(sign);
+ box(b.w*0.72,0.95,0.18,"#fff6e8",0,3.35,b.d/2+0.35,g);
+ const sl=makeLabel(b.ic+" "+b.n,{h:0.72,bg:null,color:"#5a4632"}); sl.position.set(0,3.35,b.d/2+0.52); g.add(sl);
+ (parent||scene).add(g);
+ colliders.push({x:b.x,z:b.z,r:Math.max(b.w,b.d)*0.40});
+ return g;
+}
+function v5Tree(x,z,s,leaf,parent,baseY){
+ const g=new THREE.Group();
+ const gy=baseY!==undefined?baseY:groundY(x,z);
+ g.position.set(x,gy,z);
+ const trunk=new THREE.Mesh(new THREE.CylinderGeometry(0.22*s,0.3*s,1.6*s,7),mat("#7d5230"));
+ trunk.position.y=0.8*s; trunk.castShadow=true; g.add(trunk);
+ const can=new THREE.Mesh(new THREE.SphereGeometry(1.5*s,9,7),mat(leaf||"#47884a"));
+ can.position.y=3*s; can.castShadow=true; g.add(can);
+ (parent||scene).add(g);
+ colliders.push({x:x,z:z,r:0.45*s});
+ return g;
+}
+function v5Palm(x,z,s,parent,baseY){
+ const g=new THREE.Group();
+ const gy=baseY!==undefined?baseY:groundY(x,z);
+ g.position.set(x,gy,z); g.rotation.z=0.14;
+ const trunk=new THREE.Mesh(new THREE.CylinderGeometry(0.16*s,0.24*s,3.4*s,7),mat("#a8895a"));
+ trunk.position.y=1.7*s; trunk.castShadow=true; g.add(trunk);
+ for(let i=0;i<5;i++){ const a=i/5*Math.PI*2;
+  const leaf=new THREE.Mesh(new THREE.ConeGeometry(0.5*s,2.6*s,5),mat("#3f9e4d"));
+  leaf.position.set(Math.cos(a)*1.1*s,3.6*s,Math.sin(a)*1.1*s);
+  leaf.rotation.set(Math.sin(a)*1.1,0,-Math.cos(a)*1.1); g.add(leaf); }
+ (parent||scene).add(g);
+ colliders.push({x:x,z:z,r:0.4*s});
+ return g;
+}
+function groundMesh(cx,cz,w,d,sx,sz,hFn,colFn){
+ const geo=new THREE.PlaneGeometry(w,d,sx,sz); geo.rotateX(-Math.PI/2);
+ const pos=geo.attributes.position, colors=[];
+ for(let i=0;i<pos.count;i++){
+  const x=pos.getX(i)+cx, z=pos.getZ(i)+cz, h=hFn(x,z);
+  pos.setY(i,h);
+  const c=colFn(h,x,z); colors.push(c.r,c.g,c.b);
+ }
+ geo.setAttribute("color",new THREE.Float32BufferAttribute(colors,3));
+ geo.computeVertexNormals();
+ const m=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({vertexColors:true}));
+ m.position.set(cx,0,cz); m.receiveShadow=true;
+ return m;
+}
+const C_GRASS=new THREE.Color("#6da862"),C_GRASS2=new THREE.Color("#7fb273"),C_SAND=new THREE.Color("#e2d096"),
+      C_ROCK=new THREE.Color("#8f8a82"),C_DEEP=new THREE.Color("#3a7598"),C_SHAL=new THREE.Color("#74b8ac"),
+      C_ROAD=new THREE.Color("#9aa0a5"),C_CITY=new THREE.Color("#b9bec2");
+function stdCol(h,x,z){ if(h<-1.4)return C_DEEP; if(h<-0.15)return C_SHAL; if(h<0.75)return C_SAND; if(h>7.2)return C_ROCK;
+ return ((Math.sin(x*0.35)+Math.cos(z*0.3))>0.4)?C_GRASS2:C_GRASS; }
+function buildV5World(){
+ if(v5Built||typeof scene==="undefined"||!scene)return;
+ v5Built=true;
+ /* one big far sea sheet so the remote areas sit in water (main sea covers ±350) */
+ const farSea=new THREE.Mesh(new THREE.PlaneGeometry(5200,5200),new THREE.MeshLambertMaterial({color:"#2f8fb8",transparent:true,opacity:0.9}));
+ farSea.rotation.x=-Math.PI/2; farSea.position.y=-0.06; scene.add(farSea);
+ buildResort(); buildCity(); HAMLETS.forEach(buildHamlet); buildMainV5();
+ /* region visibility manager (distance culling for remote areas) */
+ setInterval(()=>{
+  if(curScreen!=="game")return;
+  const px=player.x,pz=player.z;
+  if(gResort)gResort.visible=Math.hypot(px-RESORT.x,pz-RESORT.z)<820;
+  if(gCity)gCity.visible=Math.hypot(px-CITY.cx,pz-CITY.cz)<820;
+  hamletGroups.forEach((g,i)=>{ g.visible=Math.hypot(px-HAMLETS[i].x,pz-HAMLETS[i].z)<420; });
+ },700);
+ /* HUD chip ticker (the cat has its own wrapped interval below) */
+ setInterval(updateV5Chip,900);
+}
+function buildResort(){
+ gResort=new THREE.Group(); scene.add(gResort);
+ const terr=groundMesh(RESORT.x,RESORT.z,340,260,46,36,(x,z)=>resortGround(x,z),stdCol);
+ gResort.add(terr);
+ const B=(b)=>{ b.type="v5"; BUILDINGS3.push(b); const g=v5House(b,gResort); g.position.y=resortGround(b.x,b.z); return g; };
+ B({x:1422,z:318,w:12,d:9,type:"v5",v5kind:"lodge",n:"夕凪ロッジ",ic:"🏨",c:"#e88a6a"});
+ B({x:1452,z:320,w:9,d:8,type:"v5",v5kind:"souvenir",n:"お土産屋・夕凪",ic:"🎁",c:"#57b7cf"});
+ B({x:1464,z:342,w:9,d:8,type:"v5",v5kind:"beachcafe",n:"ビーチカフェ",ic:"🏖️",c:"#f0a03f"});
+ /* ferry dock west shore */
+ box(16,0.3,4.4,"#a5713d",1396,0.62,344,gResort);
+ const fs=textSprite("⛴️",150,3.6); fs.position.set(1392,3.4,344); gResort.add(fs);
+ v5Props.push({x:1398,z:344,r:4.5,label:"⛴️ フェリーに乗る",fn:()=>openFerryPanel("resort")});
+ /* palm grove + beach props */
+ [[1470,300],[1490,290],[1520,300],[1545,330],[1475,360],[1420,355],[1555,290],[1500,375]].forEach(([x,z])=>v5Palm(x,z,rnd(0.9,1.3),gResort,resortGround(x,z)));
+ for(let i=0;i<5;i++){ const x=1520+i*13,z=388+Math.sin(i*2)*4;
+  const u=new THREE.Mesh(new THREE.ConeGeometry(1.5,1.1,8),mat(i%2?"#f0564a":"#ffc94d"));
+  u.position.set(x,resortGround(x,z)+1.5,z); gResort.add(u);
+  box(0.12,1.5,0.12,"#8a5a2b",x,resortGround(x,z)+0.7,z,gResort,false); }
+ /* ferris wheel on the hill */
+ const wx=1448,wz=268,wy=resortGround(wx,wz);
+ const wg=new THREE.Group(); wg.position.set(wx,wy,wz); gResort.add(wg);
+ box(0.5,9,0.5,"#7a8891",-2.6,4.5,0,wg); box(0.5,9,0.5,"#7a8891",2.6,4.5,0,wg);
+ const wheel=new THREE.Group(); wheel.position.y=9.5; wg.add(wheel);
+ const rim=new THREE.Mesh(new THREE.TorusGeometry(6.4,0.28,8,28),mat("#e0564a")); wheel.add(rim);
+ for(let i=0;i<6;i++){ const a=i/6*Math.PI*2;
+  const sp=box(0.18,12.4,0.18,"#f4f6f7",0,0,0,wheel,false); sp.rotation.z=a;
+  const gon=box(1.3,1.1,1.1,["#ffc94d","#57b7cf","#f28ba8","#7ed491","#e8a0bf","#f0a03f"][i],Math.cos(a)*6.4,Math.sin(a)*6.4,0,wheel);
+  gon.castShadow=true; }
+ wg.userData.wheel=wheel; gResort.userData.wheel=wheel;
+ const wsign=makeLabel("🎡 夕凪観覧車",{h:0.8}); wsign.position.set(wx,wy+2.6,wz+5); gResort.add(wsign);
+ colliders.push({x:wx,z:wz,r:3.4});
+ v5Props.push({x:wx,z:wz+5.5,r:4.2,label:"🎡 観覧車に乗る（100🪙）",fn:startWheelRide});
+ /* lagoon sign */
+ const ls=makeLabel("🪼 ラグーン",{h:0.7}); ls.position.set(1562,resortGround(1562,344)+2.2,344); gResort.add(ls);
+}
+function buildCity(){
+ gCity=new THREE.Group(); scene.add(gCity);
+ const terr=groundMesh(CITY.cx,CITY.cz,300,280,34,32,(x,z)=>{ const g=cityGround(x,z); return g===null?-2.5:g; },
+  (h,x,z)=>{ if(h<-0.15)return C_SHAL; if(h<0.7)return C_SAND; return C_CITY; });
+ gCity.add(terr);
+ /* avenues */
+ makeRibbonC([[1412,-495],[1505,-495],[1600,-495]],9,0x787f86,1.38);
+ makeRibbonC([[1505,-592],[1505,-495],[1505,-398]],8,0x787f86,1.38);
+ makeRibbonC([[1412,-440],[1505,-440],[1600,-440]],6,0x878d94,1.38);
+ function makeRibbonC(pts,w,col,y){
+  const g=new THREE.Group();
+  for(let i=0;i<pts.length-1;i++){ const [x1,z1]=pts[i],[x2,z2]=pts[i+1];
+   const len=Math.hypot(x2-x1,z2-z1);
+   const m=box(len,0.06,w,"#"+col.toString(16).padStart(6,"0"),(x1+x2)/2,y,(z1+z2)/2,g,false);
+   m.rotation.y=-Math.atan2(z2-z1,x2-x1); m.receiveShadow=true; }
+  gCity.add(g);
+ }
+ const B=(b)=>{ b.type="v5"; BUILDINGS3.push(b); const g=v5House(b,gCity); g.position.y=1.3; return g; };
+ B({x:1435,z:-528,w:15,d:10,type:"v5",v5kind:"market",n:"麗転中央市場",ic:"🐟",c:"#43a05a",flatRoof:true});
+ B({x:1472,z:-545,w:13,d:10,type:"v5",v5kind:"aquarium",n:"麗転水族館",ic:"🐠",c:"#2f8fd0",flatRoof:true});
+ B({x:1548,z:-532,w:14,d:10,type:"v5",v5kind:"arcade",n:"プレイランド麗転",ic:"🕹️",c:"#d84fd0",flatRoof:true});
+ B({x:1562,z:-462,w:14,d:10,type:"v5",v5kind:"dept",n:"麗転デパート",ic:"🏬",c:"#aebbc2",flatRoof:true});
+ B({x:1442,z:-448,w:12,d:9,type:"v5",v5kind:"hotel",n:"ホテル麗転",ic:"🏨",c:"#e8b84b",flatRoof:true});
+ /* station building at central */
+ B({x:1505,z:-512,w:13,d:8,type:"v5",v5kind:"station",n:"麗転駅",ic:"🚃",c:"#d84a3a",flatRoof:true});
+ /* instanced towers */
+ const spots=[];
+ let guard=0;
+ while(spots.length<64&&guard++<900){
+  const x=rnd(1412,1600), z=rnd(-592,-398);
+  if(Math.abs(z+495)<10||Math.abs(x-1505)<9||Math.abs(z+440)<8)continue;
+  if(BUILDINGS3.some(b=>Math.abs(b.x-x)<13&&Math.abs(b.z-z)<11))continue;
+  if(spots.some(s=>Math.hypot(s[0]-x,s[1]-z)<15))continue;
+  spots.push([x,z,rnd(8,30)]);
+ }
+ const im=new THREE.InstancedMesh(new THREE.BoxGeometry(9,1,9),mat("#aebbc4"),spots.length);
+ const M=new THREE.Matrix4(),Q=new THREE.Quaternion(),P=new THREE.Vector3(),Sc=new THREE.Vector3();
+ spots.forEach((s,i)=>{ P.set(s[0],1.3+s[2]/2,s[1]); Sc.set(1,s[2],1); Q.identity(); M.compose(P,Q,Sc); im.setMatrixAt(i,M);
+  colliders.push({x:s[0],z:s[1],r:4.6}); });
+ im.instanceMatrix.needsUpdate=true; gCity.add(im);
+ /* station signs at the other city stops */
+ Object.keys(CITY_SPOTS).forEach(k=>{ if(k==="central")return; const s=CITY_SPOTS[k];
+  const x=CITY.cx+s.dx, z=CITY.cz+s.dz;
+  const sl=makeLabel("🚃 "+s.n+"駅",{h:0.75}); sl.position.set(x,3.6,z-4); gCity.add(sl);
+  box(6,0.25,2.2,"#c9ced2",x,1.42,z-4,gCity,false);
+  v5Props.push({x:x,z:z-2,r:4,label:"🚃 "+s.n+"駅（電車に乗る）",fn:()=>openTrainPanel()});
+ });
+ /* ferry dock at the port (south waterfront) */
+ box(14,0.3,4.2,"#a5713d",1535,0.5,-394,gCity);
+ const fs=textSprite("⛴️",150,3.6); fs.position.set(1535,3.2,-394); gCity.add(fs);
+ v5Props.push({x:1535,z:-392,r:4.5,label:"⛴️ フェリーに乗る",fn:()=>openFerryPanel("city")});
+ /* park trees */
+ [[1570,-420],[1585,-408],[1430,-405],[1420,-420]].forEach(([x,z])=>v5Tree(x,z,1.1,"#47884a",gCity,1.3));
+}
+function buildHamlet(h){
+ const g=new THREE.Group(); g.userData.gy=1.15; scene.add(g); hamletGroups.push(g);
+ const terr=groundMesh(h.x,h.z,132,132,26,26,(x,z)=>{ const v=hamletGround(h,x,z); return v===null?-2.4:v; },stdCol);
+ g.add(terr);
+ /* station platform + themed sign */
+ box(11,0.5,3,"#c9ced2",h.x,1.35,h.z+13,g,false);
+ box(11,0.9,0.3,h.col,h.x,2.6,h.z+11.6,g);
+ const sl=makeLabel("🚃 "+h.n+"駅",{h:0.85,bg:null,color:"#ffffff"}); sl.position.set(h.x,2.62,h.z+11.4); g.add(sl);
+ const board=makeLabel(h.spec,{h:0.6}); board.position.set(h.x,4.1,h.z+13); g.add(board);
+ v5Props.push({x:h.x,z:h.z+13,r:4.2,label:"🚃 "+h.n+"駅（電車に乗る）",fn:()=>openTrainPanel()});
+ /* houses: bigger hamlets get a shop street */
+ const houses=h.size===3?[[-12,-10],[0,-13],[12,-10],[-7,2],[8,2]]:h.size===2?[[-10,-9],[2,-12],[11,-6]]:[[-9,-8],[6,-11]];
+ houses.forEach(([dx,dz],i)=>{
+  const b={x:h.x+dx,z:h.z+dz,w:8.5,d:7,type:"house2",n:h.n+"の家",ic:"🏠",c:["#f2d38a","#a8d8a0","#f2a8c0","#a0c8f2","#ffd9a0"][i%5]};
+  if(i===0&&(h.size>=2)){ b.type="v5"; b.v5kind="hamletshop"; b.n=h.n+"商店"; b.ic="🏪"; BUILDINGS3.push(b);
+   const hg=v5House(b,g); hg.position.y=hamletGround(h,b.x,b.z); }
+  else { const hg=v5House(b,g); hg.position.y=hamletGround(h,b.x,b.z); }
+ });
+ /* vending machine + bench: the soul of a tiny station */
+ box(1.15,1.95,0.78,"#d84a3a",h.x+5.4,hamletGround(h,h.x+5.4,h.z+10)+0.98,h.z+10,g);
+ colliders.push({x:h.x+5.4,z:h.z+10,r:0.65});
+ box(2.2,0.16,0.6,"#a5713d",h.x-4.5,hamletGround(h,h.x-4.5,h.z+10)+0.55,h.z+10,g,false);
+ /* a few trees */
+ for(let i=0;i<4;i++){ const x=h.x+rnd(-34,34), z=h.z+rnd(-30,6); const gy=hamletGround(h,x,z);
+  if(gy>0.6)v5Tree(x,z,rnd(0.9,1.3),undefined,g,gy); }
+ /* onsen at ゆのさと */
+ if(h.id==="h_yuno"){
+  const ox=h.x+13,oz=h.z-4,oy=hamletGround(h,ox,oz);
+  const pool=new THREE.Mesh(new THREE.CylinderGeometry(3,3.3,0.8,14),mat("#8f8a82"));
+  pool.position.set(ox,oy+0.4,oz); g.add(pool);
+  const wtr=new THREE.Mesh(new THREE.CircleGeometry(2.7,14),new THREE.MeshLambertMaterial({color:"#aee2f5",transparent:true,opacity:0.92}));
+  wtr.rotation.x=-Math.PI/2; wtr.position.set(ox,oy+0.82,oz); g.add(wtr);
+  const sl2=makeLabel("♨️ 湯之里温泉",{h:0.7}); sl2.position.set(ox,oy+2.6,oz); g.add(sl2);
+  colliders.push({x:ox,z:oz,r:3.1});
+  v5Props.push({x:ox,z:oz+4.4,r:3.6,label:"♨️ 温泉に入る（200🪙）",fn:useOnsen});
+ }
+}
+function buildMainV5(){
+ /* --- stations on 天音島 --- */
+ Object.keys(ST_MAIN).forEach(k=>{ const s=ST_MAIN[k];
+  const b={x:s.x,z:s.z-5,w:10,d:7,type:"v5",v5kind:"station",n:s.n+"駅",ic:"🚃",c:"#d84a3a"};
+  BUILDINGS3.push(b); makeHouse(b);
+ });
+ /* --- restaurants in 潮騒町 --- */
+ const R=(b)=>{ BUILDINGS3.push(b); makeHouse(b); };
+ R({x:-52,z:18,w:9,d:8,type:"v5",v5kind:"ramen",n:"麺屋なみのり",ic:"🍜",c:"#e0564a"});
+ R({x:48,z:20,w:9,d:8,type:"v5",v5kind:"sushi",n:"すし処うみづき",ic:"🍣",c:"#2f8fd0"});
+ R({x:-58,z:36,w:9,d:8,type:"v5",v5kind:"cafe",n:"かふぇしおかぜ",ic:"☕",c:"#a5713d"});
+ R({x:54,z:36,w:9,d:8,type:"v5",v5kind:"izakaya",n:"酒場よるねこ",ic:"🍶",c:"#5a4632"});
+ /* --- mailbox + garden + bulletin board near home --- */
+ box(0.5,1.1,0.4,"#c94f3f",-20,terrainH(-20,37)+0.55,37,scene);
+ const ml=makeLabel("📬 ポスト",{h:0.55}); ml.position.set(-20,terrainH(-20,37)+2,37); scene.add(ml);
+ colliders.push({x:-20,z:37,r:0.45});
+ v5Props.push({x:-20,z:37,r:3,label:"📬 ポストを見る",fn:openMailbox});
+ /* garden: 4 soil cells west of home */
+ for(let i=0;i<4;i++){ const x=-36,z=32+i*2.6;
+  box(2,0.3,2.2,"#8a6a42",x,terrainH(x,z)+0.15,z,scene,false);
+  v5Props.push({x:x,z:z,r:2.4,label:"🌱 畑をみる（"+(i+1)+"マス目）",fn:()=>openGardenCell(i)});
+ }
+ const gl2=makeLabel("🌱 おうちの畑",{h:0.6}); gl2.position.set(-36,terrainH(-36,30)+2.2,30); scene.add(gl2);
+ /* bulletin board by the town sign */
+ v5Props.push({x:12,z:19,r:3.4,label:"📰 島だより掲示板",fn:openBoard});
+ /* ferry terminal at the pier */
+ const fs=textSprite("⛴️",150,3.8); fs.position.set(116,3.6,13); scene.add(fs);
+ const fl=makeLabel("フェリーのりば",{h:0.7}); fl.position.set(116,2.2,13); scene.add(fl);
+ v5Props.push({x:116,z:13,r:4.5,label:"⛴️ フェリーに乗る",fn:()=>openFerryPanel("main")});
+ /* stray cat near home */
+ catG=new THREE.Group();
+ const cb=box(0.62,0.4,0.34,"#f2a03f",0,0.42,0,catG);
+ const ch=new THREE.Mesh(new THREE.SphereGeometry(0.24,10,8),mat("#f2a03f")); ch.position.set(0,0.72,0.26); catG.add(ch);
+ box(0.09,0.22,0.09,"#f2a03f",-0.13,0.95,0.26,catG,false); box(0.09,0.22,0.09,"#f2a03f",0.13,0.95,0.26,catG,false);
+ const tail=box(0.09,0.5,0.09,"#e08a2f",0,0.55,-0.32,catG,false); tail.rotation.x=-0.7;
+ const nm=makeLabel("野良猫・みかん",{h:0.42}); nm.position.y=1.45; catG.add(nm);
+ catG.position.set(catRt.x,terrainH(catRt.x,catRt.z),catRt.z);
+ scene.add(catG);
+ v5Props.push({x:0,z:0,r:2.6,label:"🐱 みかんをなでる",fn:petCat,when:()=>catG&&Math.hypot(catRt.x-player.x,catRt.z-player.z)<2.6,dyn:()=>({x:catRt.x,z:catRt.z})});
+ /* warm home glow at night */
+ const glow=new THREE.PointLight("#ffb46a",0,26,1.6); glow.position.set(-26,4.5,36); scene.add(glow);
+ setInterval(()=>{ glow.intensity=(timeIdx()===3||timeIdx()===2)?1.15:0; },1200);
+}
+/* the cat prop follows the cat: patch its coords each frame via dyn props */
+const _v5ActionBase=v5Action;
+v5Action=function(){
+ if(MODE!=="world"||S.inCar)return null;
+ for(const p of v5Props){
+  const pp=p.dyn?p.dyn():p;
+  if(p.when&&!p.when())continue;
+  if(Math.hypot(pp.x-player.x,pp.z-player.z)<(p.r||3.2))return {label:p.label,fn:p.fn};
+ }
+ return null;
+};
+function petCat(){
+ se("pop");
+ const lines=["🐱 みかん「にゃーん♪」気持ちよさそうに目を細めた。","🐱 みかんが足にすり寄ってきた。今日も安心な我が家。","🐱 みかん「にゃっ」小さく鳴いて、また日向ぼっこ。"];
+ toast(pick(lines),2600);
+ if(Math.random()<0.22){ addCoins(30); setTimeout(()=>toast("🐱 みかんが何かくわえてきた… 30🪙 落ちてた！"),900); }
+ if(S.friends["cat"]===undefined)S.friends["cat"]=0;
+}
+function updateCat(dt){
+ if(!catG||curScreen!=="game"||v5AreaAt(player.x,player.z)!=="main")return;
+ catRt.wt-=dt;
+ if(catRt.wt<=0){ catRt.wt=rnd(3,7); catRt.tx=-26+rnd(-11,13); catRt.tz=36+rnd(-6,9);
+  if(groundY(catRt.tx,catRt.tz)<0.2){ catRt.tx=catRt.x; catRt.tz=catRt.z; } }
+ const dx=catRt.tx-catRt.x, dz=catRt.tz-catRt.z, d=Math.hypot(dx,dz);
+ if(d>0.4){ const sp=Math.min(d,dt*1.7); catRt.x+=dx/d*sp; catRt.z+=dz/d*sp; catRt.heading=Math.atan2(dx,dz); }
+ catG.position.set(catRt.x,groundY(catRt.x,catRt.z),catRt.z);
+ catG.rotation.y=catRt.heading;
+}
+/* setInterval passes a timestamp, not dt — wrap */
+setInterval(()=>updateCat(0.12),120);
+/* ---------- HUD chip (weekday / forecast / area) ---------- */
+let v5chipEl=null;
+function updateV5Chip(){
+ if(!v5chipEl){ v5chipEl=document.createElement("div"); v5chipEl.id="v5chip";
+  v5chipEl.addEventListener("click",()=>openBoard());
+  $("scr-game").appendChild(v5chipEl); }
+ if(curScreen!=="game"){ v5chipEl.style.display="none"; return; }
+ v5chipEl.style.display="block";
+ const a=v5AreaAt(player.x,player.z);
+ const an=a==="main"?PLACES.island:a==="resort"?PLACES.resort:a==="city"?PLACES.city:HAM[a].n;
+ const wf=S.weatherTomorrow>=0?WEATHERS[S.weatherTomorrow]:"";
+ v5chipEl.innerHTML="📅 "+weekdayName()+"　🌤️ 明日は "+(wf?wf.ic+wf.n:"―")+"<br>📍 "+an+(S.mail?"　📬 手紙あり！":"");
+}
+/* ---------- travel ---------- */
+function teleportTo(x,z){
+ if(S.inCar){ S.inCar=false; $("carUI").style.display="none"; }
+ if(boat.active)leaveBoatSilent();
+ player.x=x; player.z=z; player.y=groundY(x,z); player.grounded=true;
+ S.px=x; S.pz=z; camYaw=0.7; camPitch=0.46;
+ save(); netSendPos(); refreshHud();
+}
+function leaveBoatSilent(){ boat.active=false; MODE="world"; boat.x=133; boat.z=6;
+ $("boatUI").style.display="none"; $("boatInfo").style.display="none"; $("btnCol").style.display="flex"; $("questMini").style.display="block"; }
+let rideTimers=[];
+function showRide(opt){
+ const ov=$("rideOverlay");
+ ov.className=opt.sea?"on sea":"on";
+ $("rideTitle").textContent=opt.title;
+ $("rideVehicle").textContent=opt.sea?"⛴️":"🚃";
+ $("rideScene").textContent=opt.sea?"🌊🐬🌊🏝️🌊🐠🌊⛵🌊🏝️🌊🐬🌊":"🌲🏠🌲🐄🌾🏠🌲🌻🌲🏠🌾🌲🌉🌲🏠🌾🚉🌲";
+ $("rideSub").textContent=opt.subs[0];
+ rideTimers.forEach(clearTimeout); rideTimers=[];
+ let acc=0;
+ opt.subs.forEach((s,i)=>{ if(i===0)return; acc+=opt.stepMs;
+  rideTimers.push(setTimeout(()=>{ $("rideSub").textContent=s; se("pop"); },acc)); });
+ rideTimers.push(setTimeout(()=>finishRide(opt),acc+opt.stepMs));
+ $("btnRideSkip").onclick=()=>finishRide(opt);
+}
+function finishRide(opt){
+ rideTimers.forEach(clearTimeout); rideTimers=[];
+ $("rideOverlay").className="";
+ if(opt.onDone)opt.onDone();
+}
+/* ---------- train ---------- */
+let trainLineIdx=0;
+function openTrainPanel(){
+ const cur=currentStationDest();
+ if(!cur){ toast("🚃 駅の近くで切符を買おう（駅の建物に入ってね）"); return; }
+ $("trainFrom").textContent="現在："+stDestName(cur)+"駅";
+ const tabs=$("trainTabs");
+ tabs.innerHTML=LINES.map((L,i)=>`<button class="tab ${i===trainLineIdx?"on":""}" data-tl="${i}"><span style="color:${L.col}">●</span> ${L.n}</button>`).join("");
+ tabs.querySelectorAll("[data-tl]").forEach(b=>b.onclick=()=>{ trainLineIdx=+b.dataset.tl; openTrainPanel(); });
+ const L=LINES[trainLineIdx];
+ const curIdx=L.stations.findIndex(d=>destKey(d)===destKey(cur));
+ const list=$("trainList");
+ if(curIdx<0){ list.innerHTML='<p class="muted">この駅は '+L.n+' の停車駅ではないよ。乗り換え駅（潮騒／川辺／湊／湯之里／賑町／橋渡／南麗転／麗転／市場前／麗転港）で乗り換えてね。</p>'; openPanel("panelTrain"); return; }
+ list.innerHTML="";
+ L.stations.forEach((d,i)=>{
+  const stops=Math.abs(i-curIdx), fare=stops===0?0:100+60*stops;
+  const row=document.createElement("div"); row.className="stn-row";
+  row.innerHTML=`<span class="stn-dot" style="background:${L.col}"></span><div class="grow"><div class="t" style="font-weight:800">${stDestName(d)}駅 ${i===curIdx?'<span class="chip">現在</span>':""}</div><div class="d muted" style="font-size:12px">${stDestDesc(d)}</div></div>`;
+  const b=document.createElement("button"); b.className="btn small "+(stops===0?"ghost":"sun");
+  b.textContent=stops===0?"なう":"🚃 "+fare+"🪙";
+  b.disabled=stops===0;
+  b.onclick=()=>rideTrain(L,curIdx,i,d,fare);
+  row.appendChild(b); list.appendChild(row);
+ });
+ openPanel("panelTrain");
+}
+function rideTrain(L,fromIdx,toIdx,dest,fare){
+ if(S.coins<fare){ toast("コインが足りない…"); return; }
+ addCoins(-fare); S.trainRides++;
+ const dir=toIdx>fromIdx?1:-1, subs=[];
+ subs.push(L.ic+" "+L.n+" "+stDestName(L.stations[fromIdx])+"駅を出発！ 行き先："+stDestName(dest)+"駅");
+ for(let i=fromIdx+dir;dir>0?i<toIdx:i>toIdx;i+=dir)subs.push("🚃 まもなく "+stDestName(L.stations[i])+"駅… 通過駅も車窓から見えるよ");
+ subs.push("🔔 まもなく "+stDestName(dest)+"駅に到着します");
+ closePanels();
+ showRide({title:L.ic+" "+L.n+"（各駅停車）",sea:false,subs:subs,stepMs:1150,onDone:()=>{
+  const stops=Math.abs(toIdx-fromIdx);
+  tickClock(10+9*stops);
+  const p=stDestPos(dest); teleportTo(p.x,p.z);
+  const k=destKey(dest); if(!S.visitedStations.includes(k))S.visitedStations.push(k);
+  toast("🚃 "+stDestName(dest)+"駅に到着！ "+stDestDesc(dest),3200); se("level"); save();
+ }});
+}
+/* ---------- ferry ---------- */
+const FERRY_ROUTES={
+ main:[{to:"resort",n:"夕凪島（離島リゾート）",fare:300,mins:40},{to:"city",n:"麗転港（都会）",fare:900,mins:90}],
+ resort:[{to:"main",n:"天音島・湊港",fare:300,mins:40},{to:"city",n:"麗転港（都会）",fare:600,mins:60}],
+ city:[{to:"main",n:"天音島・湊港",fare:900,mins:90},{to:"resort",n:"夕凪島（離島リゾート）",fare:600,mins:60}],
+};
+const FERRY_DOCK={main:{x:122,z:10},resort:{x:1400,z:340},city:{x:1535,z:-390}};
+function openFerryPanel(from){
+ $("ferryFrom").textContent="現在："+(from==="main"?"天音島・湊港":from==="resort"?"夕凪島":"麗転港");
+ const wait=(30-(S.timeMin%30))%30;
+ const list=$("ferryList"); list.innerHTML="";
+ FERRY_ROUTES[from].forEach(r=>{
+  const row=document.createElement("div"); row.className="stn-row";
+  row.innerHTML=`<span style="font-size:24px">⛴️</span><div class="grow"><div style="font-weight:800">${r.n}</div><div class="muted" style="font-size:12px">所要 約${r.mins}分／次の便まで ${wait===0?"すぐ出航！":wait+"分"}（時間が進みます）</div></div>`;
+  const b=document.createElement("button"); b.className="btn small sun"; b.textContent=r.fare+"🪙";
+  b.onclick=()=>{
+   if(S.coins<r.fare){ toast("コインが足りない…"); return; }
+   addCoins(-r.fare); S.ferryRides++; closePanels();
+   showRide({title:"⛴️ フェリー「かもめ丸」",sea:true,stepMs:1500,
+    subs:["⛴️ 出航！カモメがついてくる…","🌊 波の音と潮風。遠くに島影が見えてきた…","🔔 まもなく到着します"],
+    onDone:()=>{ tickClock(wait+r.mins); const d=FERRY_DOCK[r.to]; teleportTo(d.x,d.z);
+     toast("⛴️ 到着！"+(r.to==="main"?"天音島に帰ってきた。なんだか安心する":r.to==="resort"?"夕凪島！リゾートの風だ":"麗転市！都会に着いた"),3400); se("level"); save(); }});
+  };
+  row.appendChild(b); list.appendChild(row);
+ });
+ openPanel("panelFerry");
+}
+/* ---------- ferris wheel ---------- */
+function startWheelRide(){
+ if(wheelRide)return;
+ if(S.coins<100){ toast("コインが足りない…（100🪙）"); return; }
+ addCoins(-100); S.wheelRides++;
+ const base={dist:camDist,pitch:camPitch,yaw:camYaw};
+ wheelRide={t:0,base:base};
+ toast("🎡 観覧車に乗った！ゆっくり上がっていくよ…",3000);
+ const iv=setInterval(()=>{
+  if(!wheelRide){ clearInterval(iv); return; }
+  wheelRide.t+=0.06; const t=wheelRide.t;
+  if(t<5){ const k=t/5; camDist=lerp(base.dist,60,k); camPitch=lerp(base.pitch,0.95,k); }
+  else if(t<15){ camYaw+=0.006; if(Math.floor(t)===8&&!wheelRide.said){ wheelRide.said=1; toast("🎡 頂上！島が一望できる。あれが自宅、あれが港…",3200); } }
+  else if(t<20){ const k=(t-15)/5; camDist=lerp(60,base.dist,k); camPitch=lerp(0.95,base.pitch,k); }
+  else { camDist=base.dist; camPitch=base.pitch; wheelRide=null; clearInterval(iv); toast("🎡 楽しかった！また乗ろう"); save(); }
+ },60);
+ if(gResort&&gResort.userData.wheel){ const w=gResort.userData.wheel; const wi=setInterval(()=>{ if(!wheelRide){clearInterval(wi);return;} w.rotation.z+=0.01; },60); }
+}
+/* poll until the main world exists, then build v5 */
+const v5Poll=setInterval(()=>{ if(typeof scene!=="undefined"&&scene){ buildV5World(); if(v5Built)clearInterval(v5Poll); } },450);
+</script>
+<script>
+"use strict";
+/* ================= V5 LIFE: eateries, sushi, arcade, jobs, map ================= */
+/* ---------- eateries ---------- */
+const EATERIES={
+ ramen:{title:"🍜 麺屋なみのり",note:"港町のラーメン屋。店主は元漁師。",items:[
+  {n:"塩ラーメン",pr:180,buff:"bite",ds:"アタリが早くなる（今日中）"},
+  {n:"味噌バターラーメン",pr:260,buff:"fight",ds:"ファイトが少し楽になる（今日中）"},
+  {n:"特製つけ麺",pr:380,buff:"rare",ds:"レアな魚が寄りやすい（今日中）"}]},
+ sushi:{title:"🍣 すし処うみづき",note:"大将「いい魚が入ったら、うちで握らせておくれ」",items:[
+  {n:"おまかせ握り",pr:420,buff:"rare",ds:"レアな魚が寄りやすい（今日中）"},
+  {n:"海鮮ちらし",pr:300,buff:"bite",ds:"アタリが早くなる（今日中）"}]},
+ cafe:{title:"☕ かふぇ しおかぜ",note:"窓から港が見える小さなカフェ。",items:[
+  {n:"ケーキセット",pr:220,buff:"bite",ds:"アタリが早くなる（今日中）"},
+  {n:"しおかぜパフェ",pr:340,buff:"rare",ds:"レアな魚が寄りやすい（今日中）"},
+  {n:"ブレンドコーヒー",pr:150,buff:"fight",ds:"ファイトが少し楽になる（今日中）"}]},
+ izakaya:{title:"🍶 酒場よるねこ",note:"夜だけ開く大人の酒場（出すのは特製ジュースと料理）。野良猫のみかんも時々いる。",items:[
+  {n:"やきとり盛り合わせ",pr:280,buff:"fight",ds:"ファイトが少し楽になる（今日中）"},
+  {n:"夕焼けジュース",pr:200,buff:"rare",ds:"レアな魚が寄りやすい（今日中）"},
+  {n:"大将の煮付け",pr:360,buff:"bite",ds:"アタリが早くなる（今日中）"}]},
+ beachcafe:{title:"🏖️ ビーチカフェ（夕凪島）",note:"波の音を聞きながら南国の味。",items:[
+  {n:"トロピカルジュース",pr:240,buff:"rare",ds:"レアな魚が寄りやすい（今日中）"},
+  {n:"島バーガー",pr:300,buff:"fight",ds:"ファイトが少し楽になる（今日中）"}]},
+};
+let eateryKind=null;
+function openEatery(kind){
+ eateryKind=kind;
+ const L=$("eateryList"); L.innerHTML="";
+ let E=EATERIES[kind];
+ if(kind==="hamlet"){
+  const a=v5AreaAt(player.x,player.z); const h=HAM[a];
+  if(!h){ toast("集落の商店で開いてね"); return; }
+  E={title:"🏪 "+h.n+"商店",note:h.spec+"。ご当地グルメがあるよ。",items:[
+   {n:h.food,pr:200,buff:["bite","rare","fight"][h.n.length%3],ds:"ご当地の味！釣りバフ付き（今日中）"},
+   {n:"お茶とおにぎり",pr:120,buff:"bite",ds:"アタリが早くなる（今日中）"}]};
+ }
+ $("eateryTitle").firstChild.textContent=E.title+" ";
+ $("eateryNote").textContent=E.note+(isFestival()?"（🎪祭りで2割引中！）":"");
+ E.items.forEach(it=>{
+  const active=S.buff===it.buff;
+  L.appendChild(shopItem("🍽️ "+it.n+(active?"（効果中）":""),it.ds+"／"+priceWithDiscount(it.pr)+"🪙",active?"効果中":"食べる",active,()=>{
+   if(S.coins<priceWithDiscount(it.pr)){ toast("コインが足りない…"); return; }
+   addCoins(-priceWithDiscount(it.pr)); S.buff=it.buff; S.buffDay=S.day; se("buy");
+   toast("🍽️ "+it.n+"！美味しい！（"+it.ds.split("（")[0]+"）"); openEatery(kind); save();
+  }));
+ });
+ if(kind==="sushi"){
+  const head=document.createElement("h3"); head.style.margin="14px 0 6px"; head.textContent="🐟 持ち込み寿司（生け簀の魚を大将が握ってくれる＝売値1.8倍！）";
+  L.appendChild(head);
+  if(!S.well.length){ const p=document.createElement("p"); p.className="muted"; p.textContent="生け簀が空っぽ。魚を釣って持ってこよう。"; L.appendChild(p); }
+  S.well.forEach((w,i)=>{ const f=FISH[w.fid]; const price=Math.round(sellPrice(f,w.size)*1.8);
+   L.appendChild(shopItem("🍣 "+f.n+" を握ってもらう",w.size.toFixed(1)+"cm ／ 通常 "+sellPrice(f,w.size)+"🪙 → 握り "+price+"🪙","握る",false,()=>{
+    S.well.splice(i,1); addCoins(price); S.sushiCount++; S.totalSell++; se("coin");
+    toast("🍣 大将「まいど！」"+f.n+"の握りで "+price+"🪙"); refreshHud(); openEatery("sushi"); save();
+   }));
+  });
+ }
+ if(kind==="cafe"||kind==="ramen"){
+  L.appendChild(shopItem("🧑‍🍳 ここでバイトする","30秒の注文さばきミニゲーム。1品30🪙","バイト",false,()=>{ closePanels(); openJob(kind==="cafe"?"カフェ":"ラーメン屋"); }));
+ }
+ openPanel("panelEatery");
+}
+/* fish-shop job button lives in the well panel */
+(function(){
+ const b=document.createElement("button"); b.className="btn ghost"; b.style.marginTop="8px"; b.textContent="🧑‍🍳 魚屋でバイトする";
+ b.onclick=()=>{ closePanels(); openJob("魚屋"); };
+ $("panelWell").querySelector(".sheet").appendChild(b);
+ v5Props.push({x:37,z:23,r:2.8,label:"🧑‍🍳 食堂でバイトする",fn:()=>openJob("食堂")});
+})();
+/* ---------- part-time job mini game ---------- */
+let jobRt=null;
+function openJob(where){
+ $("jobTitle").firstChild.textContent="🧑‍🍳 バイト（"+where+"）";
+ const B=$("jobBody");
+ B.innerHTML='<p style="font-weight:800">注文の魚と同じボタンをタップ！</p><button class="btn coral big" id="jobStart" style="width:100%">▶ バイト開始（30秒）</button>';
+ openPanel("panelJob");
+ $("jobStart").onclick=()=>{
+  jobRt={t:30,score:0,wage:0,target:null,timer:null};
+  jobNext(); renderJob();
+  jobRt.timer=setInterval(()=>{ jobRt.t--; if(jobRt.t<=0){ endJob(); } else renderJob(); },1000);
+ };
+}
+function jobNext(){
+ const pool=FISH.filter(f=>f.r<=2);
+ jobRt.target=pick(pool);
+ const opts=[jobRt.target];
+ while(opts.length<3){ const o=pick(pool); if(!opts.includes(o))opts.push(o); }
+ jobRt.opts=opts.sort(()=>Math.random()-0.5);
+}
+function renderJob(){
+ if(!jobRt)return;
+ const B=$("jobBody");
+ B.innerHTML=`<div class="row"><span class="chip">⏱️ ${jobRt.t}秒</span><span class="chip">🍽️ ${jobRt.score}品</span><span class="chip">💰 ${jobRt.wage}🪙</span></div>
+ <p style="font-weight:800;font-size:18px;margin:10px 0">注文： ${jobRt.target.n} ！</p>
+ <div class="row" style="flex-wrap:wrap">${jobRt.opts.map((o,i)=>`<button class="btn ${i%2?"":"sun"} grow" data-job="${o.id}">${o.n}</button>`).join("")}</div>`;
+ B.querySelectorAll("[data-job]").forEach(b=>b.onclick=()=>{
+  if(+b.dataset.job===jobRt.target.id){ jobRt.score++; jobRt.wage+=30; se("coin"); jobNext(); }
+  else { jobRt.t=Math.max(0,jobRt.t-2); se("fail"); toast("ちがう魚だ！（-2秒）",900); }
+  renderJob();
+ });
+}
+function endJob(){
+ if(jobRt&&jobRt.timer)clearInterval(jobRt.timer);
+ const wage=jobRt?jobRt.wage:0; jobRt=null;
+ if(wage>0){ addCoins(wage); S.jobsDone++; }
+ $("jobBody").innerHTML=`<p style="font-weight:800;font-size:18px">おつかれさま！給料 ${wage}🪙 をもらった</p><button class="btn" style="width:100%" data-close>✖ とじる</button>`;
+ $("jobBody").querySelector("[data-close]").onclick=()=>closePanels();
+ toast("🧑‍🍳 バイト終了！ "+wage+"🪙"); save();
+}
+/* ---------- onsen ---------- */
+function useOnsen(){
+ if(S.coins<200){ toast("コインが足りない…（200🪙）"); return; }
+ askConfirm("♨️ 湯之里温泉","200🪙 で温泉に入る？体がほぐれてファイトが楽になるよ（今日中）。",()=>{
+  addCoins(-200); S.buff="fight"; S.buffDay=S.day; se("buy");
+  toast("♨️ いい湯だ…体がぽかぽか！（ファイト楽々バフ）",3000); save();
+ });
+}
+/* ---------- mailbox / garden / board ---------- */
+(function(){
+ const el=document.createElement("div"); el.className="panel"; el.id="panelMail";
+ el.innerHTML='<div class="sheet"><h2>📬 ポスト<button class="x" id="mailClose">✖</button></h2><div id="mailBody"></div></div>';
+ document.getElementById("app").appendChild(el);
+ el.querySelector("#mailClose").addEventListener("click",()=>el.classList.remove("on"));
+})();
+function openMailbox(){
+ const B=$("mailBody");
+ if(!S.mail){ B.innerHTML='<p class="muted">ポストは空っぽ。島の人から時々手紙や贈り物が届くよ。野良猫のみかんがポストの上で寝ていることも。</p>'; }
+ else {
+  const m=S.mail;
+  B.innerHTML=`<div class="list-item"><div class="grow"><div class="t">✉️ ${m.from} さんから</div><div class="d" style="font-size:14px">${m.text}</div>${m.coins?`<div class="d">同封： ${m.coins}🪙</div>`:""}</div></div>
+  <button class="btn coral" id="mailTake" style="width:100%">受け取る</button>`;
+  B.querySelector("#mailTake").onclick=()=>{ if(m.coins)addCoins(m.coins); S.mail=null; se("coin"); toast("📬 手紙を受け取った"); el2(); save(); };
+  function el2(){ $("panelMail").classList.remove("on"); }
+ }
+ $("panelMail").classList.add("on");
+}
+const CROPS=[
+ {id:"carrot",n:"にんじん",ic:"🥕",days:1,seed:20,sell:65},
+ {id:"tomato",n:"トマト",ic:"🍅",days:2,seed:30,sell:95},
+ {id:"pumpkin",n:"かぼちゃ",ic:"🎃",days:3,seed:50,sell:170},
+ {id:"melon",n:"メロン",ic:"🍈",days:4,seed:90,sell:340},
+];
+function openGardenCell(i){
+ const L=$("eateryList"); L.innerHTML="";
+ $("eateryTitle").firstChild.textContent="🌱 おうちの畑（"+(i+1)+"マス目）";
+ const g=S.garden[i];
+ if(!g){
+  $("eateryNote").textContent="種をまこう。日が経つと育つよ。収穫すると売れる！";
+  CROPS.forEach(c=>{ L.appendChild(shopItem(c.ic+" "+c.n+" の種",c.days+"日で収穫／売値 "+c.sell+"🪙／種 "+c.seed+"🪙","まく",false,()=>{
+   if(S.coins<c.seed){ toast("コインが足りない…"); return; }
+   addCoins(-c.seed); S.garden[i]={crop:c.id,age:0}; se("buy"); toast("🌱 "+c.n+" の種をまいた"); openGardenCell(i); save();
+  })); });
+ } else {
+  const c=CROPS.find(x=>x.id===g.crop); const ready=g.age>=c.days;
+  $("eateryNote").textContent=ready?"収穫できるよ！":c.n+" を育て中… あと "+(c.days-g.age)+" 日";
+  L.appendChild(shopItem(c.ic+" "+c.n,ready?"売値 "+c.sell+"🪙":"成長中 "+g.age+"/"+c.days+" 日",ready?"収穫する":"まだ",!ready,()=>{
+   addCoins(c.sell); S.garden[i]=null; se("coin"); toast("🌾 "+c.n+" を収穫！ "+c.sell+"🪙"); openGardenCell(i); save();
+  }));
+ }
+ openPanel("panelEatery");
+}
+function openBoard(){
+ const tips=["釣り大会は3日ごと、島まつりは7日ごと開催！","寿司屋に魚を持ち込むと高く売れるよ","フェリーは毎時00分と30分に出航","電車の乗り換え駅は路線図で確認しよう","明日の天気は掲示板と右上のチップで分かるよ","野良猫のみかんは自宅の近くにいるよ","麗転中央市場は日曜日が定休日だよ"];
+ const ev=[];
+ if(isFestival())ev.push("🎪 今日は島まつり！お店が全品2割引");
+ if(isContest())ev.push("🏆 今日は釣り大会！一番の大物で賞金");
+ if(weekday()===6)ev.push("🐟 麗転中央市場は本日定休日（日曜）");
+ if(!ev.length)ev.push("☀️ 今日は特別なイベントなし。のんびり釣りを楽しもう");
+ $("boardBody").innerHTML=
+  `<div class="kv"><span>ここは</span><span>鈴田県 天音島・潮騒町（県庁所在地は麗転市）</span></div>
+   <div class="kv"><span>日付</span><span>${SEASONS[seasonOf(S.day)].n} ／ ${S.day}日目（${weekdayName()}）</span></div>
+   <div class="kv"><span>今日の天気</span><span>${WEATHERS[S.weather].ic} ${WEATHERS[S.weather].n}</span></div>
+   <div class="kv"><span>明日の予報</span><span>${S.weatherTomorrow>=0?WEATHERS[S.weatherTomorrow].ic+" "+WEATHERS[S.weatherTomorrow].n:"―"}</span></div>
+   <div class="kv"><span>お知らせ</span><span>${ev.join("／")}</span></div>
+   <div class="kv"><span>ポスト</span><span>${S.mail?"📬 手紙が届いている！":"（なし）"}</span></div>
+   <div class="kv"><span>今日のお題</span><span>${S.quest?FISH[S.quest.fish].n+" を "+S.quest.need+" 匹":"―"}</span></div>
+   <p class="muted" style="margin-top:10px">💡 ${tips[S.day%tips.length]}</p>`;
+ openPanel("panelBoard");
+}
+/* ---------- hotel / aquarium / city shops ---------- */
+function openHotel(isResort){
+ const price=isResort?600:800, name=isResort?"🏨 夕凪ロッジ":"🏨 ホテル麗転";
+ askConfirm(name,"1泊 "+price+"🪙 で泊まる？翌朝になってセーブされるよ（旅行気分！）。",()=>{
+  if(S.coins<price){ toast("コインが足りない…"); return; }
+  addCoins(-price); S.hotelStays++;
+  S.timeMin=7*60; lastPhase=0; advanceDay(true);
+  closePanels(); refreshHud();
+  toast("🌅 "+name+"でぐっすり。"+S.day+"日目の朝！セーブしたよ",3400); se("level"); save();
+ });
+}
+let aquaDay=-1;
+function openAquarium(){
+ const L=$("eateryList"); L.innerHTML="";
+ $("eateryTitle").firstChild.textContent="🐠 麗転水族館";
+ $("eateryNote").textContent="自分が釣った魚たちが展示されている（釣るほど展示が増えるよ）。";
+ const caught=FISH.filter(f=>S.dex[f.id]).sort((a,b)=>b.r-a.r).slice(0,9);
+ if(!caught.length)L.innerHTML='<p class="muted">まだ展示がない。魚を釣ってこよう！</p>';
+ caught.forEach(f=>{ const d=S.dex[f.id];
+  const div=document.createElement("div"); div.className="list-item";
+  div.innerHTML=`<div style="width:74px">${fishSVG(f)}</div><div class="grow"><div class="t">${f.n}</div><div class="d">最大 ${d.max.toFixed(1)}cm ／ ${d.count}匹釣った</div></div>`;
+  L.appendChild(div); });
+ if(aquaDay!==S.day){ aquaDay=S.day; addXp(5); }
+ openPanel("panelEatery");
+}
+const V5SHOP_ITEMS={
+ market:{title:"🐟 麗転中央市場",items:[
+  {kind:"baitpack",n:"🪱 まほうエサ×6（市場価格）",pr:520,ds:"なんでも寄ってくる不思議なエサ6個"},
+  {kind:"rod",n:"🎣 麗転竿",pr:2600,pow:2.5,line:30,ds:"都会の名工が作った竿（パワー2.5）"},
+  {kind:"baitpack2",n:"🦐 生きエサ×10",pr:380,ds:"大物狙いの生きエサ10個"}]},
+ dept:{title:"🏬 麗転デパート",items:[
+  {kind:"cloth",n:"👔 都会のジャケット",pr:1800,c:"#3a4a68",ds:"きちんと感のある都会スタイル"},
+  {kind:"cloth",n:"🧥 星空コート",pr:2400,c:"#2c3550",ds:"夜の都会に映えるコート"},
+  {kind:"baitpack",n:"🪱 まほうエサ×3",pr:290,ds:"デパート厳選のまほうエサ3個"}]},
+ souvenir:{title:"🎁 お土産屋・夕凪",items:[
+  {kind:"rod",n:"🎣 夕凪竿",pr:1900,pow:2.3,line:28,ds:"南国デザインの竿（パワー2.3）"},
+  {kind:"cloth",n:"🌺 アロハシャツ",pr:1200,c:"#e8734a",ds:"リゾート気分満点"},
+  {kind:"baitpack2",n:"🦐 生きエサ×5",pr:200,ds:"リゾートの大物狙いに"}]},
+};
+function openV5Shop(kind){
+ if(kind==="market"&&weekday()===6){ toast("🐟 麗転中央市場は日曜日が定休日だよ"); return; }
+ const def=V5SHOP_ITEMS[kind];
+ $("v5shopTitle").firstChild.textContent=def.title+" ";
+ $("v5shopCoins").textContent=S.coins;
+ const L=$("v5shopList"); L.innerHTML="";
+ def.items.forEach(it=>{
+  let owned=false,label="買う";
+  if(it.kind==="rod"){ owned=RODS.some((r,i)=>r.n===it.n&&S.rodsOwned.includes(i)); label=owned?"所持済":"買う"; }
+  if(it.kind==="cloth"){ owned=CLOTHS.some((c,i)=>c.n===it.n&&S.clothOwned.includes(i)); label=owned?"所持済":"買う"; }
+  L.appendChild(shopItem(it.n,it.ds+"／"+priceWithDiscount(it.pr)+"🪙",label,owned,()=>{
+   const pr=priceWithDiscount(it.pr);
+   if(S.coins<pr){ toast("コインが足りない…"); return; }
+   addCoins(-pr); se("buy");
+   if(it.kind==="rod"){ let idx=RODS.findIndex(r=>r.n===it.n); if(idx<0){ RODS.push({n:it.n,pr:it.pr,pow:it.pow,line:it.line,ds:it.ds}); idx=RODS.length-1; } S.rodsOwned.push(idx); S.rod=idx; toast("🎣 "+it.n+" を買って装備した！"); }
+   else if(it.kind==="cloth"){ let idx=CLOTHS.findIndex(c=>c.n===it.n); if(idx<0){ CLOTHS.push({n:it.n,pr:it.pr,c:it.c,ds:it.ds}); idx=CLOTHS.length-1; } S.clothOwned.push(idx); S.cloth=idx; if(playerBodyMat)playerBodyMat.color.set(it.c); toast("👕 "+it.n+" を買って着た！"); }
+   else if(it.kind==="baitpack"){ S.baitInv.any=(S.baitInv.any||0)+6; toast("🪱 まほうエサを仕入れた！"); }
+   else if(it.kind==="baitpack2"){ S.baitInv.live=(S.baitInv.live||0)+(kind==="market"?10:5); toast("🦐 生きエサを仕入れた！"); }
+   buildGearSelects(); openV5Shop(kind); save();
+  }));
+ });
+ openPanel("panelV5Shop");
+}
+/* ---------- arcade ---------- */
+const PLUSHIES=["🐠 さかなぬいぐるみ","🦑 イカぬいぐるみ","🐢 カメぬいぐるみ","🦀 カニぬいぐるみ","🐙 タコぬいぐるみ","⭐ ヒトデぬいぐるみ","🐳 クジラぬいぐるみ","🦐 エビぬいぐるみ"];
+let arcTab="top", craneRt=null, taikoRt=null, slotRt=null;
+function openArcade(){ renderArcade(); openPanel("panelArcade"); }
+document.querySelectorAll("[data-arc]").forEach(b=>b.addEventListener("click",()=>{ arcTab=b.dataset.arc;
+ document.querySelectorAll("[data-arc]").forEach(x=>x.classList.toggle("on",x===b)); renderArcade(); }));
+function arcPay(cost){ if(S.coins<cost){ toast("コインが足りない…（1プレイ "+cost+"🪙）"); return false; } addCoins(-cost); S.arcadePlays++; return true; }
+function arcWin(t){ S.tickets+=t; $("arcTickets").textContent=S.tickets; if(t>0)toast("🎟️ チケット +"+t+"！（合計 "+S.tickets+"）"); save(); }
+function renderArcade(){
+ $("arcTickets").textContent=S.tickets;
+ const B=$("arcBody");
+ if(arcTab==="prize"){
+  B.innerHTML='<p class="muted">チケットと景品を交換しよう。ぬいぐるみは自宅に飾られるよ。</p>';
+  PLUSHIES.forEach(p=>{
+   const owned=S.plushies.includes(p);
+   B.appendChild(shopItem(p,owned?"自宅に飾ってある":"チケット 60枚","交換",owned||S.tickets<60,()=>{
+    S.tickets-=60; S.plushies.push(p); se("buy"); toast("🎁 "+p+" をゲット！自宅に飾ったよ"); renderArcade(); save(); }));
+  });
+  B.appendChild(shopItem("🪱 まほうエサ×3","チケット 40枚","交換",S.tickets<40,()=>{ S.tickets-=40; S.baitInv.any=(S.baitInv.any||0)+3; buildGearSelects(); toast("🪱 まほうエサ×3 ゲット！"); renderArcade(); save(); }));
+  B.appendChild(shopItem("👕 ゲーセンTシャツ","チケット 120枚","交換",CLOTHS.some((c,i)=>c.n==="ゲーセンTシャツ"&&S.clothOwned.includes(i))||S.tickets<120,()=>{
+   S.tickets-=120; let idx=CLOTHS.findIndex(c=>c.n==="ゲーセンTシャツ");
+   if(idx<0){ CLOTHS.push({n:"ゲーセンTシャツ",pr:0,c:"#d84fd0",ds:"プレイランド麗転の限定T"}); idx=CLOTHS.length-1; }
+   S.clothOwned.push(idx); S.cloth=idx; if(playerBodyMat)playerBodyMat.color.set("#d84fd0");
+   toast("👕 ゲーセンTシャツ ゲット！"); renderArcade(); save(); }));
+  return;
+ }
+ B.innerHTML=`<div class="arc-screen">
+  <p style="margin:2px 0 10px;font-weight:800">遊びたいゲームを選んでね（1プレイ 50🪙）</p>
+  <div class="row" style="flex-wrap:wrap">
+   <button class="btn coral arc-btn grow" id="arcCrane">🏗️ クレーンゲーム</button>
+   <button class="btn sun arc-btn grow" id="arcTaiko">🥁 太鼓リズム</button>
+   <button class="btn arc-btn grow" id="arcSlot">🎰 スロット</button>
+  </div>
+  <div id="arcGame"></div>
+ </div>`;
+ $("arcCrane").onclick=startCrane; $("arcTaiko").onclick=startTaiko; $("arcSlot").onclick=startSlot;
+}
+function startCrane(){
+ if(!arcPay(50))return;
+ const G=$("arcGame");
+ const zoneL=rnd(8,72), zoneW=15;
+ G.innerHTML=`<p style="font-weight:800;margin:8px 0 2px">🏗️ 緑のゾーンで止めると景品ゲット！</p>
+ <div class="crane-track"><div class="crane-zone" style="left:${zoneL}%;width:${zoneW}%"></div><div class="crane-claw" id="craneClaw">🕹️</div></div>
+ <button class="btn coral big" id="craneBtn" style="width:100%">✊ つかむ！</button><p id="craneMsg" style="font-weight:800"></p>`;
+ let pos=0,dir=1,alive=true;
+ const claw=$("craneClaw");
+ const iv=setInterval(()=>{ if(!alive)return; pos+=dir*1.7; if(pos>97){pos=97;dir=-1;} if(pos<0){pos=0;dir=1;} claw.style.left=pos+"%"; },24);
+ craneRt={stop:()=>{alive=false;clearInterval(iv);}};
+ $("craneBtn").onclick=()=>{
+  if(!alive)return; alive=false; clearInterval(iv);
+  const center=pos+2;
+  if(center>=zoneL&&center<=zoneL+zoneW){
+   const rest=PLUSHIES.filter(p=>!S.plushies.includes(p));
+   if(rest.length){ const p=pick(rest); S.plushies.push(p); $("craneMsg").textContent="🎉 "+p+" をつかんだ！自宅に飾ったよ"; arcWin(10); }
+   else { $("craneMsg").textContent="🎉 大当たり！チケット多めにもらえた"; arcWin(35); }
+   se("rare");
+  } else if(Math.abs(center-(zoneL+zoneW/2))<zoneW){ $("craneMsg").textContent="おしい！少しズレた… チケット3枚"; arcWin(3); se("pop"); }
+  else { $("craneMsg").textContent="スカ… また挑戦してね"; se("fail"); }
+  save();
+ };
+}
+function startTaiko(){
+ if(!arcPay(50))return;
+ const G=$("arcGame");
+ G.innerHTML=`<p style="font-weight:800;margin:8px 0 2px">🥁 流れてくる音符が黄色い輪に重なったら、同じ色のボタンを叩く！（30秒）</p>
+ <div class="note-lane" id="taikoLane"><div class="note-hit"></div></div>
+ <div class="row"><button class="btn coral arc-btn grow" id="tkDon">🔴 ドン</button><button class="btn arc-btn grow" id="tkKa">🔵 カツ</button></div>
+ <p id="taikoMsg" style="font-weight:800">スコア 0 ／ コンボ 0</p>`;
+ const lane=$("taikoLane");
+ const notes=[]; let score=0,combo=0,maxCombo=0,spawned=0,ended=false;
+ const t0=performance.now();
+ const spawnIv=setInterval(()=>{ if(ended)return; if(spawned>=36){ clearInterval(spawnIv); return; }
+  spawned++;
+  const don=Math.random()<0.55;
+  const el=document.createElement("div"); el.className="note"; el.textContent=don?"🔴":"🔵";
+  el.style.background=don?"#e0564a":"#2f8fd0"; el.style.left="-50px";
+  lane.appendChild(el);
+  notes.push({el:el,don:don,born:performance.now(),hit:false});
+ },620);
+ const moveIv=setInterval(()=>{
+  if(ended)return;
+  const now=performance.now(), W=lane.clientWidth, hitX=W-64-27;
+  notes.forEach(n=>{
+   if(n.hit)return;
+   const x=-50+(now-n.born)/2400*(W+70);
+   n.el.style.left=x+"px"; n.x=x+22;
+   if(n.x>hitX+44){ n.hit=true; n.el.style.opacity="0.25"; combo=0; }
+  });
+  if(now-t0>33500){ ended=true; clearInterval(moveIv); clearInterval(spawnIv);
+   const tk=Math.floor(score/10)+maxCombo;
+   $("taikoMsg").textContent="🎉 終了！ スコア "+score+" ／ 最大コンボ "+maxCombo+" → チケット "+tk+"枚";
+   arcWin(tk); se("catch"); save(); }
+ },30);
+ function hit(don){
+  if(ended)return;
+  const W=lane.clientWidth, hitX=W-64-27;
+  let best=null,bd=1e9;
+  notes.forEach(n=>{ if(n.hit||n.don!==don)return; const d=Math.abs((n.x||0)-hitX); if(d<bd){bd=d;best=n;} });
+  if(best&&bd<40){ best.hit=true; best.el.style.transform="scale(1.5)"; best.el.style.opacity="0";
+   combo++; maxCombo=Math.max(maxCombo,combo); score+=bd<18?300:100; se(don?"cast":"splash");
+   setTimeout(()=>best.el.remove(),120);
+  } else { combo=0; se("fail"); }
+  $("taikoMsg").textContent="スコア "+score+" ／ コンボ "+combo;
+ }
+ $("tkDon").onclick=()=>hit(true); $("tkKa").onclick=()=>hit(false);
+}
+function startSlot(){
+ if(!arcPay(50))return;
+ const G=$("arcGame");
+ const SYMS=["🍒","🍋","🔔","⭐","🐟","💎"];
+ G.innerHTML=`<p style="font-weight:800;margin:8px 0 2px">🎰 3つ揃えば大当たり！</p>
+ <div class="row" style="justify-content:center">${[0,1,2].map(i=>`<div class="slot-reel" id="reel${i}">🍒</div>`).join("")}</div>
+ <button class="btn coral big" id="slotBtn" style="width:100%;margin-top:10px">🎰 スピン！</button><p id="slotMsg" style="font-weight:800"></p>`;
+ let spinning=false;
+ $("slotBtn").onclick=()=>{
+  if(spinning)return; spinning=true; $("slotMsg").textContent="…";
+  const finals=[pick(SYMS),pick(SYMS),pick(SYMS)];
+  if(Math.random()<0.16){ finals[1]=finals[0]; if(Math.random()<0.5)finals[2]=finals[0]; }
+  const ivs=[0,1,2].map(i=>setInterval(()=>{ $("reel"+i).textContent=pick(SYMS); se("reel"); },80));
+  [700,1150,1600].forEach((ms,i)=>setTimeout(()=>{ clearInterval(ivs[i]); $("reel"+i).textContent=finals[i]; se("pop");
+   if(i===2){ spinning=false;
+    const[a,b,c]=finals;
+    if(a===b&&b===c){ const big=a==="💎"?120:a==="⭐"?70:45; $("slotMsg").textContent="🎉🎉 3つ揃った！チケット "+big+"枚！"; arcWin(big); se("rare"); }
+    else if(a===b||b===c||a===c){ $("slotMsg").textContent="🎉 2つ揃った！チケット 10枚"; arcWin(10); se("catch"); }
+    else { $("slotMsg").textContent="ハズレ… また回そう"; se("fail"); }
+    save();
+   } },ms));
+ };
+}
+/* plushie shelf inside the home panel */
+(function(){
+ const shelf=document.createElement("div"); shelf.id="plushieShelf"; shelf.style.marginTop="10px";
+ const tb=$("tankBody"); if(tb&&tb.parentNode)tb.parentNode.insertBefore(shelf,tb.nextSibling);
+ setInterval(()=>{
+  if(!$("panelHome").classList.contains("on"))return;
+  shelf.innerHTML="<h3 style='margin:4px 0 6px'>🧸 飾り棚</h3>"+(S.plushies.length?
+   `<div class="row" style="flex-wrap:wrap;font-size:26px">${S.plushies.map(p=>`<span title="${p}">${p.split(" ")[0]}</span>`).join("")}</div><p class="muted">${S.plushies.join("、")}</p>`:
+   '<p class="muted">まだ何もない。ゲーセンの景品を飾れるよ。</p>');
+ },1000);
+})();
+/* ---------- map & route diagram ---------- */
+let mapTab="world", mapZoom=1;
+$("btnMapTop").addEventListener("click",()=>{ openMap(); });
+document.querySelectorAll("[data-map]").forEach(b=>b.addEventListener("click",()=>{ mapTab=b.dataset.map;
+ document.querySelectorAll("[data-map]").forEach(x=>x.classList.toggle("on",x===b)); drawMap(); }));
+$("mapZoomIn").addEventListener("click",()=>{ mapZoom=Math.min(2.2,mapZoom+0.3); applyMapZoom(); });
+$("mapZoomOut").addEventListener("click",()=>{ mapZoom=Math.max(0.8,mapZoom-0.3); applyMapZoom(); });
+function applyMapZoom(){ const c=$("mapCanvas"); c.style.width=(860*mapZoom)+"px"; c.style.height=(600*mapZoom)+"px"; }
+function openMap(){ openPanel("panelMap"); applyMapZoom(); drawMap(); }
+function schematicPos(x,z){
+ const a=v5AreaAt(x,z);
+ if(a==="main")return [300+x*0.72,250+z*0.72];
+ if(a==="resort")return [712+(x-RESORT.x)*0.35,110+(z-RESORT.z)*0.35];
+ if(a==="city")return [712+(x-CITY.cx)*0.35,428+(z-CITY.cz)*0.35];
+ const h=HAM[a]; const i=HAMLETS.indexOf(h);
+ return [70+(i%8)*100,512+Math.floor(i/8)*52];
+}
+function drawMap(){
+ const cv=$("mapCanvas"), g=cv.getContext("2d");
+ g.clearRect(0,0,860,600);
+ if(mapTab==="route"){ drawRouteMap(g); return; }
+ g.fillStyle="#8fd0ee"; g.fillRect(0,0,860,600);
+ /* main island blob */
+ g.fillStyle="#8fce7e";
+ g.beginPath(); g.ellipse(300,250,235,180,0,0,Math.PI*2); g.fill();
+ g.beginPath(); g.ellipse(300,120,120,80,0,0,Math.PI*2); g.fill();
+ g.beginPath(); g.ellipse(180,330,110,70,0,0,Math.PI*2); g.fill();
+ g.fillStyle="#3fa8cf"; g.beginPath(); g.ellipse(248,244,14,60,0.2,0,Math.PI*2); g.fill(); /* river hint */
+ g.fillStyle="#2f8fd0"; g.beginPath(); g.arc(248,244,13,0,Math.PI*2); g.fill();
+ /* resort */
+ g.fillStyle="#a5dd8e"; g.beginPath(); g.ellipse(712,110,95,62,0,0,Math.PI*2); g.fill();
+ g.fillStyle="#e2d096"; g.beginPath(); g.ellipse(712,132,95,34,0,0,Math.PI*2); g.fill();
+ /* city */
+ g.fillStyle="#c9ced2"; g.fillRect(628,368,168,120);
+ g.fillStyle="#9aa7ae"; for(let i=0;i<14;i++){ const bx=640+(i%5)*30, by=380+Math.floor(i/5)*34; g.fillRect(bx,by,16,22); }
+ /* hamlet islets */
+ g.fillStyle="#a5dd8e";
+ HAMLETS.forEach((h,i)=>{ const[hx,hy]=schematicPos(h.x,h.z); g.beginPath(); g.arc(hx,hy,15,0,Math.PI*2); g.fill(); });
+ /* labels */
+ g.fillStyle="#23404d"; g.font="800 17px sans-serif"; g.textAlign="center";
+ g.fillText("🏝️ 天音島（鈴田県）",300,96);
+ g.font="800 13px sans-serif";
+ g.fillText("潮騒町",300,268); g.fillText("西凪町",168,330); g.fillText("港",372,238);
+ g.fillText("北の山々",300,128); g.fillText("田畑",428,318); g.fillText("灯台岬",378,176);
+ g.fillText("🏝️ 夕凪島",712,52); g.font="800 11px sans-serif"; g.fillText("リゾート・観覧車",712,168);
+ g.font="800 13px sans-serif"; g.fillText("🏙️ 麗転市（県庁所在地）",712,352);
+ g.font="800 10.5px sans-serif";
+ HAMLETS.forEach((h,i)=>{ const[hx,hy]=schematicPos(h.x,h.z); g.fillText(h.n,hx,hy+26); });
+ /* facility icons on main island */
+ g.font="20px sans-serif";
+ const icon=(x,z,t)=>{ const[mx,my]=schematicPos(x,z); g.fillText(t,mx,my); };
+ icon(-26,30,"🏠"); icon(108,6,"⛴️"); icon(58,15,"🚃"); icon(-72,-6,"🎣"); icon(94,-58,"🗼");
+ icon(1505,-495,"🕹️");
+ /* player + partner */
+ const[px,py]=schematicPos(player.x,player.z);
+ g.fillStyle="#f0564a"; g.beginPath(); g.arc(px,py,8,0,Math.PI*2); g.fill();
+ g.fillStyle="#fff"; g.font="800 10px sans-serif"; g.fillText("自分",px,py+3);
+ if(net.partner&&net.partner.wx!==undefined){
+  const[qx,qy]=schematicPos(net.partner.wx,net.partner.wz||0);
+  g.fillStyle="#2f8fd0"; g.beginPath(); g.arc(qx,qy,8,0,Math.PI*2); g.fill();
+  g.fillStyle="#fff"; g.fillText("相方",qx,qy+3);
+ }
+ g.fillStyle="#23404d"; g.font="700 11px sans-serif"; g.textAlign="left";
+ g.fillText("フェリー： 天音島 ⇄ 夕凪島 ⇄ 麗転港 ／ 電車は「路線図」タブへ",14,592);
+}
+function drawRouteMap(g){
+ g.fillStyle="#fffdf6"; g.fillRect(0,0,860,600);
+ g.fillStyle="#23404d"; g.font="800 16px sans-serif"; g.textAlign="left";
+ g.fillText("🚃 天音鉄道 路線図（鈴田県・4路線40駅）",16,30);
+ g.font="700 11.5px sans-serif"; g.fillStyle="#4a6b78";
+ g.fillText("●が乗り換え駅。運賃は 100🪙＋1駅60🪙。各駅に小さな街と釣り場があるよ。",16,52);
+ LINES.forEach((L,li)=>{
+  const y=110+li*118;
+  g.strokeStyle=L.col; g.lineWidth=5; g.beginPath(); g.moveTo(46,y); g.lineTo(826,y); g.stroke();
+  g.fillStyle=L.col; g.font="800 15px sans-serif"; g.textAlign="left";
+  g.fillText(L.ic+" "+L.n,y===110?16:16,y-34);
+  /* count how many lines serve each station */
+  L.stations.forEach((d,i)=>{
+   const x=46+i*(780/9);
+   const shared=LINES.filter(o=>o.stations.some(s=>destKey(s)===destKey(d))).length;
+   g.fillStyle="#fff"; g.beginPath(); g.arc(x,y,shared>1?10:7,0,Math.PI*2); g.fill();
+   g.strokeStyle=L.col; g.lineWidth=3; g.beginPath(); g.arc(x,y,shared>1?10:7,0,Math.PI*2); g.stroke();
+   if(shared>1){ g.fillStyle=L.col; g.font="800 10px sans-serif"; g.textAlign="center"; g.fillText("換",x,y+3.5); }
+   g.fillStyle="#23404d"; g.font="800 11px sans-serif"; g.textAlign="center";
+   g.save(); g.translate(x,y+18); g.rotate(0.5); g.fillText(stDestName(d),0,8); g.restore();
+  });
+ });
+}
 </script>
 </body>
 </html>
