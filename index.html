@@ -9,8 +9,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet" />
-<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<!-- NOTE: the peerjs / three.js CDN scripts are intentionally NOT loaded here.
+     Synchronous scripts in <head> block HTML parsing entirely: when the CDN
+     stalls inside an in-app WebView (LINE etc.) the player gets a silent
+     blank blue page — not even the title. They are loaded at the end of
+     <body>, after the title screen DOM, so the title always paints first. -->
 <style>
 :root{
   --ink:#23404d; --ink2:#4a6b78; --paper:#fffdf6; --card:#ffffff;
@@ -23,7 +26,25 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;}
 body{font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN",sans-serif;color:var(--ink);
   background:linear-gradient(180deg,#9fdcf2 0%,#cdeffb 40%,#a8e0d2 100%);}
 button{font-family:inherit;cursor:pointer;touch-action:manipulation;}
-#app{position:fixed;inset:0;}
+/* #app height: CSS gives 100dvh as the baseline, then syncAppSize() in the
+   main script overrides it with the *measured* visualViewport height so the
+   app never gets pushed/clipped by an in-app browser's title/address bars. */
+#app{position:fixed;left:0;top:0;width:100%;height:100%;height:100dvh;}
+/* boot loading: plain DOM shown from the very first paint, before any
+   library arrives, so the screen is never a silent blank while loading. */
+#bootLoad{position:fixed;inset:0;z-index:900;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+  background:linear-gradient(180deg,#9fdcf2 0%,#cdeffb 40%,#a8e0d2 100%);color:var(--ink);}
+#bootLoad .boot-spin{width:52px;height:52px;border-radius:50%;border:6px solid rgba(255,255,255,.75);border-top-color:var(--teal);
+  animation:bootspin .8s linear infinite;}
+@keyframes bootspin{to{transform:rotate(360deg)}}
+#bootLoad .boot-txt{font-weight:800;font-size:17px;}
+#bootLoad .boot-sub{font-weight:700;font-size:13px;color:var(--ink2);max-width:82vw;text-align:center;line-height:1.6;}
+@media (prefers-reduced-motion:reduce){#bootLoad .boot-spin{animation-duration:2.4s;}}
+/* title load-failure notice: shown by the boot guard when three.js did not
+   arrive, so a failed load explains itself and offers a reload. */
+#loadErr{display:none;width:min(340px,86vw);margin-top:14px;background:#fff;border:2px solid #f0a49c;border-radius:16px;
+  box-shadow:var(--shadow);padding:12px 14px;color:var(--ink);font-weight:700;font-size:13.5px;line-height:1.6;text-align:center;}
+#loadErr .btn{margin-top:10px;}
 .screen{display:none;position:absolute;inset:0;flex-direction:column;}
 .screen.on{display:flex;}
 .btn{border:none;border-radius:999px;padding:12px 20px;font-size:16px;font-weight:800;background:var(--teal);color:#fff;
@@ -51,7 +72,13 @@ button{font-family:inherit;cursor:pointer;touch-action:manipulation;}
   pointer-events:none;transition:.25s;z-index:300;max-width:88vw;text-align:center;box-shadow:var(--shadow);}
 #toast.on{opacity:1;transform:translateX(-50%) translateY(0);}
 /* title */
-#scr-title{align-items:center;justify-content:center;text-align:center;padding:24px 18px;overflow-y:auto;}
+#scr-title{text-align:center;padding:24px 18px;overflow-y:auto;}
+/* title contents live in one wrapper centred with margin:auto inside the
+   scrollable flex screen: centred when there is room, and when the content
+   is taller than a short WebView viewport it scrolls from the very top
+   instead of having its head clipped off (the old justify-content:center
+   overflow trap). */
+.title-inner{margin:auto;display:flex;flex-direction:column;align-items:center;width:100%;}
 .logo{font-size:52px;font-weight:800;color:#fff;letter-spacing:1px;line-height:1.15;
   text-shadow:0 3px 0 #57b7cf,0 6px 0 rgba(29,127,168,.45),0 10px 22px rgba(20,80,110,.35);}
 .logo .en{display:block;font-size:20px;letter-spacing:6px;color:#eafcff;text-shadow:0 2px 0 #57b7cf;}
@@ -191,13 +218,26 @@ input[type=text]{width:100%;min-height:48px;border-radius:12px;border:2px solid 
 </style>
 </head>
 <body>
+<!-- boot loading: first thing in the DOM, visible before any script or
+     library loads. The boot guard at the end of <body> hides it once the
+     title screen is wired up; the timer below speaks up if loading stalls. -->
+<div id="bootLoad">
+  <div class="boot-spin"></div>
+  <div class="boot-txt">🎣 読み込み中…</div>
+  <div class="boot-sub" id="bootSub">島の準備をしているよ</div>
+</div>
+<script>
+setTimeout(function(){ if(!window.__bootDone){ var s=document.getElementById("bootSub"); if(s)s.textContent="読み込みに時間がかかっているよ…通信環境のいい場所でもう一度開いてみてね"; } },9000);
+</script>
 <div id="app">
 
 <!-- ===== TITLE ===== -->
 <section class="screen on" id="scr-title">
+ <div class="title-inner">
   <span class="title-fish">🐠</span>
   <div class="logo">つり島<span style="font-size:29px">🎣</span><span class="en">FISHING ISLANDS</span></div>
-  <div class="ver-badge">バージョン 9（3D）</div>
+  <div class="ver-badge">バージョン 10（3D）</div>
+  <div id="loadErr">⚠️ 3Dライブラリを読み込めなかったよ。<br>通信環境を確認して、もう一度読み込んでね。<br><button class="btn coral" id="btnReload">🔄 再読み込み</button></div>
   <div class="name-row"><span>🧑</span><input type="text" id="nameInput" maxlength="8" placeholder="なまえ（8文字まで）" autocomplete="off" /></div>
   <div class="title-menu">
     <button class="btn big coral" id="btnStart">▶ 島へ行く</button>
@@ -212,6 +252,7 @@ input[type=text]{width:100%;min-height:48px;border-radius:12px;border:2px solid 
     <button class="btn ghost" id="btnAutoTitle">🎯 オート合わせ：ON</button>
   </div>
   <p class="title-note">立体3Dの島を歩いて、好きな場所で釣り糸を垂らす。<br>釣って、売って、暮らして、図鑑をうめる島ライフ。<br>📱 横画面がおすすめ（縦でも遊べる）。「📐 画面の向き」で横に固定も選べるよ</p>
+ </div>
 </section>
 
 <!-- ===== GAME (3D) ===== -->
@@ -495,6 +536,13 @@ input[type=text]{width:100%;min-height:48px;border-radius:12px;border:2px solid 
   <button class="btn sun" id="btnRideSkip" style="margin-top:14px">⏩ スキップ</button>
 </div>
 
+<!-- Libraries load here, after every screen's DOM: the title screen has
+     already painted by now, so a slow/blocked CDN can no longer blank the
+     page. If a library fails outright, the game scripts below are guarded
+     (no top-level THREE use) and the boot guard shows the reason on the
+     title screen with a reload button. -->
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script>
 "use strict";
 /* ================= DATA ================= */
@@ -1150,9 +1198,14 @@ function gableRoof(w,h,d,color,x,y,z,parent){
 }
 /* framed window with mullions; faces +z in local space, rotate with ry */
 /* window glass is shared-material so dusk can light a warm subset of every window in town at once */
-const winDayMat=new THREE.MeshLambertMaterial({color:"#93aeb9"});
-const winNightMat=new THREE.MeshLambertMaterial({color:"#4d5c66"});
-const winLitMat=new THREE.MeshBasicMaterial({color:"#ffd489"});
+/* These three materials were the only top-level THREE references in this
+   script: when the three.js CDN failed, `new THREE.…` here killed the
+   whole script before any title button got its handler. Guarded now —
+   they are only consumed inside the world builders, which run after
+   startGame() has confirmed THREE exists. */
+const winDayMat=(typeof THREE!=="undefined")?new THREE.MeshLambertMaterial({color:"#93aeb9"}):null;
+const winNightMat=(typeof THREE!=="undefined")?new THREE.MeshLambertMaterial({color:"#4d5c66"}):null;
+const winLitMat=(typeof THREE!=="undefined")?new THREE.MeshBasicMaterial({color:"#ffd489"}):null;
 const winGlass=[];
 function addWindow(g,x,y,z,ry,w2,h2){
  const grp=new THREE.Group(); grp.position.set(x,y,z); grp.rotation.y=ry||0;
@@ -2498,6 +2551,22 @@ function updateCamera(dt){
  sunLight.position.x=fx+Math.cos([0.9,1.25,0.45,-0.7][timeIdx()])*60;
  sunLight.position.z=fz+30;
 }
+/* #app is sized from the *measured* visual viewport rather than trusting
+   100vh/100dvh: in-app browsers (LINE etc.) keep their own title/address
+   bars, and CSS viewport units can disagree with the actually visible
+   height, which pushed the fixed app (and the title screen in it) partly
+   off-screen. In rot-fallback the app box is the viewport swapped, so the
+   swap is mirrored here (same result as the CSS 100dvh/100dvw rule). */
+function syncAppSize(){
+ const app=document.getElementById("app"); if(!app)return;
+ const vv=window.visualViewport;
+ const w=Math.round(vv?vv.width:(window.innerWidth||0)), h=Math.round(vv?vv.height:(window.innerHeight||0));
+ if(document.body.classList.contains("rot-fallback")){
+  if(w>0&&h>0){ app.style.width=Math.max(w,h)+"px"; app.style.height=Math.min(w,h)+"px"; }
+ } else {
+  app.style.width=""; if(h>0)app.style.height=h+"px";
+ }
+}
 let _rotState=false, _rsW=0, _rsH=0;
 /* osLockHeld: set true only when screen.orientation.lock('landscape') actually
    resolved — orientation.type alone can be stale right after fullscreen, which
@@ -2529,6 +2598,9 @@ function updateOrientation(){
  const rot = wantLand && portrait && !lockedLand && gameStarted && rotArm;
  document.body.classList.toggle("rot-fallback",rot);
  document.body.classList.toggle("portrait",portrait && !rot);
+ /* Portrait + おまかせ (auto) guarantee: rot is false above, the class is
+    off, and #app carries no transform — the game plays upright as-is. */
+ syncAppSize();
  /* whenever the fallback flips, the renderer's buffer size must be rebuilt for
     the new (swapped) display size — once after a frame so the rotated layout
     has settled, and once more a bit later for slow webviews. Skipping this is
@@ -2583,6 +2655,9 @@ function onResize(){
  camera.updateProjectionMatrix();
 }
 window.addEventListener("resize",onResize);
+/* the visual viewport is what actually changes when an in-app browser's
+   bars show/hide — keep #app's height glued to it. */
+try{ if(window.visualViewport) window.visualViewport.addEventListener("resize",()=>{ syncAppSize(); onResize(); }); }catch(e){}
 window.addEventListener("orientationchange",()=>{ updateOrientation(); setTimeout(onResize,80); });
 document.addEventListener("fullscreenchange",()=>setTimeout(onResize,80));
 document.addEventListener("webkitfullscreenchange",()=>setTimeout(onResize,80));
@@ -3407,7 +3482,7 @@ function renderRecord(){
    return `<div class="kv"><span>${n.ic} ${n.n}</span><span class="heart">${hearts}</span></div>`; }).join("");
 }
 /* ================= ONLINE (PeerJS) ================= */
-const NET_PREFIX="fishingislands-"; const GAME_VER="9";
+const NET_PREFIX="fishingislands-"; const GAME_VER="10";
 let net={peer:null,conn:null,isHost:false,code:null,partner:null,lastPing:0,everConnected:false,joinTimer:null,joinTries:0,hostTries:0};
 /* PeerJS cloud (0.peerjs.com) + STUN + free TURN relay, so NAT越えでもつながりやすくする */
 const PEER_OPTS={debug:0,host:"0.peerjs.com",port:443,path:"/",secure:true,config:{iceServers:[
@@ -4037,11 +4112,15 @@ function groundMesh(cx,cz,w,d,sx,sz,hFn,colFn){
  m.position.set(cx,0,cz); m.receiveShadow=true;
  return m;
 }
-const C_GRASS=new THREE.Color("#5d8f52"),C_GRASS2=new THREE.Color("#6fa35f"),C_GRASS3=new THREE.Color("#4f7f47"),
-      C_DIRT=new THREE.Color("#8a7a56"),C_SAND=new THREE.Color("#ddd09a"),
-      C_ROCK=new THREE.Color("#8a857c"),C_DEEP=new THREE.Color("#336e94"),C_SHAL=new THREE.Color("#6fb3a4"),
-      C_ROAD=new THREE.Color("#9aa0a5"),C_CITY=new THREE.Color("#b4b9bd");
-const _stdTmp=new THREE.Color(), _stdTmp2=new THREE.Color();
+/* guarded like the main script's window materials: these top-level THREE
+   colours must not kill this script when the three.js CDN failed — they
+   are only consumed by the terrain builders, which run with THREE present. */
+const _hasTHREE=(typeof THREE!=="undefined");
+const C_GRASS=_hasTHREE?new THREE.Color("#5d8f52"):null,C_GRASS2=_hasTHREE?new THREE.Color("#6fa35f"):null,C_GRASS3=_hasTHREE?new THREE.Color("#4f7f47"):null,
+      C_DIRT=_hasTHREE?new THREE.Color("#8a7a56"):null,C_SAND=_hasTHREE?new THREE.Color("#ddd09a"):null,
+      C_ROCK=_hasTHREE?new THREE.Color("#8a857c"):null,C_DEEP=_hasTHREE?new THREE.Color("#336e94"):null,C_SHAL=_hasTHREE?new THREE.Color("#6fb3a4"):null,
+      C_ROAD=_hasTHREE?new THREE.Color("#9aa0a5"):null,C_CITY=_hasTHREE?new THREE.Color("#b4b9bd"):null;
+const _stdTmp=_hasTHREE?new THREE.Color():null, _stdTmp2=_hasTHREE?new THREE.Color():null;
 function stdCol(h,x,z){ if(h<-1.4)return C_DEEP; if(h<-0.15)return C_SHAL; if(h<0.75)return C_SAND; if(h>7.2)return C_ROCK;
  const n=vn(x*0.13,z*0.13);
  _stdTmp.copy(n<0.30?C_GRASS3:n<0.62?C_GRASS:C_GRASS2);
@@ -4962,6 +5041,23 @@ function drawRouteMap(g){
   });
  });
 }
+</script>
+<script>
+/* ================= BOOT GUARD =================
+   Runs no matter how the game scripts above fared. The title screen is
+   plain DOM and must always end up visible and usable: hide the boot
+   loading overlay, and if three.js never arrived, say so on the title
+   screen itself with a reload button — never a silent blue page. */
+(function(){
+ window.__bootDone=true;
+ var b=document.getElementById("bootLoad"); if(b)b.style.display="none";
+ var rb=document.getElementById("btnReload");
+ if(rb)rb.addEventListener("click",function(){ location.reload(); });
+ if(typeof THREE==="undefined"){
+  var e=document.getElementById("loadErr"); if(e)e.style.display="block";
+  var bs=document.getElementById("bootLoad"); if(bs)bs.style.display="none";
+ }
+})();
 </script>
 </body>
 </html>
