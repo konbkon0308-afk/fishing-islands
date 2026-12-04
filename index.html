@@ -289,7 +289,7 @@ setTimeout(function(){ if(!window.__bootDone){ var s=document.getElementById("bo
  <div class="title-inner">
   <span class="title-fish">🐠</span>
   <div class="logo">つり島<span style="font-size:29px">🎣</span><span class="en">FISHING ISLANDS</span></div>
-  <div class="ver-badge">バージョン 13（3D）</div>
+  <div class="ver-badge">バージョン 15（3D）</div>
   <div id="loadErr">⚠️ 3Dライブラリを読み込めなかったよ。<br>通信環境を確認して、もう一度読み込んでね。<br><button class="btn coral" id="btnReload">🔄 再読み込み</button></div>
   <div class="name-row"><span>🧑</span><input type="text" id="nameInput" maxlength="8" placeholder="なまえ（8文字まで）" autocomplete="off" /></div>
   <div class="title-menu">
@@ -441,7 +441,7 @@ setTimeout(function(){ if(!window.__bootDone){ var s=document.getElementById("bo
   <div style="line-height:1.75;font-weight:600;font-size:14.5px">
     <p>📱 <b>横画面がおすすめ（縦でも遊べる）</b><br>左のスティックで移動、右側をスワイプするとカメラが回る。右下のボタンで「調べる／釣る／乗る」など。🦘ボタンでジャンプ！向きは端末にそのまま追従するよ。横に固定したい時はタイトルの「📐 画面の向き：横に固定」を選んでね。</p>
     <p>🎣 <b>釣り方（あつ森式・かんたん）</b><br>①水辺で「🎣 ここで釣る」→キャストで飛距離ゲージを止める（失敗なし）。②魚影がウキに近づいて、ツンツン…パクッと沈んだら「あわせる！」（オート合わせONなら自動）。③あとは「連打でリール！」を連打して寄せる。ただし魚が💦暴れている間は連打しても寄らず、糸の負担が溜まって切れてしまう。暴れたら手を止めて待つのがコツ。大物・レア魚ほど暴れが強く、合わせもシビアだよ。</p>
-    <p>📕 <b>図鑑 全109種</b><br>釣り場・時間帯・天気・季節・飛距離・エサで出現が変わる。未捕獲はシルエット＋ヒント付き。</p>
+    <p>📕 <b>図鑑 全111種</b><br>釣り場・時間帯・天気・季節・飛距離・エサで出現が変わる。未捕獲はシルエット＋ヒント付き。</p>
     <p>⛵ <b>船</b><br>港の桟橋から船に乗って3Dの海へ。スティックで操船、ソナーで魚影を探して真上で釣ろう。遠くの深海ポイントでは夜に光る魚も…？</p>
     <p>🚗 <b>車</b><br>大人しいハッチバック。スティックでハンドル、アクセルボタン長押しで走る。道路と駐車スポットを走れるよ。</p>
     <p>🏠 <b>島ライフ</b><br>自宅で寝ると日付が進みセーブ。季節は5日ごとに変わる。食堂のごはんは釣りボーナス付き。島民のお願いを叶えると仲良し度UP。貝殻や流木を拾ったり、ゴミ拾いでお小遣いも。</p>
@@ -810,6 +810,9 @@ const NPCS=[
  {id:"sou",n:"ソウ",ic:"🏞️",col:"#6a8ab8",quest:false,home:[834,1174],lines:["高嶺へようこそ。山登線の終点だよ。","渓流の水は一年中冷たいんだ。","淵の大イワナ、ヌシ・タカネ…見たことある？"],fest:"祭りの日は山菜市が立つよ。"},
  {id:"hinata",n:"ヒナタ",ic:"🍵",col:"#a88a5a",quest:false,home:[856,1172],lines:["高嶺そば、打ちたてだよ。","吊り橋からの眺めが自慢なの。","山の天気は変わりやすいから気をつけて。"],fest:"祭りのそば打ち大会、毎年盛り上がるよ。"},
  {id:"sensei",n:"センセイ",ic:"👩‍🏫",col:"#c96a96",quest:false,home:[36,2],lines:["つり島小学校の先生です。","子どもたちは魚の名前をよく知ってますよ。","放課後の公園、見守り中です。"],fest:"祭りの日は子ども太鼓が出ます。"},
+ /* ===== v14: 岬町 — the new cape town on the 夕日線 ===== */
+ {id:"misakibou",n:"ボウ",ic:"🧢",col:"#3f7fbf",quest:false,home:[834,894],lines:["岬町へようこそ！夕日線の新しい終点だよ。","灯台の明かりは漁船の目印なんだ。","岬の先っちょ、風が強くて気持ちいいよ。"],fest:"祭りの日は灯台もライトアップ！"},
+ {id:"shirasu",n:"シラス",ic:"🐟",col:"#7fb2d9",quest:false,home:[858,908],lines:["今朝のしらすはぷりっぷりよ。","岬の沖は回遊魚の通り道なの。","ヌシ・ミサキ？…港の爺さまがよく話すわ。"],fest:"祭りのしらす丼は行列よ！"},
 ];
 /* where each villager spends [朝, 昼, 夕, 夜] — they stroll between these
    anchors along the streets, so the town feels lived-in all day */
@@ -825,7 +828,7 @@ const NPC_ROUTES={
  sakura:[[-4,44],[0,20],[-8,50],[-160,36]],
  daisuke:[[96,-2],[104,2],[100,12],[86,16]],
  rin:[[36,4],[-2,46],[6,18],[-16,42]],
- koji:[[166,72],[182,84],[48,48],[20,42]],
+ koji:[[166,72],[182,84],[240,140],[20,42]],
  yuki:[[-32,4],[-28,10],[0,26],[-36,20]],
  fumi:[[16,45],[8,32.5],[20,46],[14,44]],
  hayate:[[2,31],[40,31],[-14,14],[60,16]],
@@ -1071,18 +1074,18 @@ const POND={x:-72,z:-6,r:15};
 const RIVER_PTS=[[-14,-84],[-17,-64],[-16,-46],[-11,-24],[-8,0],[-6,22],[-4,44],[-2,66],[0,86]];
 const BRIDGES=[{x:-5.4,z:22,hw:8.5,hd:3.4,y:1.8},{x:-13.4,z:-40,hw:8.5,hd:3.4,y:3.6}];
 const BUILDINGS3=[
- {x:-26,z:30,w:11,d:9,type:"home",n:"マイホーム",ic:"🏠",c:"#e88a6a"},
- {x:26,z:30,w:11,d:9,type:"homeP",n:"ともだちの家",ic:"🏡",c:"#7ab8e8"},
+ {x:-26,z:31.2,w:11,d:9,type:"home",n:"マイホーム",ic:"🏠",c:"#e88a6a"},
+ {x:26,z:31.2,w:11,d:9,type:"homeP",n:"ともだちの家",ic:"🏡",c:"#7ab8e8"},
  {x:-15,z:10,w:10,d:8,type:"tackle",n:"釣具屋",ic:"🎣",c:"#57b7cf"},
  {x:1,z:9,w:10,d:8,type:"fishshop",n:"魚屋",ic:"🐟",c:"#43c465"},
  {x:17,z:10,w:10,d:8,type:"cloth",n:"服屋",ic:"👕",c:"#e8a0bf"},
- {x:30,z:16,w:10,d:8,type:"food",n:"食堂",ic:"🍚",c:"#f0a03f"},
+ {x:30,z:13.5,w:10,d:8,type:"food",n:"食堂",ic:"🍚",c:"#f0a03f"},
  {x:98,z:-2,w:9,d:7,type:"port",n:"港",ic:"⚓",c:"#8a9aad"},
  {x:-36,z:14,w:9,d:8,type:"house2",n:"たなかさん家",ic:"🏠",c:"#f2d38a",plate:"たなか"},
  {x:38,z:6,w:9,d:8,type:"house2",n:"すずきさん家",ic:"🏠",c:"#a8d8a0",plate:"すずき"},
- {x:-14,z:45,w:9,d:8,type:"house2",n:"さとうさん家",ic:"🏠",c:"#f2a8c0",plate:"さとう"},
+ {x:-14,z:46.5,w:9,d:8,type:"house2",n:"さとうさん家",ic:"🏠",c:"#f2a8c0",plate:"さとう"},
  {x:16,z:47,w:9,d:8,type:"house2",n:"やまださん家",ic:"🏠",c:"#a0c8f2",plate:"やまだ"},
- {x:88,z:12,w:9,d:8,type:"house2",n:"うみべさん家",ic:"🏠",c:"#ffd9a0",plate:"うみべ"},
+ {x:88,z:7,w:9,d:8,type:"house2",n:"うみべさん家",ic:"🏠",c:"#ffd9a0",plate:"うみべ"},
  /* shopping street additions */
  {x:-44,z:12,w:9,d:8,type:"food",n:"パン屋",ic:"🥐",c:"#e8b04a"},
  {x:44,z:8,w:9,d:8,type:"cloth",n:"くつ・かばん屋",ic:"👜",c:"#a0b8e8"},
@@ -1092,13 +1095,29 @@ const BUILDINGS3=[
  /* west town (にしまち) residences */
  {x:-150,z:15,w:9,d:8,type:"house2",n:"かわださん家",ic:"🏠",c:"#f2c9a0",plate:"かわだ"},
  {x:-186,z:15,w:9,d:8,type:"house2",n:"もりたさん家",ic:"🏠",c:"#b8d8b0",plate:"もりた"},
- {x:-150,z:45,w:9,d:8,type:"house2",n:"はやしさん家",ic:"🏠",c:"#f2b8b8",plate:"はやし"},
- {x:-186,z:45,w:9,d:8,type:"house2",n:"おおたさん家",ic:"🏠",c:"#b0c8e8",plate:"おおた"},
- {x:-168,z:14,w:9,d:8,type:"house2",n:"にしさん家",ic:"🏠",c:"#e8d8f2",plate:"にし"},
- {x:-168,z:46,w:10,d:8,type:"food",n:"西の食堂",ic:"🍜",c:"#e89a5a"},
+ {x:-150,z:48.6,w:9,d:8,type:"house2",n:"はやしさん家",ic:"🏠",c:"#f2b8b8",plate:"はやし"},
+ {x:-186,z:48.6,w:9,d:8,type:"house2",n:"おおたさん家",ic:"🏠",c:"#b0c8e8",plate:"おおた"},
+ {x:-132,z:48.6,w:9,d:8,type:"house2",n:"にしさん家",ic:"🏠",c:"#e8d8f2",plate:"にし"},
+ {x:-168,z:49.6,w:10,d:8,type:"food",n:"西の食堂",ic:"🍜",c:"#e89a5a"},
+ /* v14 block infill: the lots the old scatter left empty — along the
+    causeway, the north-east district and the farm road — so no street in
+    town runs through bare grass any more */
+ {x:-120,z:36,w:9,d:8,type:"house2",n:"はたさん家",ic:"🏠",c:"#f2d38a",plate:"はた"},
+ {x:-96,z:35,w:9,d:8,type:"house2",n:"くまさん家",ic:"🏠",c:"#a8d8a0",plate:"くま"},
+ {x:-110,z:13,w:9,d:8,type:"house2",n:"そらさん家",ic:"🏠",c:"#a0c8f2",plate:"そら"},
+ {x:128,z:40,w:9,d:8,type:"house2",n:"のうかさん家",ic:"🏠",c:"#ffd9a0",plate:"のうか"},
+ {x:76,z:36,w:9,d:8,type:"house2",n:"みなとさん家",ic:"🏠",c:"#f2c9a0",plate:"みなと"},
+ {x:56,z:-16,w:9,d:8,type:"house2",n:"きたさん家",ic:"🏠",c:"#b8d8b0",plate:"きた"},
+ {x:72,z:-8,w:9,d:8,type:"house2",n:"ひがしさん家",ic:"🏠",c:"#f2a8c0",plate:"ひがし"},
+ /* v14: 南岬 — the new cape suburb at the end of the farm road */
+ {x:232,z:128,w:9,d:8,type:"house2",n:"みなみさん家",ic:"🏠",c:"#a8d8f0",plate:"みなみ"},
+ {x:248,z:124,w:9,d:8,type:"house2",n:"しおみさん家",ic:"🏠",c:"#f2d38a",plate:"しおみ"},
+ {x:262,z:138,w:9,d:8,type:"house2",n:"かいとさん家",ic:"🏠",c:"#a8d8a0",plate:"かいと"},
+ {x:238,z:152,w:9,d:8,type:"house2",n:"なぎさん家",ic:"🏠",c:"#f2c9a0",plate:"なぎ"},
+ {x:258,z:156,w:9,d:8,type:"house2",n:"ゆうがさん家",ic:"🏠",c:"#d8b8e8",plate:"ゆうが"},
 ];
-const PARKINGS=[{x:-30,z:46,n:"自宅前"},{x:100,z:12,n:"港の駐車場"},{x:24,z:56,n:"砂浜の駐車場"},{x:-168,z:31,n:"西町の駐車場"},{x:16,z:-106,n:"北の登山口"}];
-const BENCHES3=[{x:6,z:27},{x:-40,z:56},{x:-11,z:47},{x:2.5,z:50.5}];
+const PARKINGS=[{x:-30,z:46,n:"自宅前"},{x:104,z:16,n:"港の駐車場"},{x:24,z:56,n:"砂浜の駐車場"},{x:-158,z:31,n:"西町の駐車場"},{x:16,z:-106,n:"北の登山口"},{x:250,z:136,n:"南岬の駐車場"}];
+const BENCHES3=[{x:6,z:29.4},{x:-40,z:56},{x:-11,z:47},{x:2.5,z:50.5}];
 const TREES3=[];
 function riverDist(x,z){
  let best=1e9;
@@ -1154,11 +1173,19 @@ function terrainH(x,z){
  const wd=Math.hypot((x+168)/58,(z-30)/40); if(wd<1) h=lerp(1.6,h,Math.pow(wd,1.6));
  /* farmland flatten */
  const fd=Math.hypot((x-178)/52,(z-82)/32); if(fd<1) h=lerp(1.1,h,Math.pow(fd,1.6));
+ /* v14: 南岬 — a new south-east cape district on the home island itself:
+    a neck of land past the paddies with its own little suburb, so the
+    walkable world itself grows (no loading, no teleport) */
+ h+=5.2*Math.exp(-(((x-250)*(x-250))/6400+((z-148)*(z-148))/3600));
+ h+=3.4*Math.exp(-(((x-215)*(x-215))/1225+((z-112)*(z-112))/625));
+ const md=Math.hypot((x-242)/40,(z-140)/26); if(md<1) h=lerp(1.5,h,Math.pow(md,1.6));
  /* trailhead flatten at the foot of the northern range */
  const hd2=Math.hypot((x-16)/17,(z+108)/13); if(hd2<1) h=lerp(1.2,h,Math.pow(hd2,1.6));
  return h;
 }
 function groundY(x,z){
+ const rh=(typeof roadHeight14==="function")?roadHeight14(x,z):null; if(rh!==null)return rh; /* v14: stand on the road structure */
+ const ch=(typeof corridorH==="function")?corridorH(x,z):null; if(ch!==null)return ch; /* v15: causeway land is real land */
  const vg=(typeof v5Ground==="function")?v5Ground(x,z):null; if(vg!==null&&vg!==undefined)return vg;
  if(x>106&&x<143&&Math.abs(z-6)<2.8) return 0.72; /* pier deck */
  for(const b of BRIDGES){ if(Math.abs(x-b.x)<b.hw&&Math.abs(z-b.z)<b.hd) return b.y; }
@@ -1168,6 +1195,7 @@ function waterTypeAt(x,z){
  const vw=(typeof v5Water==="function")?v5Water(x,z):null; if(vw)return vw;
  if(Math.hypot(x-POND.x,z-POND.z)<POND.r+3) return "pond";
  if(riverDist(x,z)<6.5) return "river";
+ if(typeof corridorH==="function"){ const ch=corridorH(x,z); if(ch!==null&&ch>0.25)return null; } /* v15: causeway land is land, not sea */
  if(terrainH(x,z)<-0.05) return "sea";
  return null;
 }
@@ -1414,6 +1442,206 @@ function resolveB(b){
  for(const t of tries){ if(!bOverlap(t[0],t[1],b.w,b.d)&&groundY(t[0],t[1])>0.25){ b.x=t[0]; b.z=t[1]; break; } }
  PLACED_B.push({x:b.x,z:b.z,w:b.w,d:b.d});
 }
+/* ================= v15: shop facades — every shop reads as its trade =================
+   The old storefront was one cream board + a floating label on every shop
+   in the prefecture. v15 gives each trade its own face: a real signboard
+   (canvas-drawn, the shop's name big enough to read from the street), a
+   noren or a striped awning by trade, a glass display case with actual
+   goods inside (fish on ice, nigiri boards, ramen bowls, cakes, rods,
+   fruit crates, plush prizes, aquarium fish), an A-frame menu, nobori
+   flags, crates and lanterns on the forecourt. One kit, two call sites:
+   makeHouse (home island) and v5House (city / resort / hamlets). */
+const TRADES15={
+ tackle:{bg:"#14586b",tx:"#ffffff",sub:"つり具・えさ",noren:null,awn:"#1f7a8c",word:"つり具",menu:null},
+ fish:{bg:"#1f4e79",tx:"#ffffff",sub:"鮮魚・地魚",noren:"#274b73",awn:null,word:"鮮魚",menu:[["地魚の刺身盛り","680"],["あじのたたき","420"],["しらす丼","550"]]},
+ cloth:{bg:"#7a4a6b",tx:"#ffffff",sub:"洋品・ふく",noren:null,awn:"#9a6a8a",word:"洋品",menu:null},
+ food:{bg:"#4e7a3a",tx:"#ffffff",sub:"食料品・日用品",noren:null,awn:"#63914c",word:"食料品",menu:null,crates:true,vending:true},
+ port:{bg:"#2a6b8a",tx:"#ffffff",sub:"みなとみやげ",noren:null,awn:"#3f8fae",word:"みやげ",menu:null,crates:true,vending:true},
+ shokudo:{bg:"#b45f22",tx:"#fff6e8",sub:"定食・丼もの",noren:"#8a4a1a",awn:null,word:"食堂",menu:[["日替わり定食","750"],["カツ丼","700"],["焼き魚定食","800"]]},
+ grocery:{bg:"#4e7a3a",tx:"#ffffff",sub:"食料品・雑貨",noren:null,awn:"#63914c",word:"商店",menu:null,crates:true,vending:true},
+ ramen:{bg:"#a83226",tx:"#fff3d6",sub:"らーめん・餃子",noren:"#7e2318",awn:null,word:"らーめん",menu:[["潮騒らーめん","850"],["味噌らーめん","900"],["餃子(6個)","380"]]},
+ sushi:{bg:"#232c3d",tx:"#f2e8d5",sub:"すし・海鮮丼",noren:"#2c3a55",awn:null,word:"すし",menu:[["上にぎり","1600"],["海鮮丼","1200"],["地魚にぎり","980"]],lantern:true},
+ cafe:{bg:"#6f7d4a",tx:"#ffffff",sub:"コーヒー・ケーキ",noren:null,awn:"#8a9a5b",word:"カフェ",menu:[["しおかぜブレンド","450"],["本日のケーキ","520"],["プリン","380"]],vending:false},
+ izakaya:{bg:"#5d2f23",tx:"#f5d9a8",sub:"地酒・炉端焼き",noren:"#4a241a",awn:null,word:"酒",menu:[["地魚の炉端焼き","780"],["地酒 一合","600"],["だし巻き玉子","480"]],lantern:true},
+ market:{bg:"#2e6e46",tx:"#ffffff",sub:"中央市場・鮮魚",noren:null,awn:"#3f8f5f",word:"市場",menu:null,crates:true,big:true},
+ aquarium:{bg:"#14486b",tx:"#d8f2ff",sub:"水族館",noren:null,awn:null,word:"水族館",menu:null,big:true},
+ arcade:{bg:"#7e1e6e",tx:"#ffe9fb",sub:"ゲーム・プリクラ",noren:null,awn:null,word:"ゲーセン",menu:null,big:true},
+ dept:{bg:"#5a5148",tx:"#f5d98a",sub:"デパート",noren:null,awn:null,word:"デパート",menu:null,big:true},
+ hotel:{bg:"#6b5a2e",tx:"#fff3d0",sub:"ホテル・宿泊",noren:null,awn:null,word:"ホテル",menu:null},
+ lodge:{bg:"#8a5a34",tx:"#fff3d0",sub:"ロッジ・宿泊",noren:null,awn:"#a5713d",word:"ロッジ",menu:null},
+ souvenir:{bg:"#2a6b8a",tx:"#ffffff",sub:"お土産・雑貨",noren:null,awn:"#3f8fae",word:"お土産",menu:null,crates:true,vending:true},
+ beachcafe:{bg:"#c97a2e",tx:"#ffffff",sub:"ビーチカフェ",noren:null,awn:"#e8a04c",word:"カフェ",menu:[["トロピカルジュース","500"],["かき氷","450"],["ビーチサンド","650"]]},
+ station:{bg:"#8a2f26",tx:"#ffffff",sub:"天音鉄道",noren:null,awn:null,word:"駅",menu:null,signOnly:true},
+ shop:{bg:"#77685a",tx:"#ffffff",sub:"",noren:null,awn:"#97826c",word:"お店",menu:null},
+};
+function tradeFor15(b){
+ const n=b.n||"";
+ if(/魚/.test(n))return TRADES15.fish; if(/すし|寿司/.test(n))return TRADES15.sushi;
+ if(/麺|らーめん|ラーメン/.test(n))return TRADES15.ramen; if(/カフェ|かふぇ/.test(n))return TRADES15.cafe;
+ if(/食堂/.test(n))return TRADES15.shokudo; if(/酒場|居酒屋/.test(n))return TRADES15.izakaya;
+ if(/市場/.test(n))return TRADES15.market; if(/水族館/.test(n))return TRADES15.aquarium;
+ if(/デパート/.test(n))return TRADES15.dept; if(/ホテル/.test(n))return TRADES15.hotel;
+ if(/駅/.test(n))return TRADES15.station; if(/商店/.test(n))return TRADES15.grocery;
+ const k=b.v5kind||b.type;
+ if(TRADES15[k])return TRADES15[k];
+ if(/店|屋/.test(n))return TRADES15.shop;
+ return null;
+}
+function signTex15(b,tr){
+ const cv=document.createElement("canvas"); cv.width=1024; cv.height=144;
+ const c=cv.getContext("2d");
+ c.fillStyle=tr.bg; c.fillRect(0,0,1024,144);
+ c.strokeStyle="rgba(255,255,255,.55)"; c.lineWidth=5; c.strokeRect(10,10,1004,124);
+ c.font="88px serif"; c.textAlign="left"; c.textBaseline="middle";
+ c.fillText(b.ic||"🏠",26,78);
+ c.fillStyle=tr.tx; c.font="bold 74px 'Hiragino Sans','Noto Sans JP',sans-serif";
+ c.fillText(b.n,150,76);
+ if(tr.sub){ c.font="bold 34px 'Hiragino Sans','Noto Sans JP',sans-serif"; c.globalAlpha=0.85;
+  c.textAlign="right"; c.fillText(tr.sub,990,112); c.globalAlpha=1; }
+ const t=new THREE.CanvasTexture(cv); t.anisotropy=4; return t;
+}
+function noboriTex15(tr){
+ const cv=document.createElement("canvas"); cv.width=160; cv.height=512;
+ const c=cv.getContext("2d");
+ c.fillStyle=tr.bg; c.fillRect(0,0,160,512);
+ c.fillStyle=tr.tx; c.font="bold 92px 'Hiragino Sans','Noto Sans JP',sans-serif";
+ c.textAlign="center"; c.textBaseline="middle";
+ const w=tr.word||"お店";
+ for(let i=0;i<w.length;i++)c.fillText(w[i],80,86+i*104);
+ const t=new THREE.CanvasTexture(cv); t.anisotropy=4; return t;
+}
+function menuTex15(b,tr){
+ const cv=document.createElement("canvas"); cv.width=300; cv.height=380;
+ const c=cv.getContext("2d");
+ c.fillStyle="#33302c"; c.fillRect(0,0,300,380);
+ c.strokeStyle="#c9b489"; c.lineWidth=6; c.strokeRect(8,8,284,364);
+ c.fillStyle="#f5efdd"; c.textAlign="center";
+ c.font="bold 40px 'Hiragino Sans','Noto Sans JP',sans-serif"; c.fillText("メニュー",150,58);
+ c.font="bold 30px 'Hiragino Sans','Noto Sans JP',sans-serif"; c.textAlign="left";
+ (tr.menu||[]).forEach((m,i)=>{ c.fillText(m[0],26,140+i*66); c.textAlign="right"; c.fillText(m[1],274,140+i*66); c.textAlign="left"; });
+ c.font="26px sans-serif"; c.globalAlpha=0.75; c.textAlign="center"; c.fillText(b.n,150,352);
+ const t=new THREE.CanvasTexture(cv); t.anisotropy=4; return t;
+}
+function caseGoods15(g,kind,cx,baseY,cz,W){
+ const shelfY=[baseY+0.52,baseY+1.02], put=(mesh,x,y,z)=>{ mesh.position.set(cx+x,y,cz+z); g.add(mesh); };
+ const bx=(w,h,d,col)=>new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(col));
+ const cyl=(r1,r2,h,col)=>new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,10),mat(col));
+ const sph=(r,col)=>new THREE.Mesh(new THREE.SphereGeometry(r,10,8),mat(col));
+ if(kind==="fish"||kind==="market"){
+  put(bx(W-0.5,0.16,D15_CASE_D-0.18,"#eef4f6"),0,baseY+0.1,0);
+  for(let i=0;i<5;i++){ const f=bx(0.55,0.09,0.17,i%2?"#8fb4c7":"#c3d5dd"); f.rotation.y=(hash2(i*3.1,cx)-0.5)*0.9; put(f,-W/2+0.55+i*(W-1.1)/4,baseY+0.23,0); }
+  shelfY.forEach(y=>{ for(let i=0;i<4;i++)put(cyl(0.07,0.07,0.17,["#c9573f","#3f7ac9","#57a05a","#d8a03a"][i]),-W/2+0.5+i*(W-1)/3,y+0.09,0); });
+ } else if(kind==="sushi"){
+  put(bx(W-0.4,0.05,D15_CASE_D-0.16,"#4a3626"),0,shelfY[0],0);
+  for(let i=0;i<6;i++){ put(bx(0.17,0.06,0.11,"#f5f2ea"),-W/2+0.5+i*(W-1)/5,shelfY[0]+0.06,0);
+   put(bx(0.17,0.05,0.11,["#d84a3a","#e88a4a","#e8e3d5"][i%3]),-W/2+0.5+i*(W-1)/5,shelfY[0]+0.11,0); }
+  put(cyl(0.3,0.24,0.34,"#8a6a48"),-W/4,baseY+0.17,0); put(cyl(0.2,0.16,0.2,"#a8896a"),W/4,baseY+0.1,0);
+ } else if(kind==="ramen"){
+  shelfY.forEach(y=>{ for(let i=0;i<3;i++){ put(cyl(0.16,0.11,0.1,"#f5f2ea"),-W/3+i*W/3,y+0.06,0); put(cyl(0.13,0.13,0.03,"#e07840"),-W/3+i*W/3,y+0.12,0); } });
+  put(cyl(0.14,0.1,0.09,"#d84a3a"),0,baseY+0.05,0);
+ } else if(kind==="cafe"||kind==="beachcafe"){
+  shelfY.forEach((y,s)=>{ for(let i=0;i<4;i++)put(cyl(0.06,0.05,0.1,["#e8a0bf","#a8c8e8","#f2e3b3","#b8d8a8"][(i+s)%4]),-W/2+0.5+i*(W-1)/3,y+0.06,0); });
+  for(let i=0;i<3;i++)put(bx(0.3,0.14,0.22,["#c97a4a","#e8d8f0","#f5c86a"][i]),-W/3+i*W/3,baseY+0.08,0);
+ } else if(kind==="tackle"){
+  for(let i=0;i<3;i++){ const r=cyl(0.018,0.018,1.35,"#5a4632"); r.rotation.z=0.22; r.position.set(cx-W/3+i*W/3,baseY+0.72,cz); g.add(r); }
+  shelfY.forEach(y=>{ for(let i=0;i<4;i++)put(bx(0.16,0.1,0.1,["#e0564a","#f2c14e","#57b7cf","#7ac74f"][i]),-W/2+0.5+i*(W-1)/3,y+0.06,0); });
+ } else if(kind==="food"||kind==="grocery"||kind==="port"||kind==="souvenir"){
+  shelfY.forEach(y=>{ for(let i=0;i<4;i++)put(cyl(0.07,0.07,0.18,["#c9573f","#e8a03a","#57a05a","#7a9ac9"][i]),-W/2+0.5+i*(W-1)/3,y+0.1,0); });
+  for(let i=0;i<5;i++)put(sph(0.1,["#e88a3a","#a8c256","#d84a3a","#f2c14e","#e8a0bf"][i]),-W/3+ (i%3)*0.24,baseY+0.1+(i>2?0.16:0),0);
+ } else if(kind==="cloth"){
+  for(let i=0;i<3;i++){ put(cyl(0.03,0.03,0.8,"#8f979d"),-W/3+i*W/3,baseY+0.4,0);
+   put(bx(0.36,0.52,0.2,["#3a4a68","#e8734a","#d84fd0"][i]),-W/3+i*W/3,baseY+0.85,0); }
+  shelfY.forEach(y=>{ put(bx(0.4,0.12,0.26,"#a8c8e8"),-W/4,y+0.07,0); put(bx(0.4,0.12,0.26,"#e8b8c8"),W/4,y+0.07,0); });
+ } else if(kind==="aquarium"){
+  put(bx(W-0.2,1.5,D15_CASE_D-0.1,"#14486b"),0,baseY+0.78,-0.02);
+  for(let i=0;i<6;i++){ const f=bx(0.42,0.13,0.08,["#f28c3a","#57b7cf","#f2e14e","#e88aa0","#7ac74f","#c3d5dd"][i]);
+   f.position.set(cx-W/2+0.5+ (i%3)*(W-1)/2, baseY+0.4+ (i%2)*0.55+ Math.floor(i/3)*0.3, cz+0.05); g.add(f); }
+ } else if(kind==="arcade"){
+  shelfY.forEach(y=>{ for(let i=0;i<4;i++)put(sph(0.11,["#ff5fd0","#57b7cf","#f2c14e","#7ac74f"][i]),-W/2+0.5+i*(W-1)/3,y+0.11,0); });
+  for(let i=0;i<3;i++)put(bx(0.3,0.24,0.24,["#e0564a","#43d68a","#a06ad8"][i]),-W/3+i*W/3,baseY+0.13,0);
+ } else {
+  shelfY.forEach(y=>{ for(let i=0;i<3;i++)put(bx(0.24,0.16,0.18,["#c9a86a","#a8b8c8","#d8b8a0"][i]),-W/3+i*W/3,y+0.09,0); });
+ }
+}
+const D15_CASE_D=0.55;
+function displayCase15(g,kind,cx,wallZ,W){
+ const H=1.62, baseY=0.1, cz=wallZ+D15_CASE_D/2-0.04, dark="#3d3a36";
+ const bx=(w,h,d,col,x,y,z)=>box(w,h,d,col,x,y,z,g,false);
+ bx(W,0.14,D15_CASE_D,dark,cx,baseY+0.07,cz);
+ bx(W,H,0.07,"#f3ead8",cx,baseY+H/2,cz-D15_CASE_D/2+0.035);
+ bx(0.07,H,D15_CASE_D,dark,cx-W/2+0.035,baseY+H/2,cz); bx(0.07,H,D15_CASE_D,dark,cx+W/2-0.035,baseY+H/2,cz);
+ bx(W,0.08,D15_CASE_D,dark,cx,baseY+H+0.04,cz);
+ bx(W-0.16,0.05,D15_CASE_D-0.16,"#8a6a48",cx,baseY+0.52,cz); bx(W-0.16,0.05,D15_CASE_D-0.16,"#8a6a48",cx,baseY+1.02,cz);
+ caseGoods15(g,kind,cx,baseY,cz,W);
+ const glass=new THREE.Mesh(new THREE.PlaneGeometry(W-0.08,H-0.04),
+  new THREE.MeshPhongMaterial({color:0xaecfdE,transparent:true,opacity:0.26,shininess:160,specular:0xeaf6ff}));
+ glass.position.set(cx,baseY+H/2,cz+D15_CASE_D/2+0.012); g.add(glass);
+}
+function shopFacade15(g,b){
+ const tr=tradeFor15(b); if(!tr)return false;
+ const kind=b.v5kind||b.type, W=b.w, D=b.d, wallZ=D/2;
+ /* fascia stripe + the real signboard (replaces the cream board) */
+ box(W*0.94,0.24,0.1,tr.bg,0,3.98,wallZ+0.06,g,false);
+ const sbW=Math.min(W*0.92,10.5);
+ const backing=box(sbW,1.06,0.14,tr.bg,0,3.32,wallZ+0.3,g,false); backing.castShadow=false;
+ const sp=new THREE.Mesh(new THREE.PlaneGeometry(sbW-0.1,1.0),new THREE.MeshLambertMaterial({map:signTex15(b,tr)}));
+ sp.position.set(0,3.32,wallZ+0.38); g.add(sp);
+ if(tr.signOnly)return true;
+ /* entrance dressing: noren trades get a bar + cloth panels and a wooden
+    door tone; awning trades get a striped valance under the awning */
+ if(tr.noren){
+  const bar=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.05,2.0,8),mat("#6b4a2e"));
+  bar.rotation.z=Math.PI/2; bar.position.set(0,2.44,wallZ+0.34); g.add(bar);
+  for(let i=0;i<4;i++)box(0.44,1.02,0.05,tr.noren,-0.69+i*0.46,1.9,wallZ+0.34,g,false);
+ } else if(tr.awn){
+  const v=box(W*0.82,0.5,0.05,tr.awn,0,2.42,wallZ+1.02,g,false); v.rotation.x=0.1;
+ }
+ if(tr.lantern){
+  const rod=box(0.05,0.05,0.7,"#4a3626",0.95,2.62,wallZ+0.3,g,false);
+  const lan=new THREE.Mesh(new THREE.CylinderGeometry(0.17,0.17,0.44,10),
+   new THREE.MeshLambertMaterial({color:0xd84a3a,emissive:0x8a1408}));
+  lan.position.set(0.95,2.32,wallZ+0.6); g.add(lan);
+  box(0.2,0.05,0.2,"#33302c",0.95,2.57,wallZ+0.6,g,false);
+ }
+ /* show window: a glass display case with the trade's goods inside */
+ const caseKind=["fish","market","sushi","ramen","cafe","beachcafe","tackle","food","grocery","port","souvenir","cloth","aquarium","arcade"].indexOf(kind)>=0?kind:"dept";
+ if(kind!=="hotel"&&kind!=="lodge"&&kind!=="izakaya")displayCase15(g,caseKind,-W/4,wallZ,Math.min(3.4,W*0.44));
+ if(tr.big)displayCase15(g,caseKind,W/4,wallZ,Math.min(3.4,W*0.44));
+ if(kind==="izakaya"){ const glow=box(3.2,1.35,0.06,"#e8a04c",-W/4,1.05,wallZ+0.09,g,false);
+  glow.material=new THREE.MeshLambertMaterial({color:0xe8a04c,emissive:0x7a4410}); }
+ /* hotel entrance canopy */
+ if(kind==="hotel"||kind==="lodge"){ const cn=box(3.4,0.12,1.5,tr.bg,0,2.62,wallZ+0.75,g); cn.rotation.x=0.1; }
+ /* forecourt props: nobori, A-frame menu, crates, a vending machine,
+    planters — small boxes built inline (no world-space colliders) */
+ const fc=(mesh,x,z,ry)=>{ mesh.position.x+=x; mesh.position.z+=z; if(ry)mesh.rotation.y=ry; };
+ { const pole=new THREE.Mesh(new THREE.CylinderGeometry(0.035,0.035,2.7,8),mat("#8f979d"));
+   pole.position.set(W/2-0.45,1.35,wallZ+2.15); g.add(pole);
+   const flag=new THREE.Mesh(new THREE.PlaneGeometry(0.58,1.85),new THREE.MeshLambertMaterial({map:noboriTex15(tr),side:THREE.DoubleSide}));
+   flag.position.set(W/2-0.45+0.3,1.75,wallZ+2.15); g.add(flag); }
+ if(tr.menu){
+  const bd=new THREE.Group(); bd.position.set(-W/2+1.15,0,wallZ+1.95); bd.rotation.y=0.35; g.add(bd);
+  const p1=new THREE.Mesh(new THREE.PlaneGeometry(0.85,1.05),new THREE.MeshLambertMaterial({map:menuTex15(b,tr),side:THREE.DoubleSide}));
+  p1.position.set(0,0.55,0.12); p1.rotation.x=-0.28; bd.add(p1);
+  const p2=new THREE.Mesh(new THREE.PlaneGeometry(0.85,1.05),new THREE.MeshLambertMaterial({color:0x33302c,side:THREE.DoubleSide}));
+  p2.position.set(0,0.55,-0.12); p2.rotation.x=0.28; bd.add(p2);
+ }
+ if(tr.crates){
+  box(0.62,0.34,0.46,"#a8896a",W/2-1.25,0.26,wallZ+1.55,g,false);
+  box(0.62,0.34,0.46,"#97a86a",W/2-1.25,0.6,wallZ+1.55,g,false);
+  for(let i=0;i<3;i++){ const s=new THREE.Mesh(new THREE.SphereGeometry(0.1,10,8),mat(["#e88a3a","#a8c256","#d84a3a"][i]));
+   s.position.set(W/2-1.45+i*0.2,0.83,wallZ+1.55); g.add(s); }
+ }
+ if(tr.vending){
+  box(0.85,1.6,0.6,"#c23b2e",-W/2+0.8,0.89,wallZ+0.75,g,false);
+  box(0.6,0.85,0.04,"#bcd8e2",-W/2+0.8,1.15,wallZ+1.06,g,false);
+  box(0.6,0.2,0.04,"#f5f2ea",-W/2+0.8,0.5,wallZ+1.06,g,false);
+ }
+ { box(0.66,0.36,0.36,"#6b4a2e",-1.15,0.27,wallZ+0.85,g,false);
+   const bush=new THREE.Mesh(new THREE.SphereGeometry(0.3,10,8),mat("#4d7a3f")); bush.position.set(-1.15,0.62,wallZ+0.85); g.add(bush);
+   box(0.66,0.36,0.36,"#6b4a2e",1.15,0.27,wallZ+0.85,g,false);
+   const bush2=bush.clone(); bush2.position.x=1.15; g.add(bush2); }
+ return true;
+}
 function makeHouse(b){
  resolveB(b);
  const g=new THREE.Group();
@@ -1451,6 +1679,9 @@ function makeHouse(b){
   box(3.4,1.5,0.14,"#8fa9b5",-b.w/4,1.05,b.d/2+0.06,g,false);
   box(3.56,0.14,0.1,"#efece4",-b.w/4,1.86,b.d/2+0.07,g,false);
   const awn=box(b.w*0.82,0.07,1.15,b.c,0,2.78,b.d/2+0.55,g); awn.rotation.x=0.32;
+  /* v14: a paved forecourt in front of every shop, so the frontage meets
+     the sidewalk instead of trailing off into grass */
+  const fc=box(b.w+1.6,0.07,3.0,"#c6c1b4",0,0.05,b.d/2+1.5,g,false); fc.receiveShadow=true;
  }
  /* house plot: gravel forecourt, hedge, parking pad and an AC unit give each home its own 敷地 */
  if(b.type==="house2"||b.type==="home"||b.type==="homeP"){
@@ -1483,11 +1714,12 @@ function makeHouse(b){
  CAM_BLOCKERS.push({g:g,hw:b.w/2,hd:b.d/2,hgt:b.flat?4.9:5.6});
  addPorchLight(g,b.d/2);
  const hasSign=isShop||b.type==="office"||b.type==="school"||b.type==="v5";
- if(hasSign){
-  /* signboard with the building name; noren curtain only over shop doors */
+ if(isShop){
+  shopFacade15(g,b); /* v15: the trade facade IS the sign now (board, noren/awning, display case, props) */
+ } else if(hasSign){
+  /* signboard with the building name */
   box(b.w*0.7,0.95,0.18,"#fff6e8",0,3.35,b.d/2+0.35,g);
   const sl=makeLabel(b.ic+" "+b.n,{h:0.72,bg:null,color:"#5a4632"}); sl.position.set(0,3.35,b.d/2+0.5); g.add(sl);
-  if(isShop) for(let i=-1;i<=1;i++) box(0.52,0.95,0.07,b.c,i*0.56,1.95,b.d/2+0.32,g,false);
  } else {
   /* house name plate by the door */
   const plateTxt=b.type==="home"?(S.playerName||"つりびと"):b.type==="homeP"?"ともだち":(b.plate||"");
@@ -1516,13 +1748,284 @@ function makeRibbon(points,width,color,y,opacity,yOff){
  geo.setAttribute("uv",new THREE.Float32BufferAttribute(uvA,2));
  geo.setIndex(idx); geo.computeVertexNormals();
  let rmat;
- if(color===0x878d94||color===0x9aa0a5) rmat=new THREE.MeshLambertMaterial({map:asphaltTex(),color:"#d7dade"}); /* v13: deepened so the asphalt reads as a surface against the grass */
+ if(color===0x878d94||color===0x9aa0a5) rmat=new THREE.MeshLambertMaterial({map:asphaltTex(),color:"#d7dade",polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}); /* v13: deepened so the asphalt reads as a surface against the grass; v14: offset so the flush town track slab never z-fights the carriageway */
  else if(color===0xc9b489) rmat=new THREE.MeshLambertMaterial({map:dirtTex()});
  else if(color===0x8f887a){ const gt=grainTex().clone(); gt.needsUpdate=true; gt.repeat.set(1,3); rmat=new THREE.MeshLambertMaterial({color:color,map:gt}); } /* rail ballast: pale gravel, reads as a track bed day and night */
  else if(color===0xd2d6d9){ const gt=grainTex().clone(); gt.needsUpdate=true; gt.repeat.set(1,6); rmat=new THREE.MeshLambertMaterial({color:color,map:gt}); }
  else rmat=new THREE.MeshLambertMaterial({color:color,transparent:opacity!==undefined,opacity:opacity===undefined?1:opacity});
  const m=new THREE.Mesh(geo,rmat);
  m.receiveShadow=true; scene.add(m); return m;
+}
+/* ================= v14: roads are STRUCTURES, not pictures =================
+   v13 drew a street as three unrelated flat things — a carriageway ribbon, a
+   sidewalk ribbon, and a scatter of white boxes for dashes / crosswalks /
+   edge lines — each sampling the terrain on its own. On any slope or bend
+   they disagreed by centimetres, so the markings floated above the asphalt
+   or sank into it, and the "sidewalk" was paint at road height, not a place
+   a pedestrian could stand. v14 builds each street ONCE, from a single
+   sampled centreline, as one cross-section mesh:
+     skirt (grounds the structure into the terrain) / paved sidewalk,
+     genuinely raised 14cm / vertical kerb face / carriageway whose canvas
+     texture has the centre dashes and edge lines BAKED IN (there are no
+     separate marking meshes left to float) / kerb / sidewalk / skirt.
+   Where another road crosses, the sidewalks collapse into a flat apron and
+   a baked intersection patch (zebras + stop lines in its texture) paves the
+   junction. groundY() reports carriageway / sidewalk heights inside road
+   corridors, so feet, NPCs and wheels stand ON the structure. */
+let _roadMarkTex=null,_roadPlainTex=null,_pave14Tex=null;
+function roadSurfaceTex14(dash){
+ if(dash&&_roadMarkTex)return _roadMarkTex;
+ if(!dash&&_roadPlainTex)return _roadPlainTex;
+ const t=_ctex(256,512,(g,w,h)=>{
+  g.fillStyle="#757b81"; g.fillRect(0,0,w,h);
+  for(let i=0;i<5200;i++){ const v=irnd(96,168); g.fillStyle="rgba("+v+","+v+","+irnd(100,172)+",.5)"; g.fillRect(irnd(0,255),irnd(0,511),irnd(1,3),irnd(1,3)); }
+  for(let i=0;i<7;i++){ g.fillStyle="rgba(52,56,60,.16)"; g.fillRect(irnd(14,220),irnd(0,470),irnd(8,30),irnd(14,44)); } /* tar scars */
+  g.fillStyle="rgba(240,242,238,.92)"; g.fillRect(5,0,5,512); g.fillRect(246,0,5,512); /* edge lines, baked in */
+  if(dash){ g.fillRect(124,30,8,148); g.fillRect(124,286,8,148); } /* centre dashes, baked in (~3.5u dash per 12u tile) */
+ });
+ if(dash)_roadMarkTex=t; else _roadPlainTex=t;
+ return t;
+}
+function paveTex14(){ if(_pave14Tex)return _pave14Tex;
+ _pave14Tex=_ctex(128,128,(g,w,h)=>{
+  g.fillStyle="#c6c1b2"; g.fillRect(0,0,w,h);
+  for(let i=0;i<1500;i++){ const v=irnd(160,214); g.fillStyle="rgba("+v+","+(v-4)+","+(v-22)+",.55)"; g.fillRect(irnd(0,127),irnd(0,127),irnd(1,3),irnd(1,2)); }
+  g.fillStyle="rgba(255,255,255,.10)"; g.fillRect(0,0,64,64); g.fillRect(64,64,64,64);
+  g.fillStyle="rgba(88,84,74,.8)"; g.fillRect(0,0,128,2); g.fillRect(0,0,2,128); g.fillRect(0,63,128,2); g.fillRect(63,0,2,128);
+ });
+ return _pave14Tex; }
+function distToPolyline14(x,z,pts){ let best=1e9;
+ for(let i=0;i<pts.length-1;i++){ const s=segInfo(x,z,pts[i][0],pts[i][1],pts[i+1][0],pts[i+1][1]); if(s.d<best)best=s.d; }
+ return best; }
+function buildRoad14(points,w,opts){
+ opts=opts||{};
+ const parent=opts.parent||scene, hFn=opts.hFn||terrainH;
+ const flat=(opts.baseY!==undefined&&opts.baseY!==null), baseY=flat?opts.baseY:0;
+ const sw=(opts.sw===undefined?1.9:opts.sw), curbH=(opts.curbH===undefined?0.14:opts.curbH);
+ const swMinus=opts.swMinus!==false, swPlus=opts.swPlus!==false, cross=opts.cross||[];
+ const half=w/2;
+ const curve=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(p[0],0,p[1])));
+ const totalLen=curve.getLength(), seg=Math.max(16,Math.round(totalLen/1.5));
+ const S=[];
+ for(let i=0;i<=seg;i++){ const t=i/seg, p=curve.getPoint(t), tan=curve.getTangent(t);
+  let nx=-tan.z, nz=tan.x; const L=Math.hypot(nx,nz)||1; nx/=L; nz/=L;
+  S.push({x:p.x,z:p.z,nx:nx,nz:nz,ry:flat?baseY:hFn(p.x,p.z)+0.07,len:totalLen*t,flat2:false}); }
+ /* grading: a real road is levelled, it does not follow every bump */
+ const passes=opts.smooth===undefined?3:opts.smooth;
+ for(let k=0;k<passes;k++){ const prev=S.map(s=>s.ry);
+  for(let i=0;i<S.length;i++){ let sum=0,cnt=0; for(let j=-2;j<=2;j++){ if(S[i+j]){ sum+=prev[i+j]; cnt++; } } S[i].ry=sum/cnt; } }
+ for(const s of S){ for(const c of cross){ if(distToPolyline14(s.x,s.z,c.pts)<c.rad+0.3){ s.flat2=true; break; } } }
+ function prof(s){
+  const gyAt=o=>flat?baseY-0.34:hFn(s.x+s.nx*o,s.z+s.nz*o)-0.12;
+  const top=s.ry+curbH, P=[];
+  if(s.flat2){ P.push([-(half+sw+0.4),s.ry],[-(half+sw),s.ry],[-half,s.ry],[-half,s.ry]); }
+  else if(swMinus){ P.push([-(half+sw+0.4),gyAt(-(half+sw+0.4))],[-(half+sw),top],[-half,top],[-half,s.ry]); }
+  else { P.push([-(half+0.4),gyAt(-(half+0.4))],[-half,s.ry],[-half,s.ry],[-half,s.ry]); }
+  P.push([0,s.ry]);
+  if(s.flat2){ P.push([half,s.ry],[half,s.ry],[half+sw,s.ry],[half+sw+0.4,s.ry]); }
+  else if(swPlus){ P.push([half,s.ry],[half,top],[half+sw,top],[half+sw+0.4,gyAt(half+sw+0.4)]); }
+  else { P.push([half,s.ry],[half,s.ry],[half,s.ry],[half+0.4,gyAt(half+0.4)]); }
+  return P;
+ }
+ function chunk(cols,uvMode){
+  const pos=[],uv=[],idx=[];
+  S.forEach((s,i)=>{ const P=prof(s);
+   cols.forEach((ci,k)=>{ const pr=P[ci]; pos.push(s.x+s.nx*pr[0],pr[1],s.z+s.nz*pr[0]);
+    if(uvMode==="road")uv.push(ci===3?0:ci===4?0.5:1,s.len/12);
+    else if(uvMode==="pave")uv.push(k/(cols.length-1),s.len/1.6); });
+   if(i<S.length-1){ const a=i*cols.length;
+    for(let k=0;k<cols.length-1;k++){ idx.push(a+k,a+k+1,a+k+cols.length, a+k+1,a+k+cols.length+1,a+k+cols.length); } } });
+  return {pos:pos,uv:uvMode?uv:null,idx:idx};
+ }
+ function meshFrom(chunks,material){
+  const pos=[],uv=[],idx=[]; let off=0; const hasUv=!!chunks[0].uv;
+  for(const c of chunks){ for(const v of c.pos)pos.push(v); if(hasUv)for(const v of c.uv)uv.push(v);
+   for(const ix of c.idx)idx.push(ix+off); off+=c.pos.length/3; }
+  const g=new THREE.BufferGeometry();
+  g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));
+  if(hasUv)g.setAttribute("uv",new THREE.Float32BufferAttribute(uv,2));
+  g.setIndex(idx); g.computeVertexNormals();
+  const m=new THREE.Mesh(g,material); m.receiveShadow=true; parent.add(m); return m;
+ }
+ const roadMat=new THREE.MeshLambertMaterial({map:roadSurfaceTex14(opts.dash!==false),polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1,side:THREE.DoubleSide});
+ const paveMat=new THREE.MeshLambertMaterial({map:paveTex14(),side:THREE.DoubleSide});
+ const concMat=new THREE.MeshLambertMaterial({color:"#a4a9ac",side:THREE.DoubleSide});
+ meshFrom([chunk([3,4,5],"road")],roadMat);
+ const paveChunks=[]; if(swMinus)paveChunks.push(chunk([1,2],"pave")); if(swPlus)paveChunks.push(chunk([6,7],"pave"));
+ if(paveChunks.length)meshFrom(paveChunks,paveMat);
+ meshFrom([chunk([0,1],null),chunk([2,3],null),chunk([5,6],null),chunk([7,8],null)],concMat);
+}
+function crossPatchTex14(kind,o){
+ return _ctex(512,512,(g,w,h)=>{
+  g.fillStyle="#757b81"; g.fillRect(0,0,w,h);
+  for(let i=0;i<9000;i++){ const v=irnd(96,168); g.fillStyle="rgba("+v+","+v+","+irnd(100,172)+",.5)"; g.fillRect(irnd(0,511),irnd(0,511),irnd(1,3),irnd(1,3)); }
+  g.fillStyle="rgba(242,244,240,.94)";
+  /* zebra band crossing the U-road: stripes run parallel to U (traffic),
+     stacked along V, spanning spanFrac of V; centred at u=cx */
+  const bandU=(cx,spanFrac)=>{ const bw=0.13, x0=(cx-bw/2)*512, x1=(cx+bw/2)*512, y0=(0.5-spanFrac/2)*512, y1=(0.5+spanFrac/2)*512;
+   for(let y=y0+4;y<y1-8;y+=26)g.fillRect(x0+5,y,x1-x0-10,13); };
+  /* zebra band crossing the V-road: stripes parallel to V, centred at v=cy */
+  const bandV=(cy,spanFrac)=>{ const bw=0.13, y0=(cy-bw/2)*512, y1=(cy+bw/2)*512, x0=(0.5-spanFrac/2)*512, x1=(0.5+spanFrac/2)*512;
+   for(let x=x0+4;x<x1-8;x+=26)g.fillRect(x,y0+5,13,y1-y0-10); };
+  const stopU=cx=>{ const y0=(0.5-o.fracV/2)*512; g.fillRect(cx*512-4,y0,8,o.fracV*512); };
+  const stopV=cy=>{ const x0=(0.5-o.fracU/2)*512; g.fillRect(x0,cy*512-4,o.fracU*512,8); };
+  if(kind==="walk"){ bandU(0.5,o.fracV); stopU(0.29); stopU(0.71); }
+  else {
+   bandU(0.5-o.bandOffU,o.fracV); bandU(0.5+o.bandOffU,o.fracV);
+   bandV(0.5-o.bandOffV,o.fracU); bandV(0.5+o.bandOffV,o.fracU);
+   stopU(0.5-o.bandOffU-0.115); stopU(0.5+o.bandOffU+0.115);
+   stopV(0.5-o.bandOffV-0.115); stopV(0.5+o.bandOffV+0.115);
+  }
+ });
+}
+function buildCrossPatch14(cx,cz,dirU,sizeU,sizeV,opts){
+ opts=opts||{};
+ const parent=opts.parent||scene, hFn=opts.hFn||terrainH;
+ const flat=(opts.baseY!==undefined&&opts.baseY!==null), lift=flat?0.015:(opts.lift||0.095);
+ const dV=[-dirU[1],dirU[0]];
+ const N=6, pos=[],uv=[],idx=[];
+ for(let iu=0;iu<=N;iu++)for(let iv=0;iv<=N;iv++){
+  const a=(iu/N-0.5)*sizeU, b=(iv/N-0.5)*sizeV;
+  const x=cx+dirU[0]*a+dV[0]*b, z=cz+dirU[1]*a+dV[1]*b;
+  pos.push(x, flat?opts.baseY+lift:hFn(x,z)+lift, z); uv.push(iu/N,iv/N);
+  if(iu<N&&iv<N){ const q=iu*(N+1)+iv; idx.push(q,q+1,q+N+1, q+1,q+N+2,q+N+1); } }
+ const g=new THREE.BufferGeometry();
+ g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));
+ g.setAttribute("uv",new THREE.Float32BufferAttribute(uv,2));
+ g.setIndex(idx); g.computeVertexNormals();
+ const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({map:crossPatchTex14(opts.kind||"cross",opts),polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2,side:THREE.DoubleSide}));
+ m.receiveShadow=true; parent.add(m); return m;
+}
+function roadHeight14(x,z){
+ /* feet stand ON the road structure inside a corridor: carriageway height
+    on the asphalt band, sidewalk height on the raised kerb band. City
+    avenues are flat; main-island streets follow the graded terrain. The
+    main street's south band is the embedded rail track, so it reports the
+    track slab height instead of a sidewalk. */
+ for(const r of ROADS){
+  let best=null;
+  for(let i=0;i<r.pts.length-1;i++){ const s=segInfo(x,z,r.pts[i][0],r.pts[i][1],r.pts[i+1][0],r.pts[i+1][1]); if(!best||s.d<best.d)best=s; }
+  if(!best)continue;
+  if(r.deck!==undefined){ if(best.d<r.w/2)return r.deck; if(best.d<r.w/2+1.95)return r.deck+0.14; continue; }
+  const city=r.pts[0][1]<-300;
+  if(city){ if(best.d<r.w/2)return 1.34; if(best.d<r.w/2+1.95)return 1.48; continue; }
+  const base=r.cor?corridorBase14(x,z):terrainH(x,z);
+  if(best.d<r.w/2) return base+0.07;
+  if(best.d<r.w/2+1.95){
+   if(r.flatS){ const sd=(x-best.cx)*best.tz-(z-best.cz)*best.tx; if(sd>0)return base+0.10; }
+   return base+0.21;
+  }
+ }
+ return null;
+}
+function corridorBase14(x,z){ const c=(typeof corridorH==="function")?corridorH(x,z):null; return c===null?terrainH(x,z):c; }
+/* ================= v15: the land network — every town reachable on foot =================
+   Until now the prefecture's towns were islands in every sense: the only
+   way between them was a train window or a ferry deck. v15 lays a real
+   road network over the sea: a south trunk causeway from the home island
+   to a coastal highway running in front of every z=900 village, a
+   mountain pass road climbing from 岬町 to 高嶺， and an east trunk to
+   麗転 whose long middle reach is a genuine bridge — deck, girders,
+   piers, guardrails — over open water. The distances stay prefectural
+   (the city is ~1,300 units of causeway and bridge away), so the trains
+   keep their meaning; the roads are for the journey, not a shortcut.
+   A corridor is a land strip (profile height, grass shoulders falling
+   to the sea) generated from the same centreline as its road, and
+   groundY/waterTypeAt know about it, so the strip is real land:
+   you can walk it, drive it, and fish from its shore. */
+const TRUNK_S=[[30,84],[120,240],[230,470],[320,700],[368,838]];
+const HIGHWAY=[[-908,866],[-700,866],[-480,866],[-260,866],[-40,866],[180,866],[400,866],[620,866],[852,866]];
+const PASSRD=[[840,884],[840,985],[840,1085],[840,1140]];
+const TRUNK_E1=[[128,-16],[300,-90],[430,-142]];
+const TRUNK_E2=[[1202,-428],[1300,-462],[1368,-488]];
+const BRIDGE_E=[[430,-142],[700,-255],[980,-368],[1202,-428]];
+const CORRIDORS=[{pts:TRUNK_S,h:1.35},{pts:HIGHWAY,h:1.35},{pts:PASSRD,h:1.3,hump:5.2},{pts:TRUNK_E1,h:1.35},{pts:TRUNK_E2,h:1.35}];
+function corridorProfile(x,z){
+ let best=null;
+ for(const c of CORRIDORS){
+  if(!c.lens){ c.lens=[0]; let t=0; for(let i=1;i<c.pts.length;i++){ t+=Math.hypot(c.pts[i][0]-c.pts[i-1][0],c.pts[i][1]-c.pts[i-1][1]); c.lens.push(t); } c.total=t; }
+  for(let i=0;i<c.pts.length-1;i++){ const s=segInfo(x,z,c.pts[i][0],c.pts[i][1],c.pts[i+1][0],c.pts[i+1][1]);
+   if(!best||s.d<best.d){ const segLen=c.lens[i+1]-c.lens[i]||1;
+    const tt=((x-c.pts[i][0])*(c.pts[i+1][0]-c.pts[i][0])+(z-c.pts[i][1])*(c.pts[i+1][1]-c.pts[i][1]))/(segLen*segLen);
+    best={d:s.d,c:c,t:(c.lens[i]+segLen*clamp(tt,0,1))/c.total}; } }
+ }
+ if(!best||best.d>30)return null;
+ const hc=best.c.h+(best.c.hump?best.c.hump*Math.pow(Math.sin(Math.PI*clamp(best.t,0,1)),2):0);
+ if(best.d<=13)return hc;
+ const k=(best.d-13)/17; return hc+(-2.6-hc)*(k*k*(3-2*k));
+}
+function corridorH(x,z){
+ const p=corridorProfile(x,z); if(p===null)return null;
+ let g=(typeof v5Ground==="function")?v5Ground(x,z):null;
+ if(g===null||g===undefined)g=terrainH(x,z);
+ return Math.max(p,g);
+}
+function buildCorridorStrip(pts){
+ const offs=[-17,-13.5,-10,-4,0,4,10,13.5,17], S=[];
+ for(let i=0;i<pts.length-1;i++){ const a=pts[i],b=pts[i+1],L=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.round(L/7));
+  for(let j=(i?1:0);j<=n;j++){ const t=j/n;
+   let dx=b[0]-a[0],dz=b[1]-a[1]; const m=Math.hypot(dx,dz)||1;
+   S.push({x:a[0]+dx*t,z:a[1]+dz*t,nx:-dz/m,nz:dx/m}); } }
+ const pos=[],col=[],uv=[],idx=[];
+ S.forEach((s,i)=>{ offs.forEach(o=>{ const x=s.x+s.nx*o, z=s.z+s.nz*o; const ch=corridorH(x,z), h=ch===null?-2.6:ch;
+   pos.push(x,h,z); const c=stdCol(h,x,z); col.push(c.r,c.g,c.b); uv.push(o/8,i*0.9); });
+  if(i<S.length-1){ const a=i*offs.length;
+   for(let k=0;k<offs.length-1;k++){ idx.push(a+k,a+k+1,a+k+offs.length, a+k+1,a+k+offs.length+1,a+k+offs.length); } } });
+ const g=new THREE.BufferGeometry();
+ g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));
+ g.setAttribute("color",new THREE.Float32BufferAttribute(col,3));
+ g.setAttribute("uv",new THREE.Float32BufferAttribute(uv,2));
+ g.setIndex(idx); g.computeVertexNormals();
+ const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({vertexColors:true,map:grainTex(),side:THREE.DoubleSide}));
+ m.receiveShadow=true; scene.add(m); return m;
+}
+function buildBridge14(pts,deckY){
+ buildRoad14(pts,7.5,{baseY:deckY,sw:1.6});
+ /* girder: a continuous box beam under the deck */
+ for(let i=0;i<pts.length-1;i++){ const a=pts[i],b=pts[i+1],L=Math.hypot(b[0]-a[0],b[1]-a[1]);
+  const g=box(L+1.5,1.25,10.4,"#8b959c",(a[0]+b[0])/2,deckY-0.78,(a[1]+b[1])/2,scene,false);
+  g.rotation.y=-Math.atan2(b[1]-a[1],b[0]-a[0]); g.receiveShadow=true; }
+ /* piers marching across the bay */
+ const curve=new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(p[0],0,p[1])));
+ const len=curve.getLength(), np=Math.floor(len/30);
+ const pierIM=new THREE.InstancedMesh(new THREE.CylinderGeometry(1.7,2.1,deckY+2.4,10),mat("#7e8890"),np);
+ const M=new THREE.Matrix4(),Q=new THREE.Quaternion(),P=new THREE.Vector3(),Sc=new THREE.Vector3(1,1,1);
+ for(let i=0;i<np;i++){ const p=curve.getPoint((i+0.5)/np);
+  P.set(p.x,(deckY-0.9-2.4)/2+0.15,p.z); Q.identity(); M.compose(P,Q,Sc); pierIM.setMatrixAt(i,M); }
+ pierIM.instanceMatrix.needsUpdate=true; scene.add(pierIM);
+ /* guardrails: beam ribbons at deck height along both edges */
+ [-5.05,5.05].forEach(off=>{
+  const rp=pts.map((p,i)=>{ const a=pts[Math.max(0,i-1)], b=pts[Math.min(pts.length-1,i+1)];
+   let dx=b[0]-a[0], dz=b[1]-a[1]; const L=Math.hypot(dx,dz)||1; dx/=L; dz/=L; return [p[0]-dz*off,p[1]+dx*off]; });
+  makeRibbon(rp,0.14,0xd8dde0,deckY+1.0);
+  makeRibbon(rp,0.1,0x9aa2a8,deckY+0.55);
+ });
+ const postIM=new THREE.InstancedMesh(new THREE.BoxGeometry(0.14,1.0,0.14),mat("#aeb6bb"),Math.floor(len/7)*2);
+ let pi2=0;
+ for(let i=0;i<Math.floor(len/7);i++){ const u=i/Math.floor(len/7), p=curve.getPoint(u), tan=curve.getTangent(u);
+  let nx=-tan.z, nz=tan.x; const L2=Math.hypot(nx,nz)||1; nx/=L2; nz/=L2;
+  [-5.05,5.05].forEach(off=>{ P.set(p.x+nx*off,deckY+0.5,p.z+nz*off); Q.identity(); M.compose(P,Q,Sc); postIM.setMatrixAt(pi2,M); pi2++; }); }
+ postIM.count=pi2; postIM.instanceMatrix.needsUpdate=true; scene.add(postIM);
+}
+function buildLandNetwork14(){
+ for(const c of CORRIDORS)buildCorridorStrip(c.pts);
+ const chFn=(x,z)=>corridorH(x,z);
+ buildRoad14(TRUNK_S,7,{hFn:chFn,sw:2.2,smooth:2});
+ buildRoad14(HIGHWAY,7,{hFn:chFn,sw:2.2,smooth:2});
+ buildRoad14(PASSRD,6,{hFn:chFn,sw:1.8,smooth:2});
+ buildRoad14(TRUNK_E1,7,{hFn:chFn,sw:2.2,smooth:2});
+ buildRoad14(TRUNK_E2,7,{hFn:chFn,sw:2.2,smooth:2});
+ makeRibbon([[102,6],[116,-6],[128,-16]],3.6,0xc9b489,null); /* port lane joining the east trunk */
+ buildBridge14(BRIDGE_E,2.3);
+ /* roadside lamps along the highway and the south trunk */
+ [-800,-560,-320,-80,160,400,640].forEach(x=>addLampPost(x,859.6,scene,corridorH(x,859.6)));
+ [[86,150],[150,320],[215,520],[290,690]].forEach(([x,z])=>addLampPost(x,z,scene,corridorH(x,z)));
+ /* signs: the network reads as one prefectural road system */
+ const sign=(txt,x,z,y)=>{ const sl=makeLabel(txt,{h:0.95,bg:"rgba(30,80,50,.88)",color:"#ffffff"}); sl.position.set(x,y,z); scene.add(sl); };
+ sign("🛣️ 県道つり島線｜麗転・各町方面",34,86,corridorH(34,86)+3.4);
+ sign("⛰️ 岬峠",846,1006,corridorH(846,1006)+3.2);
+ sign("🏙️ 麗転市街",1246,-446,corridorH(1246,-446)+3.4);
+ sign("🎣 潮騒町",-880,858,corridorH(-880,858)+3.4);
 }
 /* v11 near-ground detail: dense grass tufts, pebbles and flower specks in the
    lived-in areas, so the ground around the player stops reading as flat green.
@@ -1722,20 +2225,36 @@ function buildWorld(){
  foam.rotation.x=-Math.PI/2; foam.position.set(-16.9,riverFloor(-48)+0.04,-49.5); scene.add(foam);
  splashMat=new THREE.SpriteMaterial({map:glowTex(),color:"#eaf7ff",transparent:true,opacity:0.3,depthWrite:false});
  const spray=new THREE.Sprite(splashMat); spray.scale.set(7.5,4.6,1); spray.position.set(-17.2,riverFloor(-52)+1.2,-52.5); scene.add(spray);
- /* roads */
- makeRibbon([[-56,24],[-20,24],[20,24],[60,24],[96,14],[102,6]],5.4,0x878d94,null); /* main street: asphalt */
- makeRibbon([[-44,38],[-10,38],[30,38],[44,38]],4.6,0x9aa0a5,null);
+ /* roads — v14: paved streets are built as structures (carriageway with
+    baked-in markings + raised paved sidewalks + kerbs) from ONE centreline
+    each; where streets cross, a baked junction patch paves the corner.
+    The main street's south side is the embedded rail track, so it gets a
+    grounded shoulder instead of a sidewalk. Dirt tracks stay ribbons:
+    they are unpaved paths, not streets. */
+ const MAINRD=[[-56,24],[-20,24],[20,24],[60,24],[96,14],[102,6]];
+ const CAUSE=[[-200,28],[-168,27],[-120,25],[-80,24],[-56,24]];
+ const WVEST=[[-168,8],[-168,54]], WHIGH=[[-198,40],[-140,40]], SHOPST=[[-44,38],[-10,38],[30,38],[44,38]];
+ const DIRT8=[[8,22],[8,-6],[6,-30],[5,-48]], DIRT24=[[24,26],[24,42],[24,54]];
+ buildRoad14(MAINRD,5.4,{swMinus:false,cross:[{pts:CAUSE,rad:4.4},{pts:DIRT8,rad:2.1},{pts:DIRT24,rad:2.1}]});
+ buildRoad14(CAUSE,5.0,{cross:[{pts:MAINRD,rad:4.6},{pts:WVEST,rad:4.1}]});
+ buildRoad14(SHOPST,4.6,{cross:[{pts:DIRT24,rad:2.1}]});
+ buildRoad14(WVEST,4.4,{cross:[{pts:CAUSE,rad:4.4},{pts:WHIGH,rad:4.1}]});
+ buildRoad14(WHIGH,4.4,{cross:[{pts:WVEST,rad:4.1}]});
+ buildCrossPatch14(-168,27,[1,0],8.8,9.4,{kind:"cross",bandOffU:0.39,bandOffV:0.39,fracU:0.5,fracV:0.53});
+ buildCrossPatch14(-168,40,[1,0],8.8,8.8,{kind:"cross",bandOffU:0.39,bandOffV:0.39,fracU:0.5,fracV:0.5});
+ buildCrossPatch14(8,24,[1,0],4.8,5.8,{kind:"walk",fracV:0.93});
+ buildCrossPatch14(-20,24,[1,0],4.8,5.8,{kind:"walk",fracV:0.93});
+ buildCrossPatch14(24,38,[1,0],4.8,5.0,{kind:"walk",fracV:0.92});
+ buildCrossPatch14(8,38,[1,0],4.8,5.0,{kind:"walk",fracV:0.92});
+ buildCrossPatch14(-100,25.3,[0.9997,-0.025],4.8,5.4,{kind:"walk",fracV:0.93});
  makeRibbon([[8,22],[8,-6],[6,-30],[5,-48]],4.2,0xc9b489,null);
  makeRibbon([[24,26],[24,42],[24,54]],4.2,0xc9b489,null);
  makeRibbon([[100,10],[100,-2]],4.2,0xc9b489,null);
- /* west causeway + west town streets */
- makeRibbon([[-200,28],[-168,27],[-120,25],[-80,24],[-56,24]],5.0,0x878d94,null);
- makeRibbon([[-168,8],[-168,54]],4.4,0x9aa0a5,null);
- makeRibbon([[-198,40],[-140,40]],4.4,0x9aa0a5,null);
  /* northern mountain trail */
  makeRibbon([[16,-104],[4,-140],[-8,-175],[-14,-205],[-8,-224]],2.6,0xc9b489,null);
- /* farm path to the south-east paddies */
- makeRibbon([[60,24],[92,38],[118,56],[146,70],[168,78]],3.6,0xc9b489,null);
+ /* farm path to the south-east paddies, v14: extended past the paddies to
+    the new 南岬 suburb at the end of the cape */
+ makeRibbon([[60,24],[92,38],[118,56],[146,70],[168,78],[196,98],[222,122],[242,138]],3.6,0xc9b489,null);
  PARKINGS.forEach(p=>{ const gy=terrainH(p.x,p.z);
   const m=box(9,0.14,7,"#b7a67f",p.x,gy+0.05,p.z,scene,false); m.receiveShadow=true;
   const s=textSprite("🅿️",130,3.4); s.position.set(p.x,gy+2.2,p.z); scene.add(s);
@@ -1801,6 +2320,7 @@ function buildWorld(){
   if(Math.hypot(x-POND.x,z-POND.z)<POND.r+2) continue;
   if(Math.hypot(x-94,z+58)<7) continue;
   if(Math.hypot(x+8,z+224)<9) continue;                   /* summit */
+  if(BUILDINGS3.some(b=>Math.abs(b.x-x)<b.w/2+2&&Math.abs(b.z-z)<b.d/2+2)) continue; /* v14: never inside a plot */
   if(TREES3.some(t=>Math.hypot(t[0]-x,t[1]-z)<4.1)) continue;
   const wildBias=(x<-30||z<-30)?0.85:0.4;
   if(srand()>wildBias) continue;
@@ -1992,15 +2512,37 @@ function buildWorld(){
   seaShadows.push({mesh:s,x:0,z:0,deep:false,t:rnd(4,10),found:false});
  }
  respawnSeaShadows();
+ buildHorizon14();
+ buildLandNetwork14();
  applyWeather(); applyTimeOfDay(true);
  onResize();
+}
+/* ---------- v14 horizon: the world continues past the fog line ---------- */
+function buildHorizon14(){
+ /* Hazy island masses and a northern backdrop range sit far out at sea,
+    so every view has somewhere beyond it — the world reads as an
+    archipelago in a prefecture, not a diorama on an empty ocean. Pure
+    scenery: no colliders, no cost but a dozen draw calls. */
+ const hzMat=new THREE.MeshLambertMaterial({color:"#7490a8"});
+ const hzMat2=new THREE.MeshLambertMaterial({color:"#81a0b4"});
+ const blob=(x,z,rx,ry,rz,m)=>{
+  const s=new THREE.Mesh(new THREE.SphereGeometry(1,18,12),m||hzMat);
+  s.position.set(x,ry*0.22,z); s.scale.set(rx,ry,rz); scene.add(s); };
+ /* island silhouettes around the home island */
+ blob(-640,-430,150,26,80); blob(-360,-700,190,34,95,hzMat2); blob(320,-720,170,30,90);
+ blob(700,-400,140,24,75,hzMat2); blob(740,260,160,28,85); blob(430,660,180,32,95,hzMat2);
+ blob(-500,580,150,25,80); blob(-780,40,170,30,90,hzMat2);
+ /* the northern range behind the home island's own mountains */
+ blob(-260,-520,300,80,120); blob(60,-560,340,100,130,hzMat2); blob(360,-510,280,72,110);
+ /* masses on the city / resort horizons */
+ blob(1900,-300,170,30,90,hzMat2); blob(1150,-120,150,24,80);
+ blob(1080,560,160,26,85); blob(1980,520,180,30,95,hzMat2);
 }
 /* ---------- town dressing: park, fields, lamps, laundry, port props ---------- */
 function buildTownDetails(){
  const gy=(x,z)=>terrainH(x,z);
- /* crosswalks over the main street */
- [8,-20].forEach(cx=>{ for(let i=-2;i<=2;i++){ const z=24+i*1.15;
-  box(3.4,0.06,0.62,"#f7f7f2",cx,gy(cx,z)+0.1,z,scene,false); } });
+ /* v14: crosswalks are baked into the junction patches in buildWorld —
+    the old floating stripe boxes are gone */
  /* street lamps along the roads */
  [[-40,20.6],[-16,20.6],[16,20.6],[40,20.6],[64,20.6],[-24,41.4],[8,41.4],[36,41.4],[100,16]].forEach(([x,z])=>{
   const y=gy(x,z);
@@ -2098,59 +2640,13 @@ function buildTownDetails(){
 /* ---------- street furniture: signals, power poles + wires, bus stop, vending, bins ---------- */
 function buildStreetProps(){
  const gy=(x,z)=>terrainH(x,z);
- /* sidewalks along the main street + dashed centre line */
- makeRibbon([[-54,20.3],[-20,20.3],[20,20.3],[58,20.3]],1.7,0xd2d6d9,null);
- makeRibbon([[-54,27.7],[-20,27.7],[20,27.7],[58,27.7]],1.7,0xd2d6d9,null);
- for(let x=-52;x<=58;x+=6){ box(2.3,0.05,0.34,"#f5f2e4",x,gy(x,24)+0.1,24,scene,false); }
- /* sidewalks on the z=38 shopping street and in the west town, so houses line paved streets */
- makeRibbon([[-44,34.9],[-10,34.9],[30,34.9],[44,34.9]],1.6,0xd2d6d9,null);
- makeRibbon([[-44,41.1],[-10,41.1],[30,41.1],[44,41.1]],1.6,0xd2d6d9,null);
- makeRibbon([[-196,21.6],[-168,21.9],[-142,22.4]],1.6,0xd2d6d9,null);
- makeRibbon([[-196,28.4],[-168,28.1],[-142,27.6]],1.6,0xd2d6d9,null);
- makeRibbon([[-164.9,10],[-164.9,30],[-164.9,50]],1.6,0xd2d6d9,null);
- makeRibbon([[-171.1,10],[-171.1,30],[-171.1,50]],1.6,0xd2d6d9,null);
- for(let x=-196;x<=-62;x+=6){ const cz=28+(x+200)*(-0.0278); box(2.3,0.05,0.34,"#f5f2e4",x,gy(x,cz)+0.1,cz,scene,false); } /* causeway centre dashes */
- /* centre dashes on every remaining asphalt street, walked along each segment so bends and vertical streets are covered too */
- const dashGeo=new THREE.BoxGeometry(2.3,0.05,0.34), dashMat=mat("#f5f2e4");
- function dashRun(pts){ for(let s=0;s<pts.length-1;s++){ const ax=pts[s][0],az=pts[s][1],bx=pts[s+1][0],bz=pts[s+1][1];
-   const len=Math.hypot(bx-ax,bz-az), ang=Math.atan2(-(bz-az),bx-ax);
-   for(let d=3;d<len;d+=6){ const t=d/len, x=ax+(bx-ax)*t, z=az+(bz-az)*t;
-    const m=new THREE.Mesh(dashGeo,dashMat); m.position.set(x,gy(x,z)+0.1,z); m.rotation.y=ang; scene.add(m); } } }
- dashRun([[58,24],[78,20],[96,14],[102,6]]);   /* main street, east bend toward the port */
- dashRun([[-44,38],[44,38]]);                  /* shopping street */
- dashRun([[-198,40],[-140,40]]);               /* west town high street */
- dashRun([[-168,10],[-168,52]]);               /* west town vertical street */
- /* white edge lines (路側帯) painted on the asphalt edges of the main street and the causeway */
- makeRibbon([[-54,21.5],[-20,21.5],[20,21.5],[58,21.5]],0.22,0xf5f2e4,null);
- makeRibbon([[-54,26.5],[-20,26.5],[20,26.5],[58,26.5]],0.22,0xf5f2e4,null);
- makeRibbon([[-198,25.7],[-168,24.7],[-120,22.7],[-80,21.7],[-58,21.7]],0.22,0xf5f2e4,null);
- makeRibbon([[-198,30.3],[-168,29.3],[-120,27.3],[-80,26.3],[-58,26.3]],0.22,0xf5f2e4,null);
- /* v13 road surface dressing: manhole covers + tar-patch scars on the
-    asphalt, stop lines before the crosswalks, and two unpaved back alleys
-    so the street hierarchy reads (avenue > street > lane) */
- {
-  const mhMat=mat("#52585e"), rimMat=mat("#788089");
-  const streets=[[[-54,24],[58,24]],[[-196,28],[-60,24.6]],[[-44,38],[44,38]]];
-  streets.forEach(([a,b])=>{ const len=Math.hypot(b[0]-a[0],b[1]-a[1]), n=Math.floor(len/17);
-   for(let i=1;i<n;i++){ const t=i/n, x=a[0]+(b[0]-a[0])*t+rnd(-1.2,1.2), z=a[1]+(b[1]-a[1])*t+rnd(-1.1,1.1);
-    const mh=new THREE.Mesh(new THREE.CircleGeometry(0.5,12),mhMat);
-    mh.rotation.x=-Math.PI/2; mh.position.set(x,gy(x,z)+0.13,z); scene.add(mh);
-    const rim=new THREE.Mesh(new THREE.RingGeometry(0.5,0.62,12),rimMat);
-    rim.rotation.x=-Math.PI/2; rim.position.set(x,gy(x,z)+0.125,z); scene.add(rim);
-   } });
-  const patchMat=new THREE.MeshLambertMaterial({color:"#666e75",transparent:true,opacity:0.45});
-  for(let i=0;i<12;i++){ const x=rnd(-50,54), z=24+rnd(-1.9,1.9);
-   const p=new THREE.Mesh(new THREE.PlaneGeometry(rnd(1.8,4),rnd(1.2,2.6)),patchMat);
-   p.rotation.x=-Math.PI/2; p.rotation.z=rnd(0,3.1); p.position.set(x,gy(x,24)+0.125,z); scene.add(p); }
-  /* stop lines ahead of the two main-street crosswalks */
-  [8,-20].forEach(cx=>{ box(0.5,0.05,3.2,"#f7f7f2",cx-3.4,gy(cx-3.4,22.6)+0.12,22.6,scene,false);
-   box(0.5,0.05,3.2,"#f7f7f2",cx+3.4,gy(cx+3.4,25.4)+0.12,25.4,scene,false); });
-  /* back alleys: narrow dirt lanes behind the shopping street, ending at
-     the riverbanks (the river at x≈-4 has no crossing here — lanes that
-     run to the water are a real fishing-town thing) */
-  makeRibbon([[-40,44.5],[-24,44.5],[-10.5,44.5]],2.1,0xc9b489,null);
-  makeRibbon([[2.5,44.5],[24,44.5],[42,44.5]],2.1,0xc9b489,null);
- }
+ /* v14: sidewalks, centre dashes, edge lines, manholes, patches and stop
+    lines are no longer separate props — they are part of the road
+    structure itself (buildRoad14 / buildCrossPatch14 in buildWorld), so
+    nothing can float above the asphalt any more. The two unpaved back
+    alleys behind the shopping street stay: lanes, not streets. */
+ makeRibbon([[-40,44.5],[-24,44.5],[-10.5,44.5]],2.1,0xc9b489,null);
+ makeRibbon([[2.5,44.5],[24,44.5],[42,44.5]],2.1,0xc9b489,null);
  /* paved plaza aprons in front of the public buildings */
  [[-32,3.4,15,3.4],[36,2.6,17,3.2]].forEach(([x,z,w,d])=>{ const p=box(w,0.07,d,"#c6c1b4",x,gy(x,z)+0.05,z,scene,false); p.receiveShadow=true; });
  /* power poles with sagging-wire runs (straight segments) along the streets */
@@ -2194,14 +2690,14 @@ function buildStreetProps(){
   colliders.push({x:x,z:z,r:0.5});
  }
  /* vending machines */
- [[13.5,15.8,"#d84a3a"],[5.5,41.5,"#3a6ab8"],[95,11.5,"#e8e4da"]].forEach(([x,z,cc])=>{ const y=gy(x,z);
+ [[13.5,15.8,"#d84a3a"],[5.5,41.5,"#3a6ab8"],[93,10.2,"#e8e4da"]].forEach(([x,z,cc])=>{ const y=gy(x,z);
   box(1.15,1.95,0.78,cc,x,y+0.98,z,scene);
   box(0.92,1.25,0.06,"#eaf6ff",x,y+1.15,z+0.4,scene,false);
   box(0.92,0.22,0.06,"#2c343a",x,y+0.32,z+0.4,scene,false);
   colliders.push({x:x,z:z,r:0.65});
  });
  /* litter bins where people gather */
- [[6,19.2],[30,29],[-14,19.4],[58,27.4],[-2,41.2],[100,8.5],[-160,23.5],[20,50.5],[174,70]].forEach(([x,z])=>{ const y=gy(x,z);
+ [[6,19.2],[30,29],[-14,19.4],[58,27.4],[-2,41.2],[106,11],[-160,23.5],[20,50.5],[174,70]].forEach(([x,z])=>{ const y=gy(x,z);
   const b=new THREE.Mesh(new THREE.CylinderGeometry(0.33,0.29,0.74,9),mat("#4a6b52"));
   b.position.set(x,y+0.37,z); b.castShadow=true; scene.add(b);
   const lid=new THREE.Mesh(new THREE.CylinderGeometry(0.36,0.36,0.09,9),mat("#38523e"));
@@ -2236,8 +2732,9 @@ function buildStreetProps(){
    [trIM,canIM,canIM2].forEach(m=>{ m.castShadow=true; m.instanceMatrix.needsUpdate=true; if(m.instanceColor)m.instanceColor.needsUpdate=true; scene.add(m); });
   }
  }
- /* parked cars: west-town parking, the port, and one by the beach */
- [[-171.5,28.6,0.12,"#8a4a3a"],[-164.5,33.5,-0.15,"#5a6e7e"],[95.5,9.8,0.3,"#d8b84a"]].forEach(([x,z,ry,cc])=>{
+ /* parked cars: on the west-town and port parking pads (v14: the old west
+    spots stood in the vertical street's carriageway) */
+ [[-159,29,0.12,"#8a4a3a"],[-159,33,-0.15,"#5a6e7e"],[103,15,0.3,"#d8b84a"]].forEach(([x,z,ry,cc])=>{
   const c=makeCarMesh(cc); c.position.set(x,gy(x,z)+0.05,z); c.rotation.y=ry; scene.add(c);
   colliders.push({x:x,z:z,r:1.7});
  });
@@ -2252,17 +2749,17 @@ function buildStreetProps(){
   bar(0.07,0.42,0.07,-0.45,0.72,0,0); bar(0.3,0.07,0.16,"#4a3a2c",-0.5,0.95,0,0);
   return g;
  }
- [[52,19.8,0.4,"#c9533f"],[-19.5,20.4,-0.3,"#3f6ab8"],[29,1.2,0.9,"#57a047"],[-160,24.5,0.2,"#e0a83f"]].forEach(([x,z,ry,cc])=>{
+ [[52,17.2,0.4,"#c9533f"],[-19.5,19.6,-0.3,"#3f6ab8"],[29,1.2,0.9,"#57a047"],[-160,21.8,0.2,"#e0a83f"]].forEach(([x,z,ry,cc])=>{
   const b=makeBike(cc); b.position.set(x,gy(x,z),z); b.rotation.y=ry; scene.add(b);
   colliders.push({x:x,z:z,r:0.5});
  });
  /* planters + nobori flags dressing the shop fronts */
- [[-19,15.6],[-11,15.6],[5,14.6],[13,15.6],[26,21],[34,21]].forEach(([x,z])=>{ const y=gy(x,z);
+ [[-19,15.6],[-11,15.6],[5,14.6],[13,15.6],[26,18.4],[34,18.2]].forEach(([x,z])=>{ const y=gy(x,z);
   box(1.5,0.5,0.55,"#9a6a4a",x,y+0.25,z,scene,false);
   box(1.4,0.22,0.45,"#557c46",x,y+0.6,z,scene,false);
   const f=textSprite(pick(["🌷","🌼","🌹"]),80,0.8); f.position.set(x,y+1,z); scene.add(f);
  });
- [[-15,16.8,"#57b7cf"],[1,15.8,"#43c465"],[48,23.2,"#2f8fd0"]].forEach(([x,z,cc])=>{ const y=gy(x,z);
+ [[-15,16.8,"#57b7cf"],[1,15.8,"#43c465"],[48,17.6,"#2f8fd0"]].forEach(([x,z,cc])=>{ const y=gy(x,z);
   box(0.09,2.9,0.09,"#8a8f94",x,y+1.45,z,scene,false);
   const flag=new THREE.Mesh(new THREE.PlaneGeometry(0.62,1.9),new THREE.MeshLambertMaterial({color:cc,side:THREE.DoubleSide}));
   flag.position.set(x+0.36,y+1.95,z); flag.rotation.y=0.25; scene.add(flag);
@@ -2601,7 +3098,7 @@ function startLoop(){ if(!running){ running=true; lastTs=0; requestAnimationFram
    NPC stroll targets are snapped off the asphalt onto the kerb band, and a stroll
    that would cut across a road is detoured through that road's crosswalk. */
 const ROADS=[
- {pts:[[-56,24],[-20,24],[20,24],[60,24],[96,14],[102,6]],w:5.4,cross:[[8,24],[-20,24]]},
+ {pts:[[-56,24],[-20,24],[20,24],[60,24],[96,14],[102,6]],w:5.4,cross:[[8,24],[-20,24]],flatS:true},
  {pts:[[-44,38],[44,38]],w:4.6,cross:[[24,38],[8,38]]},
  {pts:[[-200,28],[-168,27],[-120,25],[-80,24],[-56,24]],w:5.0,cross:[[-168,27],[-100,25.5]]},
  {pts:[[-168,8],[-168,54]],w:4.4,cross:[[-168,40]]},
@@ -2609,6 +3106,15 @@ const ROADS=[
  {pts:[[1412,-495],[1600,-495]],w:9,cross:[[1505,-495]]},
  {pts:[[1505,-592],[1505,-398]],w:8,cross:[[1505,-495],[1505,-440]]},
  {pts:[[1412,-440],[1600,-440]],w:6,cross:[[1505,-440]]},
+ /* v15: the land network — groundY stands feet on causeways (cor) and on
+    the great bridge deck (deck); NPC stroll logic simply never targets
+    these (no crosswalks: they are prefectural trunk roads) */
+ {pts:TRUNK_S,w:7,cross:[],cor:true},
+ {pts:HIGHWAY,w:7,cross:[],cor:true},
+ {pts:PASSRD,w:6,cross:[],cor:true},
+ {pts:TRUNK_E1,w:7,cross:[],cor:true},
+ {pts:BRIDGE_E,w:7.5,cross:[],deck:2.3},
+ {pts:TRUNK_E2,w:7,cross:[],cor:true},
 ];
 function segInfo(px,pz,ax,az,bx,bz){ const dx=bx-ax,dz=bz-az,L2=dx*dx+dz*dz||1; let t=((px-ax)*dx+(pz-az)*dz)/L2; t=clamp(t,0,1);
  const cx=ax+dx*t,cz=az+dz*t; return {d:Math.hypot(px-cx,pz-cz),cx:cx,cz:cz,tx:dx/Math.sqrt(L2),tz:dz/Math.sqrt(L2)}; }
@@ -3001,20 +3507,32 @@ function buildTrain(){
  /* v11: the bed used to be a dark 2.4-wide strip the same colour as the road,
     so at night the sleepers read as loose planks scattered on the street and
     grass. Now: a wide, pale, raised gravel bed the sleepers sit IN, brighter
-    rails on top, and paved crossing plates where paths cross the line. */
- makeRibbon(pts,3.6,0x8f887a,null,undefined,0.07); /* ballast bed */
+    rails on top, and paved crossing plates where paths cross the line.
+    v14: through the town the line runs IN the street （併用軌道）: the bed
+    becomes a flush asphalt slab at carriageway height, the sleepers are
+    buried in it and the rails sit 2cm proud. The old raised bed overlapped
+    the main street's south lane, which is exactly why its sleepers read as
+    planks lying across the road. Outside town the gravel bed stays. */
+ makeRibbon(pts.slice(0,3),3.6,0x8f887a,null,undefined,0.07); /* gravel bed, west */
+ makeRibbon(pts.slice(2,8),3.6,0x878d94,null,undefined,0.008); /* town slab: asphalt, flush with the carriageway */
+ makeRibbon(pts.slice(7),3.6,0x8f887a,null,undefined,0.07); /* gravel bed, east */
  const curve=new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(p[0],0,p[1])));
  const len=curve.getLength(), n=Math.floor(len/2.3);
  const slIM=new THREE.InstancedMesh(new THREE.BoxGeometry(0.36,0.08,2.35),mat("#6b5138"),n);
  const M=new THREE.Matrix4(),Q=new THREE.Quaternion(),P=new THREE.Vector3(),Sc=new THREE.Vector3(1,1,1),E=new THREE.Euler();
+ let sn14=0;
  for(let i=0;i<n;i++){ const u=i/n, p=curve.getPoint(u), tan=curve.getTangent(u);
-  P.set(p.x,terrainH(p.x,p.z)+0.185,p.z); E.set(0,Math.atan2(tan.x,tan.z)+Math.PI/2,0); Q.setFromEuler(E); M.compose(P,Q,Sc); slIM.setMatrixAt(i,M); }
+  if(p.x>-78&&p.x<104) continue; /* town stretch: sleepers buried in the slab */
+  P.set(p.x,terrainH(p.x,p.z)+0.185,p.z); E.set(0,Math.atan2(tan.x,tan.z)+Math.PI/2,0); Q.setFromEuler(E); M.compose(P,Q,Sc); slIM.setMatrixAt(sn14,M); sn14++; }
+ slIM.count=sn14;
  slIM.instanceMatrix.needsUpdate=true; scene.add(slIM);
  [-0.72,0.72].forEach(off=>{ const rp=pts.map((p,i)=>{ const a=pts[Math.max(0,i-1)], b=pts[Math.min(pts.length-1,i+1)];
    let dx=b[0]-a[0], dz=b[1]-a[1]; const L=Math.hypot(dx,dz)||1; dx/=L; dz/=L; return [p[0]-dz*off,p[1]+dx*off]; });
-  makeRibbon(rp,0.18,0xd3dbe1,null,undefined,0.16); });
- /* level-crossing plates: the x=8 dirt road and the two street crosswalks */
- [[8,21.4],[-20,21.9]].forEach(([x,z])=>{ const p=box(4.2,0.07,4.6,"#c6c1b4",x,terrainH(x,z)+0.155,z,scene,false); p.receiveShadow=true; });
+  makeRibbon(rp.slice(0,3),0.18,0xd3dbe1,null,undefined,0.16);
+  makeRibbon(rp.slice(2,8),0.18,0x64686e,null,undefined,0.03); /* town: dark steel, near flush */
+  makeRibbon(rp.slice(7),0.18,0xd3dbe1,null,undefined,0.16); });
+ /* v14: the old level-crossing plates floated 12cm over the street; the
+    flush slab is the crossing now */
  const loco=new THREE.Group();
  box(4.8,1.5,2.2,"#2f7f8a",0,1.15,0,loco);
  box(4.9,0.35,2.3,"#f2f2ee",0,1.95,0,loco,false);
@@ -4094,6 +4612,10 @@ const HAMLETS=[
  /* v11 new area: the mountain town at the end of the 山登線 — a proper little
     town (size 3) on a cold mountain stream, past 天望 */
  {id:"h_takane",n:"高嶺", x:840, z:1180, col:"#6a8ab8", water:"river", size:3, spec:"渓流と吊り橋の山あいの町", food:"高嶺そば", bridge:true},
+ /* v14 new district: a cape port town at the east end of the z=900 row,
+    the 夕日線's newest station — more world to walk, not just denser old
+    world (it inherits the structured street from buildHamlet) */
+ {id:"h_misaki",n:"岬町", x:840, z:900, col:"#3f7fbf", water:"sea", size:3, spec:"岬と灯台の港町。夕日線の新しい終点", food:"岬しらす丼"},
 ];
 const HAM={}; HAMLETS.forEach(h=>HAM[h.id]=h);
 /* ---------- resort & city anchors ---------- */
@@ -4134,7 +4656,7 @@ const LINES=[
  {id:"kawakaze", n:"川風線", col:"#2f8fd0", ic:"🚋", stations:[
    {main:"minato"},{main:"ikenohotori"},{main:"kawabe"},{ham:"h_wakaba"},{ham:"h_tanbo"},{ham:"h_suisha"},{ham:"h_akinai"},{ham:"h_hana"},{city:"south"},{city:"park"}]},
  {id:"yuhi", n:"夕日線", col:"#e08a00", ic:"🚈", stations:[
-   {main:"minato"},{main:"sunahama"},{main:"nishiumi"},{ham:"h_iwa"},{ham:"h_hashi"},{ham:"h_yuhi"},{city:"port"},{city:"market"},{city:"central"},{city:"hill"}]},
+   {main:"minato"},{main:"sunahama"},{main:"nishiumi"},{ham:"h_iwa"},{ham:"h_hashi"},{ham:"h_yuhi"},{ham:"h_misaki"},{city:"port"},{city:"market"},{city:"central"},{city:"hill"}]},
 ];
 function destKey(d){ return d.main?("m:"+d.main):d.ham?("h:"+d.ham):d.city?("c:"+d.city):"r"; }
 function currentStationDest(){
@@ -4177,6 +4699,9 @@ F5("コウゲンカジカ",["river"],2,7,16,240,["#b0a284","#77694c"],0,"near",-
 F5("タカネヤマメ",["river"],3,15,30,520,["#d8e2c8","#7a8a5a"],1,"mid",-1,-1,-1,"worm","高嶺の渓流だけに棲む、模様の濃いヤマメ。","h_takane");
 F5("ミヤマイワナ",["river"],4,22,42,1150,["#6a7a5e","#3f4f36"],2,"mid",-1,-1,-1,"worm","深山の源流に棲む大イワナ。淵の主の一歩手前。","h_takane");
 F5("ヌシ・タカネ",["river"],5,35,60,5200,["#eef0e6","#97a184"],2,"mid",-1,-1,-1,"lure","高嶺の淵に棲むという巨大イワナ。釣れたら町の語り草になる。","h_takane");
+/* v14: 岬町 (the new 夕日線 terminus) — cape endemics */
+F5("ミサキアジ",["sea"],3,15,35,620,["#cfd6d9","#8a9a72"],1,"mid",-1,-1,-1,"lure","岬の潮目に群れるアジ。脂ののりが自慢。","h_misaki");
+F5("ヌシ・ミサキ",["sea"],5,80,200,6400,["#5a7a9e","#2f4a68"],4,"far",-1,-1,-1,"any","岬の沖の深みに棲むという巨大な回遊魚。港の爺さまの昔話の中の魚。","h_misaki");
 /* v5 shop rods/clothes are pre-registered in a fixed order, so the indices
    stored in saves (rodsOwned / clothOwned / rod / cloth) stay valid across reloads */
 if(!RODS.some(r=>r.n==="麗転竿"))RODS.push({n:"麗転竿",pr:2600,pow:2.5,line:30,ds:"都会の名工が作った竿（パワー2.5）"});
@@ -4352,8 +4877,10 @@ function v5House(b,parent){
  CAM_BLOCKERS.push({g:g,hw:b.w/2,hd:b.d/2,hgt:b.flatRoof?4.9:5.6});
  addPorchLight(g,b.d/2);
  if(b.type!=="house2"){
-  box(b.w*0.72,0.95,0.18,"#fff6e8",0,3.35,b.d/2+0.35,g);
-  const sl=makeLabel(b.ic+" "+b.n,{h:0.72,bg:null,color:"#5a4632"}); sl.position.set(0,3.35,b.d/2+0.52); g.add(sl);
+  if(!shopFacade15(g,b)){ /* v15: trade facade where the building is a shop; plain board otherwise */
+   box(b.w*0.72,0.95,0.18,"#fff6e8",0,3.35,b.d/2+0.35,g);
+   const sl=makeLabel(b.ic+" "+b.n,{h:0.72,bg:null,color:"#5a4632"}); sl.position.set(0,3.35,b.d/2+0.52); g.add(sl);
+  }
  }
  (parent||scene).add(g);
  colliders.push({x:b.x,z:b.z,r:Math.max(b.w,b.d)*0.40});
@@ -4489,8 +5016,12 @@ function buildResort(){
  /* v13 resort dressing: a paved plaza in front of the lodge and a wooden
     boardwalk promenade along the south beach — the resort gets a "front" */
  {
-  const py=resortGround(1422,330);
-  const ap=box(15,0.09,6,"#d8cfb8",1422,py+0.05,330,gResort,false); ap.receiveShadow=true;
+  const py=resortGround(1422,328.5);
+  const ap=box(15,0.09,6,"#d8cfb8",1422,py+0.05,328.5,gResort,false); ap.receiveShadow=true;
+  /* v14: a structured street along the village front (carriageway + raised
+     sidewalks), so the lodge / souvenir shop / beach cafe finally stand on
+     a street instead of a lawn */
+  buildRoad14([[1402,334.6],[1472,334.6]],4.0,{parent:gResort,hFn:resortGround,sw:1.3,dash:false,smooth:4});
   for(let i=0;i<11;i++){ const bx=1452+i*9.5, bz=413+Math.sin(i*0.9)*2.5, by=resortGround(bx,bz);
    if(by<0.35)continue;
    const dk=box(8.6,0.22,2.6,"#b08954",bx,by+0.18,bz,gResort,false); dk.receiveShadow=true;
@@ -4562,18 +5093,16 @@ function buildCity(){
    return _stdTmp; });
  _groundTexOverride=null;
  gCity.add(terr);
- /* avenues */
- makeRibbonC([[1412,-495],[1505,-495],[1600,-495]],9,0x787f86,1.38);
- makeRibbonC([[1505,-592],[1505,-495],[1505,-398]],8,0x787f86,1.38);
- makeRibbonC([[1412,-440],[1505,-440],[1600,-440]],6,0x878d94,1.38);
- function makeRibbonC(pts,w,col,y){
-  const g=new THREE.Group();
-  for(let i=0;i<pts.length-1;i++){ const [x1,z1]=pts[i],[x2,z2]=pts[i+1];
-   const len=Math.hypot(x2-x1,z2-z1);
-   const m=box(len,0.06,w,"#"+col.toString(16).padStart(6,"0"),(x1+x2)/2,y,(z1+z2)/2,g,false);
-   m.rotation.y=-Math.atan2(z2-z1,x2-x1); m.receiveShadow=true; }
-  gCity.add(g);
- }
+ /* avenues — v14: the same road structure as the home island (carriageway
+    with baked markings, raised paved sidewalks, kerbs), built flat at the
+    city's datum. The old avenue was a flat box with sidewalk boxes, dash
+    boxes and crosswalk boxes scattered on top of it. */
+ const AVEW=[[1412,-495],[1505,-495],[1600,-495]], AVNS=[[1505,-592],[1505,-495],[1505,-398]], ST440=[[1412,-440],[1505,-440],[1600,-440]];
+ buildRoad14(AVEW,9,{parent:gCity,baseY:1.34,sw:2.0,cross:[{pts:AVNS,rad:6.0}]});
+ buildRoad14(AVNS,8,{parent:gCity,baseY:1.34,sw:2.0,cross:[{pts:AVEW,rad:6.5},{pts:ST440,rad:5.0}]});
+ buildRoad14(ST440,6,{parent:gCity,baseY:1.34,sw:2.0,cross:[{pts:AVNS,rad:6.0}]});
+ buildCrossPatch14(1505,-495,[1,0],12.6,13.6,{parent:gCity,baseY:1.34,kind:"cross",bandOffU:0.42,bandOffV:0.43,fracU:0.63,fracV:0.66});
+ buildCrossPatch14(1505,-440,[1,0],12.6,10.6,{parent:gCity,baseY:1.34,kind:"cross",bandOffU:0.42,bandOffV:0.41,fracU:0.63,fracV:0.57});
  const B=(b)=>{ b.type="v5"; BUILDINGS3.push(b); const g=v5House(b,gCity); g.position.y=1.3; return g; };
  B({x:1435,z:-528,w:15,d:10,type:"v5",v5kind:"market",n:"麗転中央市場",ic:"🐟",c:"#43a05a",flatRoof:true});
  B({x:1472,z:-545,w:13,d:10,type:"v5",v5kind:"aquarium",n:"麗転水族館",ic:"🐠",c:"#2f8fd0",flatRoof:true});
@@ -4589,11 +5118,11 @@ function buildCity(){
     identical boxes. */
  const spots=[];
  const lotXs=[]; for(let lx=1420;lx<=1592;lx+=15.5)lotXs.push(lx);
- const lotZs=[-590,-578,-556,-533,-520,-471,-449,-417,-404];
+ const lotZs=[-590,-578,-556,-533,-520,-508,-480,-471,-458,-449,-417,-404]; /* v14: -508/-480/-458 rows added — the bands between the avenue and the venue row were bare pavement */
  for(const lz of lotZs){ for(const lx of lotXs){
   if(Math.abs(lx-1505)<13.5)continue;                 /* the N-S avenue cuts every row */
   const jx=lx+rnd(-1.7,1.7), jz=lz+rnd(-1.5,1.5);
-  if(BUILDINGS3.some(b=>Math.abs(b.x-jx)<b.w/2+8.5&&Math.abs(b.z-jz)<b.d/2+7.5))continue;
+  if(BUILDINGS3.some(b=>Math.abs(b.x-jx)<b.w/2+8.5&&jz>b.z-b.d/2-7.5&&jz<b.z+b.d/2+16))continue; /* v15: deeper clear zone on a named building's FRONT side, so no tower ever stands on a shop's doorstep (the dept had one 8 units from its face) */
   const open=hash2(jx*1.71,jz*0.93);
   if(open<0.12){ spots.push([jx,jz,0,open<0.06?"park":"cars",0,0]); continue; } /* open lot */
   const centreK=1-clamp(Math.hypot(jx-1505,jz+495)/160,0,1);
@@ -4615,6 +5144,25 @@ function buildCity(){
  towers.forEach((s,i)=>{ P.set(s[0]+(hash2(s[0],s[1])>0.5?1.6:-1.6),1.3+s[2]+0.55,s[1]+(hash2(s[1],s[0])>0.5?1.4:-1.4));
   Sc.set(1,1,1); Q.identity(); M.compose(P,Q,Sc); roofIM.setMatrixAt(i,M); });
  roofIM.instanceMatrix.needsUpdate=true; gCity.add(roofIM);
+ /* v14 skyline backdrop: a ring of taller, darker tower masses just inside
+    the city limits, so the capital reads as a city with depth from every
+    approach instead of ending at the last lot row */
+ {
+  const sil=[];
+  [1425,1455,1485,1545,1575,1600].forEach(x=>sil.push([x,-598]));
+  [1430,1462,1556,1582].forEach(x=>sil.push([x,-392]));
+  [-560,-520,-470,-425].forEach(z=>sil.push([1402,z]));
+  [-565,-515,-465,-420].forEach(z=>sil.push([1608,z]));
+  const sim=new THREE.InstancedMesh(new THREE.BoxGeometry(13,1,11),new THREE.MeshLambertMaterial({map:facadeTex()}),sil.length);
+  const SM=new THREE.Matrix4(),SQ=new THREE.Quaternion(),SP=new THREE.Vector3(),SSc=new THREE.Vector3();
+  sil.forEach((s,i)=>{ const hh=23+hash2(s[0]*1.31,s[1]*0.77)*20;
+   SP.set(s[0],1.3+hh/2,s[1]); SSc.set(0.85+hash2(s[1],s[0])*0.5,hh,0.85+hash2(s[0],s[1]*3.3)*0.4); SQ.identity();
+   SM.compose(SP,SQ,SSc); sim.setMatrixAt(i,SM);
+   sim.setColorAt(i,new THREE.Color(["#b9c2c9","#aeb9c2","#c2c9cd","#b4bfc7"][i%4]));
+   colliders.push({x:s[0],z:s[1],r:8});
+   CAM_BLOCKERS.push({x:s[0],z:s[1],hw:7.5,hd:6.5,top:1.3+hh+0.4}); });
+  sim.instanceMatrix.needsUpdate=true; if(sim.instanceColor)sim.instanceColor.needsUpdate=true; gCity.add(sim);
+ }
  /* the open lots: pocket parks (lawn disc + trees) and kerb parking pads */
  spots.filter(s=>s[2]===0).forEach(s=>{
   if(s[3]==="park"){
@@ -4639,54 +5187,26 @@ function buildCity(){
   bd.material=new THREE.MeshBasicMaterial({color:["#e0564a","#2f8fd0","#e8b84b"][i]});
   const sl=makeLabel(["鈴田県 麗転市","🎣 つり島","🍣 うみづき"][i],{h:1.5,bg:null,color:"#ffffff"}); sl.position.set(s[0],1.3+s[2]+2.6,s[1]+0.4); gCity.add(sl);
  });
- /* v13: 麗転駅前広場 — a paved plaza with a planter ring and benches between
-    the station doors and the avenue, so the capital's front door reads as one */
+ /* v14: the plaza disc is now a flush paved medallion (top 1.352, a
+    centimetre over the avenue) instead of a 10cm slab in the junction —
+    avenue traffic drives over it, nobody clips its edge */
  {
   const pz=-501.5;
   const slab=new THREE.Mesh(new THREE.CylinderGeometry(7.6,7.6,0.09,22),new THREE.MeshLambertMaterial({map:tileTex(),color:"#cfd4d6"}));
-  slab.position.set(1505,1.4,pz); slab.receiveShadow=true; gCity.add(slab);
+  slab.position.set(1505,1.307,pz); slab.receiveShadow=true; gCity.add(slab);
   const ring=new THREE.Mesh(new THREE.TorusGeometry(2.5,0.32,8,20),mat("#7d9b6d"));
-  ring.rotation.x=Math.PI/2; ring.position.set(1505,1.62,pz); gCity.add(ring);
-  v5Tree(1505,pz,0.8,"#47884a",gCity,1.45);
+  ring.rotation.x=Math.PI/2; ring.position.set(1505,1.53,pz); gCity.add(ring);
+  v5Tree(1505,pz,0.8,"#47884a",gCity,1.36);
   [[1500.4,-497.6],[1509.6,-497.6],[1500.4,-505.4],[1509.6,-505.4]].forEach(([x,z])=>{
-   box(1.6,0.5,0.6,"#9a6a4a",x,1.68,z,gCity,false); box(1.5,0.24,0.5,"#557c46",x,2.02,z,gCity,false); });
+   box(1.6,0.5,0.6,"#9a6a4a",x,1.59,z,gCity,false); box(1.5,0.24,0.5,"#557c46",x,1.93,z,gCity,false); });
   [[1499,-501.5,0],[1511,-501.5,0]].forEach(([x,z])=>{
-   box(2.2,0.14,0.55,"#a5713d",x,1.95,z,gCity,false);
-   box(0.16,0.5,0.45,"#7a4e26",x-0.9,1.68,z,gCity,false); box(0.16,0.5,0.45,"#7a4e26",x+0.9,1.68,z,gCity,false); });
+   box(2.2,0.14,0.55,"#a5713d",x,1.86,z,gCity,false);
+   box(0.16,0.5,0.45,"#7a4e26",x-0.9,1.59,z,gCity,false); box(0.16,0.5,0.45,"#7a4e26",x+0.9,1.59,z,gCity,false); });
  }
- /* v13 avenue dressing: sidewalks with a kerb step along every avenue,
-    manhole covers, tar-patch repair scars and stop lines — the asphalt
-    reads as a worked surface, not a grey ribbon with paint on grass */
- {
-  const swMat=new THREE.MeshLambertMaterial({map:tileTex(),color:"#d6dadb"});
-  const swalk=(x,z,w,d)=>{ const m=box(w,0.1,d,"#d6dadb",x,1.4,z,gCity,false); m.material=swMat; m.receiveShadow=true; };
-  swalk(1505,-500.7,196,1.8); swalk(1505,-489.3,196,1.8);       /* E-W avenue walks */
-  swalk(1499.7,-495,1.8,206); swalk(1510.3,-495,1.8,206);       /* N-S avenue walks */
-  swalk(1505,-444.1,196,1.5); swalk(1505,-435.9,196,1.5);       /* z=-440 street walks */
-  const mhMat=mat("#52585e");
-  for(let i=0;i<30;i++){ const onEW=hash2(i*3.17,7.3)>0.45;
-   const x=onEW?rnd(1420,1592):1505+rnd(-2.7,2.7), z=onEW?-495+rnd(-3.1,3.1):rnd(-584,-408);
-   if(!onEW&&Math.abs(z+495)<7.5)continue; if(onEW&&Math.abs(x-1505)<7)continue;
-   const mh=new THREE.Mesh(new THREE.CircleGeometry(0.55,12),mhMat);
-   mh.rotation.x=-Math.PI/2; mh.position.set(x,1.425,z); gCity.add(mh);
-   const rim=new THREE.Mesh(new THREE.RingGeometry(0.55,0.68,12),mat("#788089"));
-   rim.rotation.x=-Math.PI/2; rim.position.set(x,1.424,z); gCity.add(rim);
-  }
-  const patchMat=new THREE.MeshLambertMaterial({color:"#666e75",transparent:true,opacity:0.5});
-  for(let i=0;i<16;i++){ const onEW=hash2(i*7.7,2.9)>0.5;
-   const x=onEW?rnd(1424,1588):1505+rnd(-2.4,2.4), z=onEW?-495+rnd(-2.8,2.8):rnd(-580,-412);
-   if(!onEW&&Math.abs(z+495)<8)continue; if(onEW&&Math.abs(x-1505)<7.5)continue;
-   const p=new THREE.Mesh(new THREE.PlaneGeometry(rnd(2,4.6),rnd(1.4,3)),patchMat);
-   p.rotation.x=-Math.PI/2; p.rotation.z=rnd(0,3.1); p.position.set(x,1.422,z); gCity.add(p);
-  }
-  /* stop lines on the approaches to the central crossing */
-  box(0.55,0.05,3.6,"#f7f7f2",1510.9,1.44,-497.6,gCity,false);
-  box(3.6,0.05,0.55,"#f7f7f2",1502.6,1.44,-489.9,gCity,false);
- }
- /* avenue centre dashes + a crosswalk at the central crossing */
- for(let x=1420;x<=1592;x+=9){ if(Math.abs(x-1505)<8)continue; box(3.4,0.05,0.4,"#f5f2e4",x,1.44,-495,gCity,false); }
- for(let z=-584;z<=-408;z+=9){ if(Math.abs(z+495)<8)continue; box(0.4,0.05,3.4,"#f5f2e4",1505,1.44,z,gCity,false); }
- for(let i=-2;i<=2;i++){ box(3.2,0.05,0.62,"#f7f7f2",1505,1.44,-488+i*1.15,gCity,false); box(0.62,0.05,3.2,"#f7f7f2",1498+i*1.15,1.44,-495,gCity,false); }
+ /* v14: the avenues' sidewalks, manholes, tar patches, stop lines, centre
+    dashes and crosswalks all live inside the road structure now (above) —
+    the loose boxes and discs that used to float over the old avenue boxes
+    are gone. */
  /* avenue lamps: the city stays lit all night */
  for(let x=1432;x<=1592;x+=40)addLampPost(x,-489.8,gCity,1.3);
  for(let x=1452;x<=1572;x+=40)addLampPost(x,-500.2,gCity,1.3);
@@ -4724,6 +5244,11 @@ function buildHamlet(h){
  const g=new THREE.Group(); g.userData.gy=1.15; scene.add(g); hamletGroups.push(g);
  const terr=groundMesh(h.x,h.z,132,132,46,46,(x,z)=>{ const v=hamletGround(h,x,z); return v===null?-2.4:v; },stdCol);
  g.add(terr);
+ /* v14: every hamlet gets a real street — one structured road (carriageway
+    with baked edge lines, raised paved sidewalks, kerbs) running past the
+    house row, so the village reads as a place built around a street, and
+    the hedge line now closes the plots BEHIND the north sidewalk */
+ buildRoad14([[h.x-27,h.z-5.5],[h.x+27,h.z-5.5]],4.4,{parent:g,hFn:(x,z)=>hamletGround(h,x,z),sw:1.3,dash:false,smooth:5});
  /* station platform + themed sign */
  box(11,0.5,3,"#c9ced2",h.x,1.35,h.z+13,g,false);
  box(11,0.9,0.3,h.col,h.x,2.6,h.z+11.6,g);
@@ -4747,7 +5272,7 @@ function buildHamlet(h){
    for(let i=0;i<3;i++){ const s=textSprite(pick(["🌷","🌼","🌹","🌻"]),80,0.75);
     s.position.set(px-0.6+i*0.6,py+1,pz); g.add(s); } });
   for(let hx=-13;hx<=13;hx+=3.4){ if(Math.abs(hx)<7.5)continue; /* hedge along the house street, gap at the station throat */
-   const hxw=h.x+hx, hzw=h.z-3.5, hy=hamletGround(h,hxw,hzw);
+   const hxw=h.x+hx, hzw=h.z-9.6, hy=hamletGround(h,hxw,hzw);
    if(hy!==null&&hy>0.5)box(3.1,0.6,0.5,"#557c46",hxw,hy+0.3,hzw,g,false); }
   /* plaza life: a second bench, a flower bed along the apron edge, a
      bicycle and a nobori banner in the town colour — every 駅前 gets a
@@ -4807,6 +5332,7 @@ function buildHamlet(h){
  box(2.2,0.16,0.6,"#a5713d",h.x-4.5,hamletGround(h,h.x-4.5,h.z+10)+0.55,h.z+10,g,false);
  /* trees: a real little wood behind the houses, not a token few */
  for(let i=0;i<10;i++){ const x=h.x+rnd(-40,40), z=h.z+rnd(-36,6); const gy=hamletGround(h,x,z);
+  if(Math.abs(z-(h.z-5.5))<5&&Math.abs(x-h.x)<30)continue; /* v14: keep trees off the new street */
   if(gy>0.6)v5Tree(x,z,rnd(0.9,1.45),undefined,g,gy); }
  /* v11 ground detail: the little islands stop being bare green discs */
  {
@@ -4816,6 +5342,7 @@ function buildHamlet(h){
   while(ti<90&&guard++<1400){ const x=h.x+rnd(-48,48), z=h.z+rnd(-44,30); const gy=hamletGround(h,x,z);
    if(gy===null||gy<0.75)continue;
    if(Math.abs(x-h.x)<15&&z<h.z+4&&z>h.z-16)continue;  /* house band */
+   if(Math.abs(z-(h.z-5.5))<4.4&&Math.abs(x-h.x)<29)continue;  /* v14: the street */
    if(Math.abs(x-h.x)<9&&z>h.z+5)continue;              /* station apron */
    if(h.water==="river"&&Math.abs(z-(h.z+7))<5.5)continue;
    if(h.water==="pond"&&Math.hypot(x-(h.x+15),z-(h.z+11))<11)continue;
@@ -4844,6 +5371,24 @@ function buildHamlet(h){
    if(gy>0.7)v5Tree(x,z,rnd(1,1.45),undefined,g,gy); }
   const ss=makeLabel("🏞️ 高嶺渓流",{h:0.65}); ss.position.set(h.x+16,hamletGround(h,h.x+16,h.z+2)+2.4,h.z+2); g.add(ss);
  }
+ /* v14: 岬町 dressing — a lighthouse on the east shore point and fishing
+    boats at anchor, so the new terminus reads as a working cape port */
+ if(h.id==="h_misaki"){
+  const lx=h.x+17, lz=h.z+14, ly=hamletGround(h,lx,lz);
+  const lh2=new THREE.Group(); lh2.position.set(lx,ly,lz); g.add(lh2);
+  const lb=new THREE.Mesh(new THREE.CylinderGeometry(1.3,1.8,6.8,10),mat("#f4f6f7")); lb.position.y=3.4; lb.castShadow=true; lh2.add(lb);
+  const ls2=new THREE.Mesh(new THREE.CylinderGeometry(1.45,1.58,1.5,10),mat("#e0564a")); ls2.position.y=4.6; lh2.add(ls2);
+  box(2.6,0.4,2.6,"#3a4a55",0,7,0,lh2);
+  const ll=new THREE.Mesh(new THREE.SphereGeometry(0.65,10,8),new THREE.MeshBasicMaterial({color:"#ffe9a0"})); ll.position.y=7.7; lh2.add(ll);
+  colliders.push({x:lx,z:lz,r:1.8});
+  const mls=makeLabel("🗼 岬の灯台",{h:0.65}); mls.position.set(lx,ly+9.6,lz); g.add(mls);
+  [[30,24,"#57b7cf"],[37,-4,"#f4f6f7"]].forEach(([dx,dz,cc])=>{
+   const b2=new THREE.Group();
+   box(3.4,0.6,1.6,cc,0,0.3,0,b2); box(3.7,0.26,1.9,"#fff6e8",0,0.66,0,b2);
+   box(0.9,0.5,0.9,"#8a5a2b",-0.8,0.85,0,b2,false);
+   b2.position.set(h.x+dx,0.05,h.z+dz); b2.rotation.y=dx*0.4; g.add(b2); });
+  addLampPost(h.x+9,h.z+10.5,g,hamletGround(h,h.x+9,h.z+10.5));
+ }
  /* onsen at ゆのさと */
  if(h.id==="h_yuno"){
   const ox=h.x-18,oz=h.z+2,oy=hamletGround(h,ox,oz);
@@ -4871,19 +5416,22 @@ function buildMainV5(){
  const R=(b)=>{ BUILDINGS3.push(b); makeHouse(b); };
  R({x:-53,z:16,w:9,d:8,type:"v5",v5kind:"ramen",n:"麺屋なみのり",ic:"🍜",c:"#e0564a"});
  R({x:48,z:18,w:9,d:8,type:"v5",v5kind:"sushi",n:"すし処うみづき",ic:"🍣",c:"#2f8fd0"});
- R({x:-58,z:30,w:9,d:8,type:"v5",v5kind:"cafe",n:"かふぇしおかぜ",ic:"☕",c:"#a5713d"});
- R({x:54,z:30,w:9,d:8,type:"v5",v5kind:"izakaya",n:"酒場よるねこ",ic:"🍶",c:"#5a4632"});
- /* --- mailbox + garden + bulletin board near home --- */
- box(0.5,1.1,0.4,"#c94f3f",-20,terrainH(-20,37)+0.55,37,scene);
- const ml=makeLabel("📬 ポスト",{h:0.55}); ml.position.set(-20,terrainH(-20,37)+2,37); scene.add(ml);
- colliders.push({x:-20,z:37,r:0.45});
- v5Props.push({x:-20,z:37,r:3,label:"📬 ポストを見る",fn:openMailbox});
- /* garden: 4 soil cells west of home */
- for(let i=0;i<4;i++){ const x=-36,z=32+i*2.6;
+ R({x:-58,z:31,w:9,d:8,type:"v5",v5kind:"cafe",n:"かふぇしおかぜ",ic:"☕",c:"#a5713d"});
+ R({x:54,z:31,w:9,d:8,type:"v5",v5kind:"izakaya",n:"酒場よるねこ",ic:"🍶",c:"#5a4632"});
+ /* --- mailbox + garden + bulletin board near home ---
+    v14: the garden and mailbox used to sit inside the z=38 carriageway;
+    both move into the home's own plot west / front-yard, clear of the
+    street structure */
+ box(0.5,1.1,0.4,"#c94f3f",-18,terrainH(-18,33.2)+0.55,33.2,scene);
+ const ml=makeLabel("📬 ポスト",{h:0.55}); ml.position.set(-18,terrainH(-18,33.2)+2,33.2); scene.add(ml);
+ colliders.push({x:-18,z:33.2,r:0.45});
+ v5Props.push({x:-18,z:33.2,r:3,label:"📬 ポストを見る",fn:openMailbox});
+ /* garden: 4 soil cells west of home, in a 2x2 bed clear of the sidewalk */
+ for(let i=0;i<4;i++){ const x=-41+(i%2)*2.7, z=29.5+Math.floor(i/2)*2.6;
   box(2,0.3,2.2,"#8a6a42",x,terrainH(x,z)+0.15,z,scene,false);
   v5Props.push({x:x,z:z,r:2.4,label:"🌱 畑をみる（"+(i+1)+"マス目）",fn:()=>openGardenCell(i)});
  }
- const gl2=makeLabel("🌱 おうちの畑",{h:0.6}); gl2.position.set(-36,terrainH(-36,30)+2.2,30); scene.add(gl2);
+ const gl2=makeLabel("🌱 おうちの畑",{h:0.6}); gl2.position.set(-39.6,terrainH(-39.6,27)+2.2,27); scene.add(gl2);
  /* bulletin board by the town sign */
  v5Props.push({x:12,z:19,r:3.4,label:"📰 島だより掲示板",fn:openBoard});
  /* ferry terminal at the pier */
