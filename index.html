@@ -135,7 +135,7 @@ body.playing #scr-title{display:none;}
 .hud>*{pointer-events:auto;}
 .hud .spacer{flex:1;}
 .icon-btn{width:44px;height:44px;border-radius:50%;border:none;background:#fff;box-shadow:var(--shadow);font-size:19px;flex:none;}
-#placeTag{position:absolute;top:calc(56px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:5;display:none;}
+#placeTag{position:absolute;top:calc(56px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:5;display:none;pointer-events:none;}
 #talkBox{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(150px + env(safe-area-inset-bottom));width:min(520px,92vw);background:rgba(255,253,246,.97);border-radius:16px;box-shadow:var(--shadow);
   padding:11px 13px;display:none;z-index:40;}
 #talkBox .who{font-weight:800;color:var(--teal-d);font-size:14px;}
@@ -158,6 +158,12 @@ body.playing #scr-title{display:none;}
 #fishUI{position:absolute;left:0;right:0;bottom:0;z-index:36;display:none;flex-direction:column;align-items:center;gap:6px;
   padding:6px calc(12px + env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));pointer-events:none;}
 #fishUI>*{pointer-events:auto;}
+/* v19: purely informational overlays must never eat touches — a label
+   that silently swallows the first swipe/tap reads as "UIが反応しない".
+   Only real controls (buttons, selects, the HUD icon buttons) take
+   pointer events; chips, status lines and place tags are see-through. */
+#fishUI .status-line,#fishUI .sub-status{pointer-events:none;}
+.hud .chip{pointer-events:none;}
 .status-line{text-align:center;font-weight:800;font-size:18px;min-height:26px;padding:4px 16px;background:rgba(255,253,246,.92);border-radius:999px;box-shadow:var(--shadow);max-width:92vw;}
 .sub-status{text-align:center;color:#fff;font-weight:700;font-size:13px;min-height:18px;text-shadow:0 1px 3px rgba(10,40,60,.55);}
 .select-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;}
@@ -182,7 +188,7 @@ body.playing #scr-title{display:none;}
 .catchlog div{padding:2px 0;border-bottom:1px dashed #e3efed;}
 /* boat / car overlay */
 #boatUI{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));z-index:36;display:none;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:96vw;}
-#boatInfo{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(86px + env(safe-area-inset-bottom));z-index:35;display:none;background:rgba(255,253,246,.92);border-radius:999px;padding:5px 14px;font-weight:800;font-size:13.5px;box-shadow:var(--shadow);white-space:nowrap;}
+#boatInfo{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(86px + env(safe-area-inset-bottom));z-index:35;display:none;background:rgba(255,253,246,.92);border-radius:999px;padding:5px 14px;font-weight:800;font-size:13.5px;box-shadow:var(--shadow);white-space:nowrap;pointer-events:none;}
 #carUI{position:absolute;right:calc(16px + env(safe-area-inset-right));bottom:calc(108px + env(safe-area-inset-bottom));z-index:36;display:none;}
 #btnAccel{min-width:120px;min-height:64px;border-radius:20px;font-size:18px;}
 #btnAccel.holding{filter:brightness(1.12);transform:scale(.97);}
@@ -284,7 +290,7 @@ setTimeout(function(){ if(!window.__bootDone){ var s=document.getElementById("bo
  <div class="title-inner">
   <span class="title-fish">🐠</span>
   <div class="logo">つり島<span style="font-size:29px">🎣</span><span class="en">FISHING ISLANDS</span></div>
-  <div class="ver-badge">バージョン 18（3D）</div>
+  <div class="ver-badge">バージョン 19（3D）</div>
   <div id="titleToday" class="auto-note"></div>
   <div id="loadErr">⚠️ 3Dライブラリを読み込めなかったよ。<br>通信環境を確認して、もう一度読み込んでね。<br><button class="btn coral" id="btnReload">🔄 再読み込み</button></div>
   <div class="name-row"><span>🧑</span><input type="text" id="nameInput" maxlength="8" placeholder="なまえ（8文字まで）" autocomplete="off" /></div>
@@ -1011,8 +1017,8 @@ let curScreen="title";
 let gameStarted=false; /* CSS rotate fallback only applies once the game has started */
 function show(id){ document.querySelectorAll(".screen").forEach(s=>s.classList.remove("on")); $(id).classList.add("on");
  curScreen=id.replace("scr-",""); window.scrollTo(0,0); }
-function openPanel(id){ $(id).classList.add("on"); }
-function closePanels(){ document.querySelectorAll(".panel").forEach(p=>p.classList.remove("on")); }
+function openPanel(id){ $(id).classList.add("on"); resetInputs(); }
+function closePanels(){ document.querySelectorAll(".panel").forEach(p=>p.classList.remove("on")); resetInputs(); }
 document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>{ closePanels(); se("pop"); }));
 /* ================= HUD ================= */
 function refreshHud(){
@@ -1086,7 +1092,10 @@ const colliders=[]; /* {x,z,r} circles */
 const CAM_BLOCKERS=[]; /* {g,hw,hd,hgt} buildings: the camera may not sink below a roof (v11) */
 const POND={x:-72,z:-6,r:15};
 const RIVER_PTS=[[-14,-84],[-17,-64],[-16,-46],[-11,-24],[-8,0],[-6,22],[-4,44],[-2,66],[0,86]];
-const BRIDGES=[{x:-5.4,z:22,hw:8.5,hd:3.4,y:1.8},{x:-13.4,z:-40,hw:8.5,hd:3.4,y:3.6}];
+const BRIDGES=[{x:-5.4,z:22,hw:8.5,hd:3.4,y:1.8},{x:-13.4,z:-40,hw:8.5,hd:3.4,y:3.6},
+ /* v19: the z=38 shopping street crosses the same river with no bridge at
+    all — its road dip was the second cut street. Same deck as z=24. */
+ {x:-4.7,z:38,hw:8.5,hd:3.4,y:1.8}];
 const BUILDINGS3=[
  {x:-26,z:31.2,w:11,d:9,type:"home",n:"マイホーム",ic:"🏠",c:"#e88a6a"},
  {x:26,z:31.2,w:11,d:9,type:"homeP",n:"ともだちの家",ic:"🏡",c:"#7ab8e8"},
@@ -1112,14 +1121,14 @@ const BUILDINGS3=[
  {x:-150,z:48.6,w:9,d:8,type:"house2",n:"はやしさん家",ic:"🏠",c:"#f2b8b8",plate:"はやし"},
  {x:-186,z:48.6,w:9,d:8,type:"house2",n:"おおたさん家",ic:"🏠",c:"#b0c8e8",plate:"おおた"},
  {x:-132,z:48.6,w:9,d:8,type:"house2",n:"にしさん家",ic:"🏠",c:"#e8d8f2",plate:"にし"},
- {x:-168,z:49.6,w:10,d:8,type:"food",n:"西の食堂",ic:"🍜",c:"#e89a5a"},
+ {x:-141,z:33,w:10,d:8,type:"food",n:"西の食堂",ic:"🍜",c:"#e89a5a"}, /* v19: was at (-168,49.6), centred on the north-south street; then at (-168,60), where the shore falls away and its doorstep was under water; then at (-141,30), whose collider margin ate the causeway's north lane. Now at (-141,33): clear of the causeway, with its door opening onto the east-west street */
  /* v14 block infill: the lots the old scatter left empty — along the
     causeway, the north-east district and the farm road — so no street in
     town runs through bare grass any more */
  {x:-120,z:36,w:9,d:8,type:"house2",n:"はたさん家",ic:"🏠",c:"#f2d38a",plate:"はた"},
  {x:-96,z:35,w:9,d:8,type:"house2",n:"くまさん家",ic:"🏠",c:"#a8d8a0",plate:"くま"},
  {x:-110,z:13,w:9,d:8,type:"house2",n:"そらさん家",ic:"🏠",c:"#a0c8f2",plate:"そら"},
- {x:128,z:40,w:9,d:8,type:"house2",n:"のうかさん家",ic:"🏠",c:"#ffd9a0",plate:"のうか"},
+ {x:114,z:32,w:9,d:8,type:"house2",n:"のうかさん家",ic:"🏠",c:"#ffd9a0",plate:"のうか"}, /* v19: was at (128,40) on the inlet shore — its doorstep was at water level (gy≈0) and unreachable; moved inland to dry ground */
  {x:76,z:36,w:9,d:8,type:"house2",n:"みなとさん家",ic:"🏠",c:"#f2c9a0",plate:"みなと"},
  {x:56,z:-16,w:9,d:8,type:"house2",n:"きたさん家",ic:"🏠",c:"#b8d8b0",plate:"きた"},
  {x:72,z:-8,w:9,d:8,type:"house2",n:"ひがしさん家",ic:"🏠",c:"#f2a8c0",plate:"ひがし"},
@@ -1130,7 +1139,7 @@ const BUILDINGS3=[
  {x:238,z:152,w:9,d:8,type:"house2",n:"なぎさん家",ic:"🏠",c:"#f2c9a0",plate:"なぎ"},
  {x:258,z:156,w:9,d:8,type:"house2",n:"ゆうがさん家",ic:"🏠",c:"#d8b8e8",plate:"ゆうが"},
 ];
-const PARKINGS=[{x:-30,z:46,n:"自宅前"},{x:104,z:16,n:"港の駐車場"},{x:24,z:56,n:"砂浜の駐車場"},{x:-158,z:31,n:"西町の駐車場"},{x:16,z:-106,n:"北の登山口"},{x:250,z:136,n:"南岬の駐車場"}];
+const PARKINGS=[{x:-30,z:46,n:"自宅前"},{x:104,z:16,n:"港の駐車場"},{x:24,z:56,n:"砂浜の駐車場"},{x:-150,z:31,n:"西町の駐車場"} /* v19: was (-158,31), inside 西凪駅's footprint */,{x:16,z:-106,n:"北の登山口"},{x:250,z:136,n:"南岬の駐車場"}];
 const BENCHES3=[{x:6,z:29.4},{x:-40,z:56},{x:-11,z:47},{x:2.5,z:50.5}];
 const TREES3=[];
 function riverDist(x,z){
@@ -1198,14 +1207,31 @@ function terrainH(x,z){
  return h;
 }
 function groundY(x,z){
+ /* v19: hard decks FIRST. Bridge decks and the pier are structures built
+    OVER the ground the other functions describe, but they were checked
+    last: roadHeight14 (terrain + a few cm) shadowed the river bridges,
+    so both town streets were cut at the river (feet followed the road
+    dip into the channel, gy<0.14, impassable), and the TRUNK_E1
+    corridor's falloff zone shadowed the pier, drowning its east half —
+    the boat-boarding end of the pier could not be stood on at all. */
+ for(const b of BRIDGES){ if(Math.abs(x-b.x)<b.hw&&Math.abs(z-b.z)<b.hd) return b.y; }
+ if(x>106&&x<143&&Math.abs(z-6)<2.8) return 0.72; /* pier deck */
  const rh=(typeof roadHeight14==="function")?roadHeight14(x,z):null; if(rh!==null)return rh; /* v14: stand on the road structure */
  const ch=(typeof corridorH==="function")?corridorH(x,z):null; if(ch!==null)return ch; /* v15: causeway land is real land */
  const vg=(typeof v5Ground==="function")?v5Ground(x,z):null; if(vg!==null&&vg!==undefined)return vg;
- if(x>106&&x<143&&Math.abs(z-6)<2.8) return 0.72; /* pier deck */
- for(const b of BRIDGES){ if(Math.abs(x-b.x)<b.hw&&Math.abs(z-b.z)<b.hd) return b.y; }
  return terrainH(x,z);
 }
 function waterTypeAt(x,z){
+ /* v19: off the main island, the v5 ground is the ONLY authority. The old
+    code fell through to the main island's terrainH when v5Water said
+    "land" — and terrainH is deep sea everywhere off the home island, so
+    the whole city / resort / hamlets read as open water: the action
+    button offered fishing in the middle of town and building doors
+    (checked after the water cast) could never be reached there. */
+ if(typeof v5AreaAt==="function"&&typeof v5Water==="function"){
+  const a=v5AreaAt(x,z);
+  if(a&&a!=="main")return v5Water(x,z);
+ }
  const vw=(typeof v5Water==="function")?v5Water(x,z):null; if(vw)return vw;
  if(Math.hypot(x-POND.x,z-POND.z)<POND.r+3) return "pond";
  if(riverDist(x,z)<6.5) return "river";
@@ -1722,6 +1748,7 @@ function makeHouse(b){
    box(aw,2.1,ad,wallC,ax,1.05,-0.4,g);
    const shed=box(aw+0.5,0.16,ad+0.5,roofColor,ax,2.26,-0.4,g); shed.rotation.z=aSide*-0.09;
    addWindow(g,ax,1.3,-0.4+ad/2+0.03,0,0.95,0.85);
+   colliders.push({x:b.x+ax,z:b.z-0.4,hw:aw/2+0.25,hd:ad/2+0.25}); /* v19: the annex is solid too */
   }
  }
  const sign=textSprite(b.ic,150,2.6); sign.position.set(0,4.35,b.d/2+0.9); g.add(sign);
@@ -1740,7 +1767,11 @@ function makeHouse(b){
   if(plateTxt){ const pl=makeLabel(plateTxt,{h:0.52}); pl.position.set(1.45,1.7,b.d/2+0.3); g.add(pl); }
  }
  scene.add(g);
- colliders.push({x:b.x,z:b.z,r:Math.max(b.w,b.d)*0.40}); /* ~80% of the visual width */
+ /* v19: the collider is the wall footprint itself (foundation is w+0.5,
+    so half-extent + 0.3), not a circle of 40% of the long side — the
+    circle let players sink ~1 unit into long walls and stopped them
+    ~2 units short of short walls */
+ colliders.push({x:b.x,z:b.z,hw:b.w/2+0.3,hd:b.d/2+0.3});
  return g;
 }
 function makeRibbon(points,width,color,y,opacity,yOff){
@@ -2033,7 +2064,16 @@ function buildLandNetwork14(){
  buildBridge14(BRIDGE_E,2.3);
  /* roadside lamps along the highway and the south trunk */
  [-800,-560,-320,-80,160,400,640].forEach(x=>addLampPost(x,859.6,scene,corridorH(x,859.6)));
- [[86,150],[150,320],[215,520],[290,690]].forEach(([x,z])=>addLampPost(x,z,scene,corridorH(x,z)));
+ /* v19: these four lamps were placed by eye OFF the trunk line (up to
+    35 units east of it) — two stood in open sea with a collider in the
+    water. They are now computed FROM the polyline: on the line, offset
+    6.8 to the roadside, alternating sides. */
+ [[1,0.35,-1],[2,0.25,1],[2,0.75,-1],[3,0.3,1]].forEach(([si,t,side])=>{
+  const a=TRUNK_S[si], b=TRUNK_S[si+1]; if(!a||!b)return;
+  const dx=b[0]-a[0], dz=b[1]-a[1], m=Math.hypot(dx,dz)||1;
+  const x=a[0]+dx*t-dz/m*6.8*side, z=a[1]+dz*t+dx/m*6.8*side;
+  addLampPost(x,z,scene,corridorH(x,z));
+ });
  /* signs: the network reads as one prefectural road system */
  const sign=(txt,x,z,y)=>{ const sl=makeLabel(txt,{h:0.95,bg:"rgba(30,80,50,.88)",color:"#ffffff"}); sl.position.set(x,y,z); scene.add(sl); };
  sign("🛣️ 県道つり島線｜麗転・各町方面",34,86,corridorH(34,86)+3.4);
@@ -2246,7 +2286,7 @@ function buildWorld(){
     grounded shoulder instead of a sidewalk. Dirt tracks stay ribbons:
     they are unpaved paths, not streets. */
  const MAINRD=[[-56,24],[-20,24],[20,24],[60,24],[96,14],[102,6]];
- const CAUSE=[[-200,28],[-168,27],[-120,25],[-80,24],[-56,24]];
+ const CAUSE=[[-200,28],[-168,23],[-120,22],[-80,24],[-56,24]]; /* v19: the west segment used to run through 西凪駅's back wall (station box z 25.2..32.8 vs road centreline z≈26.7) — shifted south so the pavement clears the building (edge 25.3 < wall 25.5) and cars pass with room */
  const WVEST=[[-168,8],[-168,54]], WHIGH=[[-198,40],[-140,40]], SHOPST=[[-44,38],[-10,38],[30,38],[44,38]];
  const DIRT8=[[8,22],[8,-6],[6,-30],[5,-48]], DIRT24=[[24,26],[24,42],[24,54]];
  buildRoad14(MAINRD,5.4,{swMinus:false,cross:[{pts:CAUSE,rad:4.4},{pts:DIRT8,rad:2.1},{pts:DIRT24,rad:2.1}]});
@@ -2335,6 +2375,7 @@ function buildWorld(){
   if(Math.hypot(x-94,z+58)<7) continue;
   if(Math.hypot(x+8,z+224)<9) continue;                   /* summit */
   if(BUILDINGS3.some(b=>Math.abs(b.x-x)<b.w/2+2&&Math.abs(b.z-z)<b.d/2+2)) continue; /* v14: never inside a plot */
+  if(roadInfo(x,z)) continue; /* v19: never on a carriageway (the south trunk leaves the shore inside this scatter's range) */
   if(TREES3.some(t=>Math.hypot(t[0]-x,t[1]-z)<4.1)) continue;
   const wildBias=(x<-30||z<-30)?0.85:0.4;
   if(srand()>wildBias) continue;
@@ -2392,6 +2433,7 @@ function buildWorld(){
   const spots=[];
   for(let i=0;i<300&&spots.length<48;i++){ const x=rnd(-300,300), z=rnd(-280,180), h=terrainH(x,z);
    if(h<-1||h>26) continue;
+   if(h>0.3&&roadInfo(x,z)) continue; /* v19: a rock with a collider must never land on a road */
    spots.push({x:x,z:z,h:h,rs:rnd(0.5,1.4),ry:rnd(0,3)});
    if(h>0.3)colliders.push({x:x,z:z,r:spots[spots.length-1].rs*0.6});
   }
@@ -2558,7 +2600,7 @@ function buildTownDetails(){
  /* v14: crosswalks are baked into the junction patches in buildWorld —
     the old floating stripe boxes are gone */
  /* street lamps along the roads */
- [[-40,20.6],[-16,20.6],[16,20.6],[40,20.6],[64,20.6],[-24,41.4],[8,41.4],[36,41.4],[100,16]].forEach(([x,z])=>{
+ [[-40,20.6],[-16,20.6],[16,20.6],[40,20.6],[58,20.8],[-24,41.4],[8,41.4],[36,41.4],[100,16]].forEach(([x,z])=>{ /* v19: the x=64 lamp stood at z=20.6 while the road bends south there (centreline z≈22.9) — on the asphalt; now at (58,20.8), on the kerb line */
   const y=gy(x,z);
   const pole=new THREE.Mesh(new THREE.CylinderGeometry(0.09,0.12,3.1,7),mat("#3a4a55"));
   pole.position.set(x,y+1.55,z); pole.castShadow=true; scene.add(pole);
@@ -2665,9 +2707,9 @@ function buildStreetProps(){
  [[-32,3.4,15,3.4],[36,2.6,17,3.2]].forEach(([x,z,w,d])=>{ const p=box(w,0.07,d,"#c6c1b4",x,gy(x,z)+0.05,z,scene,false); p.receiveShadow=true; });
  /* power poles with sagging-wire runs (straight segments) along the streets */
  const runs=[
-  [[-48,20.6],[-32,20.6],[-16,20.6],[0,20.6],[16,20.6],[32,20.6],[48,20.6],[64,21.5]],
+  [[-48,20.6],[-32,20.6],[-16,20.6],[0,20.6],[16,20.6],[32,20.6],[48,20.6],[64,19.5]], /* v19: last pole was at (64,21.5), 1.3 from the bent road's centreline — in the carriageway; now on the kerb (centreline z≈22.9 there, kerb ≈19.5) */
   [[11.4,-36],[11.4,-20],[11.4,-4],[11,10]],
-  [[-196,24.5],[-180,24.5],[-164,24.5],[-148,24.5]],
+  [[-196,23.9],[-180,22.8],[-164,20.7],[-148,19.5]], /* v19: poles followed the old causeway kerb (z=24.5); the road moved south, so the poles now step down along the new south kerb (centreline−3.5) */
  ];
  const wirePts=[];
  runs.forEach(run=>{
@@ -2711,7 +2753,7 @@ function buildStreetProps(){
   colliders.push({x:x,z:z,r:0.65});
  });
  /* litter bins where people gather */
- [[6,19.2],[30,29],[-14,19.4],[58,27.4],[-2,41.2],[106,11],[-160,23.5],[20,50.5],[174,70]].forEach(([x,z])=>{ const y=gy(x,z);
+ [[6,19.2],[30,29],[-14,19.4],[58,27.4],[-2,41.2],[106,11],[-160,19.9],[20,50.5],[174,70]].forEach(([x,z])=>{ const y=gy(x,z); /* v19: the 西凪 bin was at (-160,23.5), on the rerouted causeway's centreline; now on its south kerb */
   const b=new THREE.Mesh(new THREE.CylinderGeometry(0.33,0.29,0.74,9),mat("#4a6b52"));
   b.position.set(x,y+0.37,z); b.castShadow=true; scene.add(b);
   const lid=new THREE.Mesh(new THREE.CylinderGeometry(0.36,0.36,0.09,9),mat("#38523e"));
@@ -2727,7 +2769,9 @@ function buildStreetProps(){
   for(let x=-50;x<=56;x+=10.5){ if(clearOfLots(x,18.6))spots.push([x,18.6,terrainH(x,18.6),scene]); }
   for(let x=-44;x<=52;x+=13.5){ if(clearOfLots(x,29.6)&&Math.abs(x+26)>9&&Math.abs(x-26)>9&&Math.abs(x-54)>8&&Math.abs(x+44)>8)spots.push([x,29.6,terrainH(x,29.6),scene]); }
   for(let x=-40;x<=42;x+=12){ if(clearOfLots(x,33.6)&&Math.abs(x-54)>8)spots.push([x,33.6,terrainH(x,33.6),scene]); if(clearOfLots(x,42.4))spots.push([x,42.4,terrainH(x,42.4),scene]); }
-  for(let x=-192;x<=-146;x+=15){ if(clearOfLots(x,21.9))spots.push([x,21.9,terrainH(x,21.9),scene]); }
+  for(let x=-192;x<=-146;x+=15){ /* v19: this row stood at z=21.9, the OLD causeway's south kerb — the rerouted road (centreline z 27.5→23.5 here) now runs through it. Plant 4.2 south of the NEW centreline. */
+   const cz=x<=-168?28+(x+200)*(-5/32):23+(x+168)*(-1/48), tz=cz-4.2;
+   if(clearOfLots(x,tz))spots.push([x,tz,terrainH(x,tz),scene]); }
   const n=spots.length;
   if(n){
    const trIM=new THREE.InstancedMesh(new THREE.CylinderGeometry(0.16,0.24,1.6,7),mat("#6e4c2c"),n);
@@ -2748,7 +2792,7 @@ function buildStreetProps(){
  }
  /* parked cars: on the west-town and port parking pads (v14: the old west
     spots stood in the vertical street's carriageway) */
- [[-159,29,0.12,"#8a4a3a"],[-159,33,-0.15,"#5a6e7e"],[103,15,0.3,"#d8b84a"]].forEach(([x,z,ry,cc])=>{
+ [[-150,28.5,0.12,"#8a4a3a"],[-150,33.5,-0.15,"#5a6e7e"],[103,15,0.3,"#d8b84a"]].forEach(([x,z,ry,cc])=>{ /* v19: the west pair stood at (-159,29/33) — one inside 西凪駅's walls, its collider blocking the causeway; both now sit on the relocated west parking lot */
   const c=makeCarMesh(cc); c.position.set(x,gy(x,z)+0.05,z); c.rotation.y=ry; scene.add(c);
   colliders.push({x:x,z:z,r:1.7});
  });
@@ -2763,7 +2807,7 @@ function buildStreetProps(){
   bar(0.07,0.42,0.07,-0.45,0.72,0,0); bar(0.3,0.07,0.16,"#4a3a2c",-0.5,0.95,0,0);
   return g;
  }
- [[52,17.2,0.4,"#c9533f"],[-19.5,19.6,-0.3,"#3f6ab8"],[29,1.2,0.9,"#57a047"],[-160,21.8,0.2,"#e0a83f"]].forEach(([x,z,ry,cc])=>{
+ [[52,17.2,0.4,"#c9533f"],[-19.5,19.6,-0.3,"#3f6ab8"],[29,1.2,0.9,"#57a047"],[-153.5,30,0.2,"#e0a83f"]].forEach(([x,z,ry,cc])=>{ /* v19: the 西凪 bike leaned at (-160,21.8), mid-carriageway after the causeway moved; now by the station's east wall */
   const b=makeBike(cc); b.position.set(x,gy(x,z),z); b.rotation.y=ry; scene.add(b);
   colliders.push({x:x,z:z,r:0.5});
  });
@@ -2823,7 +2867,7 @@ function buildOuterAreas(){
  }
  const farmSign=makeLabel("🌾 田んぼ",{h:0.7}); farmSign.position.set(158,gy(158,66)+2.2,66); scene.add(farmSign);
  /* west town street lamps */
- [[-150,22.5],[-186,22.5],[-150,37.5],[-186,37.5]].forEach(([x,z])=>{ const y=gy(x,z);
+ [[-152,19.3],[-186,22.5],[-150,37.5],[-186,37.5]].forEach(([x,z])=>{ const y=gy(x,z); /* v19: the SE lamp was at (-150,22.5), the old causeway's corner — the rerouted road's centreline runs through it now; moved to the new south kerb */
   const pole=new THREE.Mesh(new THREE.CylinderGeometry(0.09,0.12,3.1,7),mat("#3a4a55"));
   pole.position.set(x,y+1.55,z); pole.castShadow=true; scene.add(pole);
   const lamp=new THREE.Mesh(new THREE.SphereGeometry(0.3,10,8),new THREE.MeshBasicMaterial({color:"#ffe9a0"}));
@@ -3026,7 +3070,7 @@ function bindInputs(){
   if(k==="arrowup"||k==="w")keys.up=true; if(k==="arrowdown"||k==="s")keys.down=true;
   if(k==="arrowleft"||k==="a")keys.left=true; if(k==="arrowright"||k==="d")keys.right=true;
   if(k===" ")keys.accel=true;
-  if((k===" "||k==="enter")&&curScreen==="game"&&MODE==="world"&&!anyPanelOpen()){ e.preventDefault(); if(actCtx)actCtx.fn(); }
+  if((k===" "||k==="enter")&&curScreen==="game"&&MODE==="world"&&!inputLocked()){ e.preventDefault(); if(actCtx)actCtx.fn(); }
   if(k===" "&&MODE==="fish"&&FST&&FST.phase==="mash"){ e.preventDefault(); mashTap(); }
  });
  window.addEventListener("keyup",e=>{
@@ -3039,6 +3083,30 @@ function bindInputs(){
  document.addEventListener("dblclick",e=>e.preventDefault(),{passive:false});
 }
 function anyPanelOpen(){ return !!document.querySelector(".panel.on"); }
+/* ============ v19: input lock, centralised ============
+   "急に歩けなくなる / 勝手に歩き続ける" had several separate causes, each
+   with its own ad-hoc gate: panels checked anyPanelOpen(), the train /
+   ferry ride overlay checked nothing (keyboard input kept walking the
+   player behind the overlay), the car ignored panels entirely, and a
+   joystick / key / accel state could survive the interaction that was
+   supposed to end it (finger lifted while a panel covered the stick,
+   app switched mid-hold), leaving a phantom input held forever.
+   Now there is ONE lock test and ONE reset:
+   - inputLocked(): panels, or the ride overlay, own the input.
+   - resetInputs(): every held input drops to neutral. Called whenever
+     the lock engages (panel open, ride start), whenever it releases
+     (panels closed, ride end), and on blur / hide, so no state can leak
+     across a transition in either direction. */
+let rideActive=false;
+function inputLocked(){ return anyPanelOpen()||rideActive; }
+function resetInputs(){
+ joyVec={x:0,y:0,active:false}; keys={}; accelHeld=false;
+ const kb=$("joyKnob"); if(kb)kb.style.transform="translate(-50%,-50%)";
+ const ac2=$("btnAccel"); if(ac2)ac2.classList.remove("holding");
+ const rl=$("btnReel"); if(rl)rl.classList.remove("holding");
+}
+window.addEventListener("blur",()=>resetInputs());
+document.addEventListener("visibilitychange",()=>{ if(document.hidden)resetInputs(); });
 function inputVec(){
  let x=joyVec.x, y=joyVec.y;
  if(keys.left)x-=1; if(keys.right)x+=1; if(keys.up)y-=1; if(keys.down)y+=1;
@@ -3053,17 +3121,60 @@ function inputVec(){
    combined with the old auto-follow, made forward feel reversed.) */
 function stickAngle(iv){ return camYaw+Math.atan2(-iv.x,-iv.y); }
 /* ================= COLLISION / MOVEMENT ================= */
+/* Colliders come in two shapes: circles {x,z,r} for round things (trees,
+   rocks, posts) and boxes {x,z,hw,hd} for buildings / towers, whose
+   rectangular footprint a circle could never match — the old circle for a
+   house (r = 40% of the long side) let players sink into the long walls
+   while stopping them in mid-air in front of the short ones. A box entry
+   tests the point expanded by the mover's radius, so the stop distance is
+   the wall face + body radius in every direction. */
 function collide(x,z,r){
- for(const c of colliders){ const d=Math.hypot(x-c.x,z-c.z); if(d<c.r+r) return c; }
+ for(const c of colliders){
+  if(c.hw!==undefined){ if(Math.abs(x-c.x)<c.hw+r&&Math.abs(z-c.z)<c.hd+r) return c; }
+  else { const d=Math.hypot(x-c.x,z-c.z); if(d<c.r+r) return c; }
+ }
  return null;
 }
-function tryMove(ent,nx,nz,r,isCarMode){
- const gy=groundY(nx,nz);
- if(!isCarMode){
-  if(gy<0.14) return false; /* water */
- } else {
-  if(gy<0.14||gy>3.4) return false;
+/* Is this a spot a walker can stand on and act from? Used for arrivals:
+   a teleport / spawn point must satisfy this, or be moved until it does. */
+function spotSafe(x,z,r){
+ return groundY(x,z)>=0.2&&!collide(x,z,r||0.7);
+}
+/* Nearest standable spot to (x,z), searching outward in a spiral. Arrival
+   points are authored against the map, but random tower lots and future
+   edits can put a wall on one; resolving through here (plus the escape
+   rule in tryMove) makes "arrived and could never move again" impossible
+   instead of merely unlikely. */
+function findSafe(x,z){
+ if(spotSafe(x,z,0.7))return {x:x,z:z};
+ for(let rad=1;rad<=16;rad+=0.8){
+  for(let a=0;a<10;a++){ const th=a/10*Math.PI*2+rad;
+   const nx=x+Math.cos(th)*rad, nz=z+Math.sin(th)*rad;
+   if(spotSafe(nx,nz,0.7))return {x:nx,z:nz}; }
  }
+ return {x:x,z:z};
+}
+/* Is this point on a built driving surface (road ribbon or corridor)?
+   The car's 3.4 height limit exists to keep it off the mountainsides;
+   the prefectural roads legitimately climb past it (the 岬峠 pass road
+   tops out over 6), so on a real road surface the limit does not apply. */
+function onRoadSurface(x,z){
+ const rh=(typeof roadHeight14==="function")?roadHeight14(x,z):null; if(rh!==null)return true;
+ const ch=(typeof corridorH==="function")?corridorH(x,z):null; return ch!==null;
+}
+function tryMove(ent,nx,nz,r,isCarMode){
+ /* Escape rule: if the mover is ALREADY somewhere invalid (inside a
+    collider, in water, past the car's slope limit — a bad teleport, an
+    old save, a building that grew around a parked car), let it move
+    freely this step so it can always walk/drive out. Without this, a
+    single bad landing froze the player forever, because every small
+    step's destination was still inside the same collider. */
+ const gy0=groundY(ent.x,ent.z);
+ const invalid=(x,z,gy)=>collide(x,z,r)||gy<0.14||(isCarMode&&gy>3.4&&!onRoadSurface(x,z));
+ if(invalid(ent.x,ent.z,gy0)){ ent.x=nx; ent.z=nz; return true; }
+ const gy=groundY(nx,nz);
+ if(gy<0.14) return false; /* water */
+ if(isCarMode&&gy>3.4&&!onRoadSurface(nx,nz)) return false;
  if(collide(nx,nz,r)) return false;
  ent.x=nx; ent.z=nz; return true;
 }
@@ -3115,7 +3226,7 @@ function startLoop(){ if(!running){ running=true; lastTs=0; requestAnimationFram
 const ROADS=[
  {pts:[[-56,24],[-20,24],[20,24],[60,24],[96,14],[102,6]],w:5.4,cross:[[8,24],[-20,24]],flatS:true},
  {pts:[[-44,38],[44,38]],w:4.6,cross:[[24,38],[8,38]]},
- {pts:[[-200,28],[-168,27],[-120,25],[-80,24],[-56,24]],w:5.0,cross:[[-168,27],[-100,25.5]]},
+ {pts:[[-200,28],[-168,23],[-120,22],[-80,24],[-56,24]],w:5.0,cross:[[-168,23],[-100,23]]}, /* v19: keep in sync with CAUSE in buildWorld (the built road) — this copy had kept the old line through 西凪駅's wall after the road moved south */
  {pts:[[-168,8],[-168,54]],w:4.4,cross:[[-168,40]]},
  {pts:[[-198,40],[-140,40]],w:4.4,cross:[[-168,40]]},
  {pts:[[1412,-495],[1600,-495]],w:9,cross:[[1505,-495]]},
@@ -3135,8 +3246,16 @@ function segInfo(px,pz,ax,az,bx,bz){ const dx=bx-ax,dz=bz-az,L2=dx*dx+dz*dz||1; 
  const cx=ax+dx*t,cz=az+dz*t; return {d:Math.hypot(px-cx,pz-cz),cx:cx,cz:cz,tx:dx/Math.sqrt(L2),tz:dz/Math.sqrt(L2)}; }
 function roadInfo(x,z){ let best=null;
  for(const r of ROADS)for(let i=0;i<r.pts.length-1;i++){ const s=segInfo(x,z,r.pts[i][0],r.pts[i][1],r.pts[i+1][0],r.pts[i+1][1]);
-  if(!best||s.d<best.d)best={d:s.d,cx:s.cx,cz:s.cz,road:r}; }
- if(best&&best.d<best.road.w/2+1.35){ best.nx=(x-best.cx)/(best.d||1); best.nz=(z-best.cz)/(best.d||1); return best; }
+  if(!best||s.d<best.d)best={d:s.d,cx:s.cx,cz:s.cz,tx:s.tx,tz:s.tz,road:r}; }
+ if(best&&best.d<best.road.w/2+1.35){
+  /* v19: the normal used to be (x-c)/max(d,1) — for a point ON the
+     centreline (d≈0) that is the zero vector, so roadSnap pushed by
+     ~nothing and gave up, leaving the point (and any NPC target that
+     landed there) standing in the carriageway. Use the segment's own
+     perpendicular when there is no offset to speak of. */
+  if(best.d>0.01){ best.nx=(x-best.cx)/best.d; best.nz=(z-best.cz)/best.d; }
+  else { best.nx=-best.tz; best.nz=best.tx; }
+  return best; }
  return null; }
 function roadSnap(x,z){ let p=[x,z];
  /* Snap clear of the carriageway with margin to spare: aim for w/2+2.2 from
@@ -3240,7 +3359,7 @@ function updateWorld(dt,t,ts){
  /* --- on foot --- */
  const iv=inputVec();
  const speed=8.2;
- player.moving=iv.mag>0.08&&!anyPanelOpen();
+ player.moving=iv.mag>0.08&&!inputLocked();
  if(player.moving){
   const ang=stickAngle(iv);
   const nx=player.x+Math.sin(ang)*speed*iv.mag*dt;
@@ -3475,8 +3594,12 @@ try{
 updateOrientation();
 /* ================= CAR ================= */
 function updateCar(dt,t){
- const iv=inputVec();
- const want=(accelHeld||keys.accel)?1:0;
+ /* the car obeys the same central input lock as walking: opening a panel
+    (shop, confirm…) while driving cuts the throttle and the steering
+    instead of letting the car cruise on behind the sheet */
+ const locked=inputLocked();
+ const iv=locked?{x:0,y:0,mag:0}:inputVec();
+ const want=!locked&&(accelHeld||keys.accel)?1:0;
  if(iv.mag>0.15){
   const targetA=stickAngle(iv);
   let diff=(targetA-car.heading)%(Math.PI*2); if(diff>Math.PI)diff-=Math.PI*2; if(diff<-Math.PI)diff+=Math.PI*2;
@@ -3589,7 +3712,7 @@ function buildTraffic(){
  if(trafficBuilt)return; trafficBuilt=true;
  makeTrafficCar("#c8cdd2",[[-52,22.65],[58,22.65]],7.5,0,false);
  makeTrafficCar("#a33f35",[[58,25.35],[-52,25.35]],7,40,false);
- makeTrafficCar("#3f5a78",[[-196,29.6],[-168,28.6],[-120,26.6],[-80,25.6],[-58,25.4]],8,90,false);
+ makeTrafficCar("#3f5a78",[[-196,27.5],[-168,24.4],[-120,23.4],[-80,25.4],[-58,25.4]],8,90,false); /* v19: follows the rerouted causeway (was driving the old line through 西凪駅's back wall) */
  makeTrafficCar("#d8d3c8",[[1420,-497.6],[1592,-497.6]],9,0,false);
  makeTrafficCar("#7a8894",[[1592,-492.4],[1420,-492.4]],9,120,false);
  makeTrafficCar("#4a4f55",[[1507.4,-584],[1507.4,-406]],8.5,60,false);
@@ -3658,15 +3781,21 @@ function currentAction(){
  }};
  /* pier end: board boat */
  if(px>124&&Math.abs(pz-6)<5)return{label:"⛵ 船に乗る",fn:()=>enterBoat()};
+ /* building doors (stand south of building) — v19: doors outrank the
+    water cast and NPC talk. The cast scan fans 13 units past the player
+    and happily finds the river behind the fish shop or the pond behind
+    池ノ畔駅, so standing IN a doorway offered fishing instead of
+    entering — several doors near water were effectively unusable. A
+    player standing in the door strip is at the door; fishing water is
+    never more than a step away outside the strip. */
+ const b=BUILDINGS3.find(bb=>Math.abs(px-bb.x)<bb.w/2+1.6&&pz>bb.z+bb.d/2-0.6&&pz<bb.z+bb.d/2+3.4);
+ if(b)return{label:b.ic+" "+(b.type==="home"?"家に入る":b.type==="homeP"?"家を訪問":b.n+"に入る"),fn:()=>enterBuilding(b)};
  /* water cast */
  const cast=nearestWaterCast();
  if(cast)return{label:"🎣 ここで釣る（"+SPOTS[spotFromWater(cast.wt)].n+"）",fn:()=>startFishing(spotFromWater(cast.wt),cast)};
  /* NPC */
  const npc=npcRt.find(n=>Math.hypot(n.x-px,n.z-pz)<3.4);
  if(npc)return{label:"💬 "+npc.def.n+"と話す",fn:()=>talkTo(npc)};
- /* building doors (stand south of building) */
- const b=BUILDINGS3.find(bb=>Math.abs(px-bb.x)<bb.w/2+1.6&&pz>bb.z+bb.d/2-0.6&&pz<bb.z+bb.d/2+3.4);
- if(b)return{label:b.ic+" "+(b.type==="home"?"家に入る":b.type==="homeP"?"家を訪問":b.n+"に入る"),fn:()=>enterBuilding(b)};
  /* bench */
  const bench=BENCHES3.find(bb=>Math.hypot(bb.x-px,bb.z-pz)<3);
  if(bench)return{label:"🪑 ベンチで休む",fn:restBench};
@@ -4143,10 +4272,18 @@ function updateBoatInfo(){
 function nearestShadow(){
  return seaShadows.find(s=>Math.hypot(s.x-boat.x,s.z-boat.z)<3.4)||null;
 }
+/* deep enough to float, on EVERY landmass: main-island terrain and the
+   v5 grounds (resort / city / hamlets) both count as land */
+function boatWaterAt(x,z){
+ if(terrainH(x,z)>=-0.55)return false;
+ const vg=(typeof v5Ground==="function")?v5Ground(x,z):null;
+ if(vg!==null&&vg!==undefined&&vg>=-0.55)return false;
+ return true;
+}
 function updateBoat(dt,t){
  const iv=inputVec();
  boat.moving=iv.mag;
- if(iv.mag>0.08&&!anyPanelOpen()){
+ if(iv.mag>0.08&&!inputLocked()){
   if(S.fuel<=0){ toast("⛽ ガソリン切れ！港で給油しよう"); }
   else {
    const targetA=stickAngle(iv);
@@ -4154,9 +4291,13 @@ function updateBoat(dt,t){
    boat.heading+=clamp(diff,-1.9*dt,1.9*dt);
    const sp=13*iv.mag;
    const nx=boat.x+Math.sin(boat.heading)*sp*dt, nz=boat.z+Math.cos(boat.heading)*sp*dt;
-   if(terrainH(nx,nz)<-0.55){ boat.x=nx; boat.z=nz; }
-   else if(terrainH(nx,boat.z)<-0.55){ boat.x=nx; }
-   else if(terrainH(boat.x,nz)<-0.55){ boat.z=nz; }
+   /* v19: the boat's land test used terrainH alone — the main island's
+      height function — so the resort, the hamlet islets and the city
+      waterfront (all v5Ground land) were open water to the boat, and it
+      sailed straight through their shores and buildings */
+   if(boatWaterAt(nx,nz)){ boat.x=nx; boat.z=nz; }
+   else if(boatWaterAt(nx,boat.z)){ boat.x=nx; }
+   else if(boatWaterAt(boat.x,nz)){ boat.z=nz; }
    fuelAcc+=dt; if(fuelAcc>2.4){ fuelAcc=0; S.fuel=Math.max(0,S.fuel-1); refreshHud(); }
    netSendPos();
   }
@@ -4311,8 +4452,15 @@ function renderRecord(){
    return `<div class="kv"><span>${n.ic} ${n.n}</span><span class="heart">${hearts}</span></div>`; }).join("");
 }
 /* ================= ONLINE (PeerJS) ================= */
-const NET_PREFIX="fishingislands-"; const GAME_VER="18";
-let net={peer:null,conn:null,isHost:false,code:null,partner:null,lastPing:0,everConnected:false,joinTimer:null,joinTries:0,hostTries:0};
+const NET_PREFIX="fishingislands-"; const GAME_VER="19";
+let net={peer:null,conn:null,isHost:false,code:null,partner:null,lastPing:0,everConnected:false,joinTimer:null,joinTries:0,hostTries:0,
+ /* v19 (net-flow audit): auto-reconnect + resend bookkeeping.
+    pending[] queues important messages (catch notices) while the data
+    channel is down and flushes them on the next "open"; autoTries caps
+    automatic rejoin attempts; noRetry is set on a version mismatch,
+    where reconnecting can never help; helloDone stops the two hellos
+    from answering each other forever. */
+ pending:[],autoTries:0,reTimer:null,noRetry:false,helloDone:false};
 /* PeerJS cloud (0.peerjs.com) + STUN + free TURN relay, so NAT越えでもつながりやすくする */
 const PEER_OPTS={debug:0,host:"0.peerjs.com",port:443,path:"/",secure:true,config:{iceServers:[
  {urls:"stun:stun.l.google.com:19302"},
@@ -4321,6 +4469,21 @@ const PEER_OPTS={debug:0,host:"0.peerjs.com",port:443,path:"/",secure:true,confi
  {urls:"turn:openrelay.metered.ca:443",username:"openrelayproject",credential:"openrelayproject"},
  {urls:"turns:openrelay.metered.ca:443?transport=tcp",username:"openrelayproject",credential:"openrelayproject"}
 ]}};
+/* v19: nlog was CALLED everywhere in the net code but never defined —
+   every call threw ReferenceError. Worst case: netStartJoin() hit it
+   before registering the peer "open" handler, so joining a room died
+   on the spot, every time ("オンラインに繋げない"の正体). Host-side it
+   silently ate the arrival toast and status refresh. Define it once,
+   here: append to the on-panel log, capped, never throwing. */
+function nlog(msg){
+ try{
+  const el=$("netLog"); if(!el)return;
+  const time=new Date(); const hh=String(time.getHours()).padStart(2,"0"), mm=String(time.getMinutes()).padStart(2,"0");
+  el.textContent+=hh+":"+mm+" "+msg+"\n";
+  const lines=el.textContent.split("\n"); if(lines.length>60)el.textContent=lines.slice(lines.length-60).join("\n");
+  el.scrollTop=el.scrollHeight;
+ }catch(e){}
+}
 function peerErrJP(type){
  switch(type){
   case "peer-unavailable": return "相手が見つからない（コードが違うか、相手がまだルームを作っていない）";
@@ -4362,10 +4525,37 @@ function netMakePeer(fullId){
  return p;
 }
 function netWireConn(c){
- net.conn=c;
- c.on("open",()=>{ clearTimeout(net.joinTimer); nlog("🟢 相手とつながった！"); net.everConnected=true; netSendHello(); netStatusUI(); toast("👥 オンライン接続！"); });
- c.on("data",d=>netOnData(d));
- c.on("close",()=>{ nlog("🔴 相手が切断した"); net.partner=null; netStatusUI(); toast("相手が切断しました"); });
+ /* v19: a retry (or a second guest) replaces the connection — close the
+    old one first, or its late "open" could resurrect a stale partner
+    and double-send hellos on a dead channel */
+ if(net.conn&&net.conn!==c){ try{net.conn.close();}catch(e){} }
+ net.conn=c; net.helloDone=false;
+ c.on("open",()=>{ if(net.conn!==c)return; clearTimeout(net.joinTimer); clearTimeout(net.reTimer);
+  const wasReconnect=net.autoTries>0; net.autoTries=0;
+  nlog(wasReconnect?"🟢 再接続できた！":"🟢 相手とつながった！"); net.everConnected=true; netSendHello();
+  /* resend whatever important messages were queued while offline */
+  if(net.pending.length){ const q=net.pending.splice(0,net.pending.length); let sent=0;
+   q.forEach(m=>{ try{ c.send(m); sent++; }catch(e){} });
+   if(sent)nlog("📤 送信待ちだった "+sent+" 件を再送した"); }
+  netStatusUI(); toast("👥 オンライン接続！"); });
+ c.on("data",d=>{ if(net.conn===c)netOnData(d); });
+ c.on("close",()=>{ if(net.conn!==c)return; nlog("🔴 相手が切断した"); net.conn=null; net.partner=null; netStatusUI();
+  if(net.noRetry){ toast("バージョン違いのため切断しました"); return; }
+  toast("相手が切断しました");
+  /* v19: auto-reconnect. The host keeps its peer open, so a returning
+     guest lands on the still-listening "connection" handler — nothing
+     to do but say so. The guest rejoins the same room code after a
+     short wait, up to 4 times, then reports why it gave up. A manual
+     disconnect replaces the whole net object, so this never fires
+     after the player chose to leave. */
+  if(!net.everConnected||!net.code)return;
+  if(net.isHost){ nlog("🕐 相手の再接続を待っています（ルームは開いたまま）"); return; }
+  if(net.autoTries>=4){ nlog("🔴 自動再接続をあきらめました。ネット環境を確認して「🔄 再接続」を押してね"); toast("🔴 再接続できなかった…「再接続」を押してね"); return; }
+  net.autoTries++;
+  nlog("🔄 3秒後に自動で再接続します（"+net.autoTries+"/4回目）");
+  clearTimeout(net.reTimer);
+  net.reTimer=setTimeout(()=>{ if(net.conn||!net.code||net.noRetry)return; $("joinCode").value=net.code; net.joinTries=0; netStartJoin(); },3000);
+ });
  c.on("error",e=>nlog("⚠️ 接続エラー: "+e));
  c.on("iceStateChanged",st=>{ nlog("ICE: "+st);
   if(st==="disconnected")nlog("🟡 一時的な切断かも…様子見中（すぐ切断扱いにしない）");
@@ -4382,18 +4572,41 @@ function netSendPos(){ const now=performance.now(); if(now-posThrottle<140)retur
    cx:+car.x.toFixed(2), cz:+car.z.toFixed(2), cheading:+car.heading.toFixed(2)}); }
 function netBroadcastCatch(f,size){
  S.sharedCatch++;
- if(net.conn&&net.conn.open)net.conn.send({t:"catch",fid:f.id,size:+size.toFixed(1),name:S.playerName||"つりびと"});
+ const msg={t:"catch",fid:f.id,size:+size.toFixed(1),name:S.playerName||"つりびと"};
+ if(net.conn&&net.conn.open)net.conn.send(msg);
+ /* v19: a catch made while the channel is down is an important message —
+    queue it and flush on the next connection "open" instead of losing it */
+ else if(net.everConnected&&!net.noRetry){ net.pending.push(msg); nlog("📥 切断中なので送信待ちに保存した（再接続時に送るよ）"); }
  addCatchLog("🎣 自分： "+f.n+" "+size.toFixed(1)+"cm");
 }
 function addCatchLog(txt){ const el=$("catchLog"); el.style.display="block"; const d=document.createElement("div"); d.textContent=txt; el.prepend(d); while(el.children.length>8)el.lastChild.remove(); }
 function netOnData(d){
  if(!d||!d.t)return;
- if(d.t==="hello"){ net.partner=Object.assign(net.partner||{},{name:d.name,ver:d.ver,tank:d.tank||[],catches:d.catches||0});
+ if(d.t==="hello"){
+   /* v19: version exchange is a gate, not a warning. On mismatch we
+      tell the partner WHY (a "bye" packet, so their screen explains it
+      too), log the reason here, and close — and set noRetry so the
+      auto-reconnect never loops two different versions together. */
+   if(d.ver!==GAME_VER){
+    nlog("⛔ バージョンが違うため切断します（自分 v"+GAME_VER+" / 相手 v"+(d.ver||"不明")+"）。お互い同じバージョンにそろえてね");
+    toast("⛔ バージョン違いで切断（自分 v"+GAME_VER+" / 相手 v"+(d.ver||"?")+"）");
+    net.noRetry=true;
+    try{ net.conn.send({t:"bye",why:"ver",ver:GAME_VER}); }catch(e){}
+    const cc=net.conn; setTimeout(()=>{ try{ cc&&cc.close(); }catch(e){} },200);
+    netStatusUI(); return;
+   }
+   net.partner=Object.assign(net.partner||{},{name:d.name,ver:d.ver,tank:d.tank||[],catches:d.catches||0});
    if(partnerTag)partnerTag.userData.setText(d.name||"ともだち");
    if(partnerHouseRoofMat&&d.house)partnerHouseRoofMat.color.set(d.house);
-   nlog("📩 相手の情報: "+d.name+" / ver "+d.ver+(d.ver!==GAME_VER?" ⚠️バージョン違い！":""));
-   if(d.ver!==GAME_VER)toast("⚠️ 相手とバージョンが違うかも（自分 v"+GAME_VER+"）");
-   netSendHello(); netSendState(); netStatusUI(); }
+   nlog("📩 相手の情報: "+d.name+" / ver "+d.ver+"（一致 ✅）");
+   /* answer the hello exactly once per connection: both sides send a
+      hello on "open", and answering every hello with another hello
+      would ping-pong forever and drown the channel. */
+   if(!net.helloDone){ net.helloDone=true; netSendHello(); netSendState(); }
+   netStatusUI(); }
+ else if(d.t==="bye"){ if(d.why==="ver"){ net.noRetry=true;
+   nlog("⛔ 相手のバージョン（v"+(d.ver||"?")+"）と違うため切断されました。自分は v"+GAME_VER+" です。同じバージョンにそろえてね");
+   toast("⛔ バージョン違いで切断されました（自分 v"+GAME_VER+"）"); } }
  else if(d.t==="pos"){ if(!net.partner)net.partner={};
    if(d.mode==="boat"){ net.partner.wx=d.bx; net.partner.wz=d.bz; }
    else { net.partner.wx=d.x; net.partner.wz=d.z; }
@@ -4426,6 +4639,7 @@ function netStartJoin(){
 }
 function netJoinAttempt(){
  if(!net.peer||net.isHost||!net.code)return;
+ if(net.peer.destroyed){ nlog("⚠️ 接続が壊れていたので作り直します"); netStartJoin(); return; }
  net.joinTries++;
  nlog("📤 接続を試み中…（"+net.joinTries+"回目）");
  const c=net.peer.connect(NET_PREFIX+net.code,{reliable:true});
@@ -4444,9 +4658,10 @@ function netJoinRetry(){
  clearTimeout(net.joinTimer);
  net.joinTimer=setTimeout(()=>netJoinAttempt(),2000);
 }
-$("btnHost").addEventListener("click",()=>netStartHost());
-$("btnJoin").addEventListener("click",()=>netStartJoin());
+$("btnHost").addEventListener("click",()=>{ net.noRetry=false; net.autoTries=0; netStartHost(); });
+$("btnJoin").addEventListener("click",()=>{ net.noRetry=false; net.autoTries=0; netStartJoin(); });
 $("btnReconnect").addEventListener("click",()=>{
+ net.noRetry=false; /* a manual retry is the player's call — clear the version-mismatch block */
  nlog("🔄 再接続を試みます");
  if(net.peer&&!net.peer.destroyed&&(net.isHost||net.conn)){ try{net.peer.reconnect();}catch(e){} }
  if(!net.isHost&&net.code){ $("joinCode").value=net.code; netStartJoin(); }
@@ -4454,7 +4669,7 @@ $("btnReconnect").addEventListener("click",()=>{
  netStatusUI();
 });
 $("btnResend").addEventListener("click",()=>{ netSendHello(); netSendState(); netSendPos(); nlog("📤 状態を手動再送した"); toast("状態を再送したよ"); });
-$("btnDisconnect").addEventListener("click",()=>{ askConfirm("🚪 切断","オンライン接続を切る？",()=>{ clearTimeout(net.joinTimer); if(net.conn)try{net.conn.close();}catch(e){} if(net.peer)try{net.peer.destroy();}catch(e){} net={peer:null,conn:null,isHost:false,code:null,partner:null,lastPing:0,everConnected:false,joinTimer:null,joinTries:0,hostTries:0}; nlog("🚪 切断した"); netStatusUI(); }); });
+$("btnDisconnect").addEventListener("click",()=>{ askConfirm("🚪 切断","オンライン接続を切る？",()=>{ clearTimeout(net.joinTimer); clearTimeout(net.reTimer); if(net.conn)try{net.conn.close();}catch(e){} if(net.peer)try{net.peer.destroy();}catch(e){} net={peer:null,conn:null,isHost:false,code:null,partner:null,lastPing:0,everConnected:false,joinTimer:null,joinTries:0,hostTries:0,pending:[],autoTries:0,reTimer:null,noRetry:false,helloDone:false}; nlog("🚪 切断した"); netStatusUI(); }); });
 $("btnOnlineTop").addEventListener("click",()=>{ openPanel("panelOnline"); netStatusUI(); });
 /* ================= NAV / SETTINGS ================= */
 function goWorld(){
@@ -4477,7 +4692,13 @@ function goWorld(){
  show("scr-game");
  document.body.classList.add("playing");
  $("joy").style.display="block"; $("btnCol").style.display="flex"; $("questMini").style.display="block";
- if(!renderer){ buildWorld(); player.y=groundY(player.x,player.z);
+ if(!renderer){ buildWorld();
+   /* v19: an old save (or a world that changed around the saved spot)
+      must never resume inside a wall / in the sea — nudge the spawn and
+      the parked car to the nearest standable ground before first frame */
+   if(!spotSafe(player.x,player.z,0.7)){ const s=findSafe(player.x,player.z); player.x=s.x; player.z=s.z; S.px=s.x; S.pz=s.z; }
+   player.y=groundY(player.x,player.z);
+   if(collide(car.x,car.z,1.3)||groundY(car.x,car.z)<0.14||groundY(car.x,car.z)>3.4){ const cs=findSafe(car.x,car.z); car.x=cs.x; car.z=cs.z; S.carX=cs.x; S.carZ=cs.z; }
    carG.position.set(car.x,groundY(car.x,car.z)+0.05,car.z);
    spawnPickups(); bindInputs(); }
  onResize(); startLoop(); startMusic("world"); netSendState();
@@ -4663,8 +4884,8 @@ const CITY={x0:1395,x1:1615,z0:-605,z1:-385,cx:1505,cz:-495};
 const ST_MAIN={
  shiosai:{n:"潮騒",x:58,z:20,desc:"始発駅。自宅のある漁村・潮騒町の玄関"},
  kawabe:{n:"川辺",x:-44,z:36,desc:"町の西の玄関。公園と畑が近い、川風の通る駅"},
- minato:{n:"湊",x:82,z:18,desc:"港町。フェリー乗り場と魚市場が近い"},
- sunahama:{n:"砂浜",x:32,z:48,desc:"砂浜の立ち釣りスポット最寄り"},
+ minato:{n:"湊",x:72,z:15,desc:"港町。フェリー乗り場と魚市場が近い"}, /* v19: was (82,18) — the station building (z-5) overlapped うみべさん家's plot, and resolveB shoved it south into the bending coast road, where its collider blocked the carriageway. (72,15) has no plot conflict, so the building stays put with its front on the road */
+ sunahama:{n:"砂浜",x:32,z:50,desc:"砂浜の立ち釣りスポット最寄り"}, /* v19: was z:48 — the building's box reached z=39.2, into the z=38 street's car path; z:50 clears the street fully */
  nishiumi:{n:"西凪",x:-160,z:34,desc:"西凪町の小さな駅"},
  yamanobori:{n:"山登",x:16,z:-96,desc:"北の山々への登山口"},
  ikenohotori:{n:"池ノ畔",x:-44,z:-2,desc:"眠の池のほとり。池釣りの名所"},
@@ -4672,14 +4893,21 @@ const ST_MAIN={
 const CITY_SPOTS={
  central:{n:"麗転",dx:0,dz:10,desc:"鈴田県の県庁所在地・麗転市の中心駅。デパートと駅前広場"},
  south:{n:"南麗転",dx:-60,dz:80,desc:"南の住宅街と公園"},
- market:{n:"市場前",dx:-70,dz:-30,desc:"大きな卸売市場の最寄り"},
+ market:{n:"市場前",dx:-70,dz:-14,desc:"大きな卸売市場の最寄り"},
  port:{n:"麗転港",dx:30,dz:95,desc:"都会の港。フェリーと海釣り"},
  park:{n:"海辺公園",dx:80,dz:80,desc:"海辺の公園と遊歩道"},
  hill:{n:"未来の丘",dx:85,dz:-70,desc:"高台の展望スポット"},
 };
 function stDestName(d){ if(d.main)return ST_MAIN[d.main].n; if(d.ham)return HAM[d.ham].n; if(d.city)return CITY_SPOTS[d.city].n; return PLACES.resort; }
 function stDestPos(d){
- if(d.main){ const s=ST_MAIN[d.main]; return {x:s.x,z:s.z}; }
+ if(d.main){ const s=ST_MAIN[d.main];
+  /* v19: arrive at the station building's actual front, not the nominal
+     timetable point — resolveB() can shift a building a unit or two
+     when plots collide, and the nominal point for 湊 ended up inside
+     the shifted station's wall face. The building is the ground truth. */
+  const b=BUILDINGS3.find(bb=>bb.type==="v5"&&bb.v5kind==="station"&&bb.n===s.n+"駅");
+  if(b)return {x:b.x,z:b.z+b.d/2+2.5};
+  return {x:s.x,z:s.z}; }
  if(d.ham){ const h=HAM[d.ham]; return {x:h.x,z:h.z+16}; }
  if(d.city){ const s=CITY_SPOTS[d.city]; return {x:CITY.cx+s.dx,z:CITY.cz+s.dz}; }
  return {x:RESORT.x-95,z:RESORT.z+18};
@@ -4790,6 +5018,10 @@ function resortGround(x,z){
 function cityGround(x,z){
  if(x<CITY.x0-30||x>CITY.x1+30||z<CITY.z0-30||z>CITY.z1+40)return null;
  let h=1.3;
+ /* v19: the outlying station platforms are 0.25-thick slabs (top ≈1.545);
+    stand on them instead of sinking ankle-deep (see hamletGround) */
+ if(typeof CITY_SPOTS!=="undefined"){ for(const k in CITY_SPOTS){ if(k==="central")continue; const s=CITY_SPOTS[k];
+  if(Math.abs(x-(CITY.cx+s.dx))<3&&Math.abs(z-(CITY.cz+s.dz-4))<1.1)h=Math.max(h,1.53); } }
  if(z>CITY.z1-6)h=1.3-(z-(CITY.z1-6))*0.22;         /* south waterfront slope */
  if(x<CITY.x0)h=Math.min(h,1.3-(CITY.x0-x)*0.3);
  if(x>CITY.x1)h=Math.min(h,1.3-(x-CITY.x1)*0.3);
@@ -4804,6 +5036,11 @@ function hamletGround(h,x,z){
  if(h.water==="pond"){ const pd=Math.hypot(dx-15,dz-11); if(pd<10)g=Math.min(g,lerp(-0.65,g,clamp((pd-6)/4,0,1))); }
  if(h.water==="river"){ const rd=Math.abs(dz-7); if(rd<4.2)g=Math.min(g,lerp(-0.6,g,clamp((rd-2.4)/1.8,0,1))); }
  if(h.water==="sea"){ if(dx>15)g=Math.min(g,1.15-(dx-15)*0.24); }
+ /* v19: the station platform is a 0.5-high box whose top is at 1.6, but
+    groundY never knew about it — walkers sank shin-deep into the
+    platform strip. Stand ON it: just under the box top to avoid
+    z-fighting the terrain skin */
+ if(Math.abs(dx)<5.5&&Math.abs(dz-13)<1.5)g=Math.max(g,1.58);
  return g;
 }
 function v5Ground(x,z){
@@ -4999,7 +5236,7 @@ function v5House(b,parent){
   }
  }
  (parent||scene).add(g);
- colliders.push({x:b.x,z:b.z,r:Math.max(b.w,b.d)*0.40});
+ colliders.push({x:b.x,z:b.z,hw:b.w/2+0.3,hd:b.d/2+0.3}); /* v19: box footprint, see makeHouse */
  return g;
 }
 function v5Tree(x,z,s,leaf,parent,baseY){
@@ -5228,8 +5465,12 @@ function buildCity(){
  B({x:1442,z:-448,w:12,d:9,type:"v5",v5kind:"hotel",n:"ホテル麗転",ic:"🏨",c:"#e8b84b",flatRoof:true});
  /* v17: the shopping mall on the south row — several tenants, one big roof */
  B({x:1470,z:-404,w:22,d:12,type:"v5",v5kind:"mall",n:"麗転モール そらとみ",ic:"🛍️",c:"#e88aa0",flatRoof:true});
- /* station building at central */
- B({x:1505,z:-512,w:13,d:8,type:"v5",v5kind:"station",n:"麗転駅",ic:"🚃",c:"#d84a3a",flatRoof:true});
+ /* station building at central — v19: it used to sit at x=1505, square
+    ON the north-south avenue (the avenue's centreline runs through its
+    footprint; road and walls clipped through each other and the street
+    was impassable there). It now stands east of the avenue like a real
+    station building beside its street. */
+ B({x:1522,z:-512,w:13,d:8,type:"v5",v5kind:"station",n:"麗転駅",ic:"🚃",c:"#d84a3a",flatRoof:true});
  /* v13: towers stand on a real lot grid, not a random scatter. Blocks align
     to the avenues; every lot has its own width, depth and height (taller
     toward the centre); some lots stay open as parking or a pocket park so
@@ -5253,13 +5494,20 @@ function buildCity(){
  for(let i=spots.length-1;i>=0;i--){ const sx=spots[i][0],sz=spots[i][1];
   if(Math.hypot(sx-1598,sz+574)<17)spots.splice(i,1);
   else if(sz>-428&&sz<-412&&sx>1454&&sx<1524)spots.splice(i,1); }
+ /* v19: and clear of every city station arrival / sign spot — a jittered
+    tower lot could otherwise land on the 市場前 forecourt (the arrival
+    point itself used to sit inside the market hall; both ends are now
+    protected, and teleportTo resolves any remaining overlap anyway) */
+ { const arr=Object.keys(CITY_SPOTS).map(k=>{ const s=CITY_SPOTS[k]; return [CITY.cx+s.dx,CITY.cz+s.dz]; });
+   for(let i=spots.length-1;i>=0;i--){ const sx=spots[i][0],sz=spots[i][1];
+    if(arr.some(a=>Math.hypot(sx-a[0],sz-a[1])<14))spots.splice(i,1); } }
  const towers=spots.filter(s=>s[2]>0);
  const im=new THREE.InstancedMesh(new THREE.BoxGeometry(9,1,9),new THREE.MeshLambertMaterial({map:facadeTex()}),towers.length);
  const M=new THREE.Matrix4(),Q=new THREE.Quaternion(),P=new THREE.Vector3(),Sc=new THREE.Vector3();
  const tintPal=["#e8ebee","#dfe3e6","#e6ddcf","#d5dde2","#eceae4","#cfd8de"];
  towers.forEach((s,i)=>{ P.set(s[0],1.3+s[2]/2,s[1]); Sc.set(s[4]/9,s[2],s[5]/9); Q.identity(); M.compose(P,Q,Sc); im.setMatrixAt(i,M);
   im.setColorAt(i,new THREE.Color(tintPal[Math.floor(hash2(s[0],s[1])*tintPal.length)]));
-  colliders.push({x:s[0],z:s[1],r:Math.max(s[4],s[5])*0.52});
+  colliders.push({x:s[0],z:s[1],hw:s[4]/2+0.25,hd:s[5]/2+0.25}); /* v19: box footprint (was a circle: corners leaked, faces floated) */
   CAM_BLOCKERS.push({x:s[0],z:s[1],hw:s[4]/2+0.9,hd:s[5]/2+0.9,top:1.3+s[2]+0.4}); });
  im.instanceMatrix.needsUpdate=true; if(im.instanceColor)im.instanceColor.needsUpdate=true; gCity.add(im);
  cityTowerMat=im.material;
@@ -5283,7 +5531,7 @@ function buildCity(){
    SP.set(s[0],1.3+hh/2,s[1]); SSc.set(0.85+hash2(s[1],s[0])*0.5,hh,0.85+hash2(s[0],s[1]*3.3)*0.4); SQ.identity();
    SM.compose(SP,SQ,SSc); sim.setMatrixAt(i,SM);
    sim.setColorAt(i,new THREE.Color(["#b9c2c9","#aeb9c2","#c2c9cd","#b4bfc7"][i%4]));
-   colliders.push({x:s[0],z:s[1],r:8});
+   colliders.push({x:s[0],z:s[1],hw:6.5*SSc.x+0.2,hd:5.5*SSc.z+0.2}); /* v19: box matching the scaled 13x11 mass */
    CAM_BLOCKERS.push({x:s[0],z:s[1],hw:7.5,hd:6.5,top:1.3+hh+0.4}); });
   sim.instanceMatrix.needsUpdate=true; if(sim.instanceColor)sim.instanceColor.needsUpdate=true; gCity.add(sim);
  }
@@ -5299,7 +5547,7 @@ function buildCity(){
   const tip=new THREE.Mesh(new THREE.SphereGeometry(0.5,8,8),new THREE.MeshBasicMaterial({color:"#ff5f4d"})); tip.position.y=36.2; tg.add(tip);
   box(11,0.5,11,"#b9bfc4",0,0.25,0,tg,false);
   const tl=makeLabel("🗼 麗転タワー",{h:0.95}); tl.position.set(1598,10.5,-567.5); gCity.add(tl);
-  colliders.push({x:1598,z:-574,r:5.2});
+  colliders.push({x:1598,z:-574,hw:5.8,hd:5.8}); /* v19: the 11x11 base plate, as a box */
   CAM_BLOCKERS.push({x:1598,z:-574,hw:5.8,hd:5.8,top:38});
   regLandmark(1598,-574,"🗼","麗転タワー","県庁所在地のシンボル。展望デッキから県全体が見渡せる");
  }
@@ -5321,7 +5569,7 @@ function buildCity(){
   }
  });
  /* glowing shopfront signs on the big venues (unlit material: they shine day and night, neon after dark) */
- [[1548,-526.6,"#ff5fd0","🕹️ プレイランド麗転"],[1435,-522.4,"#43d68a","🐟 麗転中央市場"],[1562,-456.4,"#ffc94d","🏬 麗転デパート"],[1505,-507.2,"#57b7cf","🚃 麗転駅"],[1470,-397.5,"#ff8ab0","🛍️ 麗転モール そらとみ"]].forEach(([x,z,cc,txt])=>{
+ [[1548,-526.6,"#ff5fd0","🕹️ プレイランド麗転"],[1435,-522.4,"#43d68a","🐟 麗転中央市場"],[1562,-456.4,"#ffc94d","🏬 麗転デパート"],[1522,-507.2,"#57b7cf","🚃 麗転駅"],[1470,-397.5,"#ff8ab0","🛍️ 麗転モール そらとみ"]].forEach(([x,z,cc,txt])=>{
   const bd=box(9.6,1.15,0.24,cc,x,2.95,z,gCity,false); bd.material=new THREE.MeshBasicMaterial({color:cc});
   const sl=makeLabel(txt,{h:0.82,bg:null,color:"#ffffff"}); sl.position.set(x,2.95,z+0.35); gCity.add(sl);
  });
@@ -5359,7 +5607,7 @@ function buildCity(){
  for(let x=1444;x<=1576;x+=44)addLampPost(x,-435.8,gCity,1.3);
  for(let x=1466;x<=1554;x+=44)addLampPost(x,-444.2,gCity,1.3);
  /* storefront spill at the venues */
- [[1435,-521.5],[1472,-539],[1548,-525.5],[1562,-455.5],[1442,-441.5],[1505,-506]].forEach(([x,z])=>addLampGlow(x,4,z,gCity,1.05));
+ [[1435,-521.5],[1472,-539],[1548,-525.5],[1562,-455.5],[1442,-441.5],[1522,-506]].forEach(([x,z])=>addLampGlow(x,4,z,gCity,1.05));
  /* street trees in regular rows on the avenue sidewalks + cars parked along the kerbs */
  for(let x=1424;x<=1588;x+=27){ if(Math.abs(x-1505)>10)v5Tree(x,-489.6,0.95,"#47884a",gCity,1.3); }
  for(let x=1437;x<=1588;x+=27){ if(Math.abs(x-1505)>10)v5Tree(x,-500.4,0.95,"#47884a",gCity,1.3); }
@@ -5537,6 +5785,8 @@ function buildHamlet(h){
  /* trees: a real little wood behind the houses, not a token few */
  for(let i=0;i<10;i++){ const x=h.x+rnd(-40,40), z=h.z+rnd(-36,6); const gy=hamletGround(h,x,z);
   if(Math.abs(z-(h.z-5.5))<5&&Math.abs(x-h.x)<30)continue; /* v14: keep trees off the new street */
+  if(roadInfo(x,z))continue; /* v19: nor on the prefectural highway — the z=866 road passes ~34 south of every hamlet centre, inside this scatter's range; a tree on its centreline blocked the whole road */
+  if(collide(x,z,1.2))continue; /* v19: nor inside a house / prop */
   if(gy>0.6)v5Tree(x,z,rnd(0.9,1.45),undefined,g,gy); }
  /* v11 ground detail: the little islands stop being bare green discs */
  {
@@ -5572,6 +5822,7 @@ function buildHamlet(h){
   addLampPost(h.x+9,h.z+10.5,g,hamletGround(h,h.x+9,h.z+10.5));
   addLampPost(h.x-14,h.z-2,g,hamletGround(h,h.x-14,h.z-2));
   for(let i=0;i<5;i++){ const x=h.x+rnd(-40,44), z=h.z+rnd(-38,-16); const gy=hamletGround(h,x,z);
+   if(roadInfo(x,z)||collide(x,z,1.2))continue; /* v19: same highway / house guard */
    if(gy>0.7)v5Tree(x,z,rnd(1,1.45),undefined,g,gy); }
   const ss=makeLabel("🏞️ 高嶺渓流",{h:0.65}); ss.position.set(h.x+16,hamletGround(h,h.x+16,h.z+2)+2.4,h.z+2); g.add(ss);
  }
@@ -5864,7 +6115,7 @@ function buildMainV5(){
   box(3.8,1.15,0.12,"#8fa9b5",0,1.02,1.82,hut,false); /* open serving counter, facing the beach */
   const awn=box(4.4,0.12,1.2,"#57b7cf",0,2.05,2.35,hut,false); awn.rotation.x=0.25;
   const hl=makeLabel("🏖️ 海の家 なぎさ",{h:0.66}); hl.position.set(hx,hy+4,hz+2.8); scene.add(hl);
-  colliders.push({x:hx,z:hz,r:2.7});
+  colliders.push({x:hx,z:hz,hw:3.1,hd:2.4}); /* v19: the hut is a 5.6x3.6 box, not a circle */
   [[-5.5,4.5,"#f0564a"],[5.8,5.5,"#ffc94d"]].forEach(([ox,oz,cc])=>{ const uy=terrainH(hx+ox,hz+oz);
    box(0.1,1.5,0.1,"#8a5a2b",hx+ox,uy+0.85,hz+oz,scene,false);
    const u=new THREE.Mesh(new THREE.ConeGeometry(1.5,1,8),mat(cc)); u.position.set(hx+ox,uy+1.75,hz+oz); u.castShadow=true; scene.add(u);
@@ -5893,7 +6144,7 @@ function buildMainV5(){
    box(0.15,3.7,0.09,"#8a5a2b",0,1.85,0,bg,false); box(0.85,2.3,0.05,"#f0ead6",0.45,2.3,0,bg,false); }
   SPIN18.push(blades);
   const wl=makeLabel("🌬️ 南岬の風車",{h:0.68}); wl.position.set(wx,wy+9.6,wz); scene.add(wl);
-  colliders.push({x:wx,z:wz,r:2});
+  colliders.push({x:wx,z:wz,hw:1.7,hd:1.7}); /* v19: tower base (r1.7 cylinder on a 2.3 box) */
   regLandmark(wx,wz,"🌬️","南岬の風車","南岬の丘で回る白い風車。新しい住宅地の目印");
  }
  /* existing main-island faces, registered so they announce + map-mark too */
@@ -5989,14 +6240,20 @@ function updateV5Chip(){
 function teleportTo(x,z){
  if(S.inCar){ S.inCar=false; $("carUI").style.display="none"; }
  if(boat.active)leaveBoatSilent();
- player.x=x; player.z=z; player.y=groundY(x,z); player.grounded=true;
- S.px=x; S.pz=z; camYaw=0.7; camPitch=0.46;
+ /* v19: never land inside a wall or in the water — resolve the arrival
+    point to the nearest standable spot first (station forecourts sit
+    close to buildings, and one city arrival used to land INSIDE the
+    market hall, freezing the player on arrival) */
+ const s=findSafe(x,z);
+ player.x=s.x; player.z=s.z; player.y=groundY(s.x,s.z); player.grounded=true; player.vy=0;
+ S.px=s.x; S.pz=s.z; camYaw=0.7; camPitch=0.46;
  save(); netSendPos(); refreshHud();
 }
 function leaveBoatSilent(){ boat.active=false; MODE="world"; boat.x=133; boat.z=6;
  $("boatUI").style.display="none"; $("boatInfo").style.display="none"; $("btnCol").style.display="flex"; $("questMini").style.display="block"; }
 let rideTimers=[];
 function showRide(opt){
+ rideActive=true; resetInputs(); /* the overlay owns the screen AND the input until arrival */
  const ov=$("rideOverlay");
  ov.className=opt.sea?"on sea":"on";
  $("rideTitle").textContent=opt.title;
@@ -6013,6 +6270,7 @@ function showRide(opt){
 function finishRide(opt){
  rideTimers.forEach(clearTimeout); rideTimers=[];
  $("rideOverlay").className="";
+ rideActive=false; resetInputs(); /* arrival: hand the input back, clean */
  if(opt.onDone)opt.onDone();
 }
 /* ---------- train ---------- */
