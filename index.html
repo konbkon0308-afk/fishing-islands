@@ -186,14 +186,9 @@ body.playing #scr-title{display:none;}
 #carUI{position:absolute;right:calc(16px + env(safe-area-inset-right));bottom:calc(108px + env(safe-area-inset-bottom));z-index:36;display:none;}
 #btnAccel{min-width:120px;min-height:64px;border-radius:20px;font-size:18px;}
 #btnAccel.holding{filter:brightness(1.12);transform:scale(.97);}
-/* rotate overlay */
-#rotateMsg{position:fixed;inset:0;z-index:500;background:linear-gradient(160deg,#57b7cf,#1fa8a0);color:#fff;display:none;
-  flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:10px;}
-#rotateMsg .ph{font-size:74px;animation:rot 2.2s ease-in-out infinite;}
-@keyframes rot{0%,25%{transform:rotate(0)}60%,100%{transform:rotate(90deg)}}
-/* portrait is a fully playable orientation now: the rotate-guidance overlay
-   never blocks the game (it stays display:none in every orientation). */
-body.rot-fallback #rotateMsg{display:none !important;}
+/* portrait is a fully playable orientation: there is no rotate-guidance
+   overlay at all (the old #rotateMsg block was removed in v16 — it claimed
+   the game was landscape-only, which is no longer true). */
 /* small badge shown while the CSS rotated display is doing the landscape job */
 #rotBadge{position:absolute;top:calc(96px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:25;display:none;
   background:rgba(25,55,70,.85);color:#fff;font-size:11.5px;font-weight:800;border-radius:999px;padding:4px 12px;pointer-events:none;white-space:nowrap;}
@@ -205,7 +200,7 @@ body.rot-fallback #rotBadge{display:block;}
    #app is sized with swapped viewport units and spun around its centre. */
 body.rot-fallback #app{inset:auto;left:50%;top:50%;width:100vh;width:100dvh;height:100vw;height:100dvw;
   transform-origin:50% 50%;transform:translate(-50%,-50%) rotate(90deg);}
-body.rot-fallback .sheet{max-height:94vw;}
+body.rot-fallback .sheet{width:min(680px,94vh);width:min(680px,94dvh);max-height:94vw;max-height:94dvw;}
 /* portrait play (body.portrait = device held upright, no rotated display):
    the HUD wraps into two rows, the stick and action buttons stay in thumb
    reach at the bottom, and panels become full-width bottom sheets. */
@@ -216,7 +211,7 @@ body.portrait .quest-mini{top:calc(150px + env(safe-area-inset-top));max-width:5
 body.portrait #v5chip{top:calc(226px + env(safe-area-inset-top));}
 body.portrait #joy{width:112px;height:112px;left:calc(14px + env(safe-area-inset-left));bottom:calc(18px + env(safe-area-inset-bottom));}
 body.portrait #btnCol{right:calc(12px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));}
-body.portrait #btnAct{min-width:146px;min-height:60px;font-size:17px;}
+body.portrait #btnAct{min-width:0;max-width:52vw;min-height:60px;font-size:16px;white-space:normal;line-height:1.3;padding:10px 14px;}
 body.portrait #carUI{bottom:calc(150px + env(safe-area-inset-bottom));}
 body.portrait .panel{align-items:flex-end;}
 body.portrait .sheet{width:100vw;max-width:100vw;max-height:92vh;border-radius:20px 20px 0 0;}
@@ -289,7 +284,7 @@ setTimeout(function(){ if(!window.__bootDone){ var s=document.getElementById("bo
  <div class="title-inner">
   <span class="title-fish">🐠</span>
   <div class="logo">つり島<span style="font-size:29px">🎣</span><span class="en">FISHING ISLANDS</span></div>
-  <div class="ver-badge">バージョン 15（3D）</div>
+  <div class="ver-badge">バージョン 16（3D）</div>
   <div id="loadErr">⚠️ 3Dライブラリを読み込めなかったよ。<br>通信環境を確認して、もう一度読み込んでね。<br><button class="btn coral" id="btnReload">🔄 再読み込み</button></div>
   <div class="name-row"><span>🧑</span><input type="text" id="nameInput" maxlength="8" placeholder="なまえ（8文字まで）" autocomplete="off" /></div>
   <div class="title-menu">
@@ -496,12 +491,6 @@ setTimeout(function(){ if(!window.__bootDone){ var s=document.getElementById("bo
 </div></div>
 
 <div id="toast"></div>
-<div id="rotateMsg">
-  <div class="ph">📱</div>
-  <div style="font-size:24px;font-weight:800">横画面にしてね！</div>
-  <div style="font-weight:700;line-height:1.7">Fishing Islands は横画面専用だよ。<br>スマホを横向きに回してね🎣</div>
-  <button class="btn sun" id="btnForceFs" style="margin-top:10px">🔄 横画面にする（強制）</button>
-</div>
 </div>
 <!-- ===== V5 PANELS ===== -->
 <style>
@@ -2971,7 +2960,7 @@ function bindInputs(){
  const joy=$("joy"), knob=$("joyKnob");
  let joyId=null;
  const setKnob=(dx,dy)=>{ knob.style.transform="translate(calc(-50% + "+dx+"px), calc(-50% + "+dy+"px))"; };
- joy.addEventListener("pointerdown",e=>{ joyId=e.pointerId; joy.setPointerCapture(e.pointerId); joyMove(e); });
+ joy.addEventListener("pointerdown",e=>{ joyId=e.pointerId; try{ joy.setPointerCapture(e.pointerId); }catch(err){} joyMove(e); });
  joy.addEventListener("pointermove",e=>{ if(e.pointerId===joyId)joyMove(e); });
  const joyEnd=e=>{ if(e.pointerId===joyId){ joyId=null; joyVec={x:0,y:0,active:false}; setKnob(0,0); } };
  joy.addEventListener("pointerup",joyEnd); joy.addEventListener("pointercancel",joyEnd);
@@ -4440,6 +4429,10 @@ function goWorld(){
     anything — updateOrientation() gates the fallback on the setting, and
     portrait simply plays as portrait. */
  rotArm=false; updateOrientation();
+ /* v16: re-apply the orientation verdict shortly after start as well, so a
+    slow WebView's late viewport settle cannot leave the portrait camera /
+    HUD (or the landscape fallback) unapplied. */
+ setTimeout(()=>{ updateOrientation(); onResize(); },350);
  setTimeout(()=>{ rotArm=true; updateOrientation(); onResize();
   if(document.body.classList.contains("rot-fallback")) toast("🔄 回転表示で横画面にしたよ（スマホは縦のままでOK）");
  },800);
@@ -4481,8 +4474,16 @@ function tryOrientationLock(){
  }catch(e){}
  if(lp&&typeof lp.then==="function"){
   lp.then(()=>{ osLockHeld=true; toast("🔄 横画面に固定したよ"); setTimeout(()=>{ updateOrientation(); onResize(); },80); })
-    .catch(()=>{ osLockHeld=false; rotFallbackNotice(); });
+    .catch(()=>{ osLockHeld=false;
+     /* v16: the OS lock is known to have failed — arm the CSS rotated
+        display right now instead of waiting for goWorld's 800ms backstop,
+        so 「横に固定」+「島へ行く」turns landscape immediately and reliably. */
+     if(gameStarted){ rotArm=true; updateOrientation(); onResize(); }
+     rotFallbackNotice(); });
  } else {
+  /* no orientation.lock API at all (iPhone Safari / in-app WebViews): the
+     lock can never take, so arm the rotated display at once when playing. */
+  if(gameStarted){ rotArm=true; updateOrientation(); onResize(); }
   rotFallbackNotice();
  }
 }
@@ -4520,7 +4521,6 @@ function startGame(){
 }
 $("btnStart").addEventListener("click",startGame);
 $("btnStartFs").addEventListener("click",startGame);
-$("btnForceFs").addEventListener("click",()=>{ if(curScreen==="title"){ startGame(); } else { forceLandscape(); } });
 $("btnRotateTitle").addEventListener("click",()=>{ toggleOrient(); });
 $("btnRotateHud").addEventListener("click",()=>{ if(S.orientMode!=="landscape"){ toggleOrient(); } else { forceLandscape(); } });
 $("btnHowTitle").addEventListener("click",()=>openPanel("panelHow"));
