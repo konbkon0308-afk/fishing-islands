@@ -290,7 +290,7 @@ setTimeout(function(){ if(!window.__bootDone){ var s=document.getElementById("bo
  <div class="title-inner">
   <span class="title-fish">🐠</span>
   <div class="logo">つり島<span style="font-size:29px">🎣</span><span class="en">FISHING ISLANDS</span></div>
-  <div class="ver-badge">バージョン 19（3D）</div>
+  <div class="ver-badge">バージョン 20（3D）</div>
   <div id="titleToday" class="auto-note"></div>
   <div id="loadErr">⚠️ 3Dライブラリを読み込めなかったよ。<br>通信環境を確認して、もう一度読み込んでね。<br><button class="btn coral" id="btnReload">🔄 再読み込み</button></div>
   <div class="name-row"><span>🧑</span><input type="text" id="nameInput" maxlength="8" placeholder="なまえ（8文字まで）" autocomplete="off" /></div>
@@ -448,13 +448,17 @@ setTimeout(function(){ if(!window.__bootDone){ var s=document.getElementById("bo
     <p>📅 <b>釣れる日・釣れない日</b><br>潮（大潮〜長潮）と曜日と天気で魚の活性が毎日変わる。タイトル画面・右上のチップ・掲示板に「今日は○○の日」とおすすめの釣り場が出るので、遠征の計画に使おう。</p>
     <p>⛵ <b>船</b><br>港の桟橋から船に乗って3Dの海へ。スティックで操船、ソナーで魚影を探して真上で釣ろう。遠くの深海ポイントでは夜に光る魚も…？</p>
     <p>🚗 <b>車</b><br>大人しいハッチバック。スティックでハンドル、アクセルボタン長押しで走る。道路と駐車スポットを走れるよ。</p>
-    <p>🏠 <b>島ライフ</b><br>自宅で寝ると日付が進みセーブ。季節は5日ごとに変わる。食堂のごはんは釣りボーナス付き。島民のお願いを叶えると仲良し度UP。貝殻や流木を拾ったり、ゴミ拾いでお小遣いも。</p>
+    <p>🏠 <b>島ライフ</b><br>自宅で寝ると日付が進みセーブ。季節は5日ごとに変わる。ごはんを食べると空腹度が回復して、体調管理にも大事。島民のお願いを叶えると仲良し度UP。貝殻や流木を拾ったり、ゴミ拾いでお小遣いも。</p>
+    <p>🚪 <b>おうち時間と学校（v20）</b><br>家や学校にはドアから実際に中に入れるよ。自宅にはベッド・キッチン・水槽があって、寝たり、生け簀の魚を料理したりできる。デパートやモールで家具を買うと自宅に置かれるよ。島民の家も訪問できて、在宅中なら家主とおしゃべり。学校は平日の日中だけ授業中で、子どもたちと先生が教室にいるよ。オンラインでは相手の家にも入れて、家の中で相手と会える！</p>
     <p>🎪 <b>イベント</b><br>3の倍数の日は「釣り大会」（その日一番の大物で賞金）、7日ごとは「島まつり」（お店が2割引＆特別な会話）。</p>
     <p>👥 <b>オンライン協力</b><br>右上の👥から4文字コードで合流。相手のアバターと車が見えて、お互いの家と水槽も訪問できる。釣果は共有カウント！</p>
     <p>🍀 <b>難易度</b><br>タイトル画面で「かんたんモード」と「オート合わせ」のON/OFFを切り替えられるよ。</p>
   </div>
     <p>🚃 <b>電車と旅行（v5）</b><br>天音島には4路線・全41駅のローカル線が走っているよ。駅で切符を買って、車窓の景色を眺めながら街から街へ。港からはフェリーで離島リゾート「夕凪島」へ、都会「麗転市」へは電車が直通。ホテルに泊まれば翌朝＆セーブの旅行気分。</p>
-    <p>🍜 <b>飲食店と寿司</b><br>ラーメン屋・カフェ・居酒屋、そして寿司屋では釣った魚を持ち込むと高値で握ってくれる「持ち込み寿司」が目玉。店ごとに違う釣りバフ付き。</p>
+    <p>🍜 <b>飲食店と寿司</b><br>ラーメン屋・カフェ・居酒屋、そして寿司屋では釣った魚を持ち込むと高値で握ってくれる「持ち込み寿司」が目玉。食事は空腹度を回復する生活の基本だよ。</p>
+    <p>⛩️ <b>お守り（潮騒神社）</b><br>釣りのご利益が欲しい時は、潮騒神社の鳥居わきの授与所へ。ここだけの特別なお守り（大漁・必釣・力のお守り）が、その日の釣りを助けてくれるよ。普通のお店の商品にバフはないからね。</p>
+    <p>🩺 <b>体調と病院（v20）</b><br>時間とともに空腹度が減っていく。お腹が空いたり、雨に濡れたり、夜更かしすると風邪などの病気になることも。薬はドラッグストア「しおかぜ」で、診察と治療は潮騒病院で。画面の🩺チップで今の体調と薬の在庫が見られるよ。</p>
+    <p>💴 <b>お金の価値（v20）</b><br>物価を現実の円に合わせて全面調整したよ。魚の買取、竿やエサ、食事、宿泊、電車やフェリーの運賃まで、ぜんぶ今の日本の感覚。セーブデータのお金も自動で新しい物価に換算済み。</p>
     <p>🕹️ <b>ゲーセン</b><br>麗転市の大型ゲーセンにはクレーンゲーム・太鼓リズム・スロットの3つ。チケットを貯めて景品（ぬいぐるみ・レアエサ）と交換。自宅に飾れるよ。</p>
     <p>🏠 <b>ホームの安心感</b><br>自宅前にはポスト（手紙や贈り物が届く）と小さな畑、野良猫もいる。よく眠ると翌日は釣りの調子が上がる。曜日と定休日、明日の天気予報、駅前の「島だより」掲示板もチェック。</p>
     <p>🗺️ <b>マップ</b><br>右上の🗺️ボタンで全体マップと路線図が開ける。自分の居場所と、オンライン時は相方の位置も分かるよ。</p>
@@ -534,7 +538,7 @@ setTimeout(function(){ if(!window.__bootDone){ var s=document.getElementById("bo
 </style>
 <div class="panel" id="panelTrain"><div class="sheet">
   <h2>🚃 電車に乗る <span class="chip" id="trainFrom">―</span><button class="x" data-close>✖</button></h2>
-  <p class="muted" id="trainInfo">路線を選んで、行き先の駅をタップ。運賃は距離制（1駅 60🪙＋基本100🪙）。電車は各駅停車、車窓から景色が流れるよ。</p>
+  <p class="muted" id="trainInfo">路線を選んで、行き先の駅をタップ。運賃は距離制（基本190🪙＋1駅 90🪙）。電車は各駅停車、車窓から景色が流れるよ。</p>
   <div class="tabs" id="trainTabs"></div>
   <div id="trainList"></div>
 </div></div>
@@ -606,7 +610,7 @@ const RARN=["","よくいる","ふつう","レア","激レア","伝説"];
 const RARC=["","#7fa6b0","#43a05a","#2f8fd0","#e08a00","#d84fd0"];
 /* fish: n name, sp spots, r rarity, mn/mx cm, pr base price, c colors, pt pattern (unused in v2 fight, kept for data compat),
    zn zone near/mid/far/any, tm time pref -1 any, wx weather pref -1 any, sn season pref -1 any, bt bait pref, ds desc */
-const F=(n,sp,r,mn,mx,pr,c,pt,zn,tm,wx,sn,bt,ds)=>({n,sp,r,mn,mx,pr,c,pt,zn,tm,wx,sn,bt,ds});
+const F=(n,sp,r,mn,mx,pr,c,pt,zn,tm,wx,sn,bt,ds)=>({n,sp,r,mn,mx,pr:pr*10,c,pt,zn,tm,wx,sn,bt,ds}); /* v20: pr authored in old coin units, stored ×10 so fish sell for realistic yen-scale prices */
 const FISH=[
 F("アジ",["sea","beach"],1,10,30,40,["#7ec8e3","#4a90b8"],1,"any",-1,-1,-1,"shrimp","群れで泳ぐ海の定番。唐揚げが最高。"),
 F("イワシ",["sea"],1,8,20,25,["#a8c8d8","#6a90a8"],0,"near",-1,-1,-1,"shrimp","キラキラ光る小魚。鳥も大好き。"),
@@ -695,46 +699,46 @@ F("イワナ・大和",["river"],5,30,55,4800,["#e8e4d8","#8f8872"],2,"mid",-1,-
 FISH.forEach((f,i)=>f.id=i);
 const RODS=[
  {n:"たけざお",pr:0,pow:1,line:14,ds:"最初の一本。素朴で丈夫。"},
- {n:"グラス竿",pr:350,pow:1.5,line:20,ds:"しなやかで扱いやすい入門竿。"},
- {n:"カーボン竿",pr:1300,pow:2.1,line:27,ds:"軽くて感度抜群。中級者の相棒。"},
- {n:"名人の竿",pr:4200,pow:2.9,line:35,ds:"島の名人が愛用した銘竿。"},
- {n:"龍神の竿",pr:13000,pow:4,line:46,ds:"伝説の大物にも負けない最強の竿。"},
+ {n:"グラス竿",pr:3500,pow:1.5,line:20,ds:"しなやかで扱いやすい入門竿。"},
+ {n:"カーボン竿",pr:13000,pow:2.1,line:27,ds:"軽くて感度抜群。中級者の相棒。"},
+ {n:"名人の竿",pr:42000,pow:2.9,line:35,ds:"島の名人が愛用した銘竿。"},
+ {n:"龍神の竿",pr:130000,pow:4,line:46,ds:"伝説の大物にも負けない最強の竿。"},
 ];
 const BAITS=[
  {id:"bread",n:"パン粉",pr:0,ds:"無料で無限。基本のエサ。"},
- {id:"shrimp",n:"オキアミ（5個）",pr:60,one:14,ds:"海の魚に人気。"},
- {id:"worm",n:"ミミズ（5個）",pr:60,one:14,ds:"川・池の魚に人気。"},
- {id:"lure",n:"ルアー（5個）",pr:130,one:30,ds:"獰猛な魚が襲いかかる。"},
- {id:"live",n:"生きエサ（5個）",pr:220,one:50,ds:"大物狙いの切り札。"},
- {id:"any",n:"まほうエサ（3個）",pr:300,one:110,ds:"なんでも寄ってくる不思議なエサ。"},
+ {id:"shrimp",n:"オキアミ（5個）",pr:600,one:140,ds:"海の魚に人気。"},
+ {id:"worm",n:"ミミズ（5個）",pr:600,one:140,ds:"川・池の魚に人気。"},
+ {id:"lure",n:"ルアー（5個）",pr:1300,one:300,ds:"獰猛な魚が襲いかかる。"},
+ {id:"live",n:"生きエサ（5個）",pr:2200,one:500,ds:"大物狙いの切り札。"},
+ {id:"any",n:"まほうエサ（3個）",pr:3000,one:1100,ds:"なんでも寄ってくる不思議なエサ。"},
  /* v17: more baits + a lure family. Lures are not eaten — predatory fish
     strike them, so they work differently from food baits (see chooseFish):
     any lure raises other lure-fish a little, the matching lure a lot. */
- {id:"ikanago",n:"イカナゴ（5個）",pr:80,one:18,ds:"海の小魚に大人気の小魚エサ。"},
- {id:"corn",n:"コーン（5個）",pr:50,one:12,ds:"池・川の魚が大好きな黄色い粒。"},
- {id:"minnow",n:"ミノー（3個）",pr:170,one:60,pack:3,ds:"小魚そっくりのルアー。池・港のハンターが襲う。"},
- {id:"spoon",n:"スプーン（3個）",pr:150,one:55,pack:3,ds:"キラキラ光る金属ルアー。渓流のマス類に効く。"},
- {id:"jig",n:"メタルジグ（3個）",pr:190,one:68,pack:3,ds:"重い金属ルアー。沖の青物・回遊魚に効く。"},
- {id:"fly",n:"毛針フライ（3個）",pr:120,one:45,pack:3,ds:"虫そっくりの毛針。川の上流の魚に効く。"},
+ {id:"ikanago",n:"イカナゴ（5個）",pr:800,one:180,ds:"海の小魚に大人気の小魚エサ。"},
+ {id:"corn",n:"コーン（5個）",pr:500,one:120,ds:"池・川の魚が大好きな黄色い粒。"},
+ {id:"minnow",n:"ミノー（3個）",pr:1700,one:600,pack:3,ds:"小魚そっくりのルアー。池・港のハンターが襲う。"},
+ {id:"spoon",n:"スプーン（3個）",pr:1500,one:550,pack:3,ds:"キラキラ光る金属ルアー。渓流のマス類に効く。"},
+ {id:"jig",n:"メタルジグ（3個）",pr:1900,one:680,pack:3,ds:"重い金属ルアー。沖の青物・回遊魚に効く。"},
+ {id:"fly",n:"毛針フライ（3個）",pr:1200,one:450,pack:3,ds:"虫そっくりの毛針。川の上流の魚に効く。"},
 ];
 const LURE_IDS=["lure","minnow","spoon","jig","fly"];
 const FOODS=[
- {n:"おにぎり定食",pr:120,buff:"bite",ds:"アタリが早くなる（今日中）"},
- {n:"海鮮丼",pr:300,buff:"rare",ds:"レアな魚が寄りやすい（今日中）"},
- {n:"名物カレー",pr:200,buff:"fight",ds:"ファイトが少し楽になる（今日中）"},
+ {n:"おにぎり定食",pr:680,ds:"おにぎりと味噌汁と小鉢の定食"},
+ {n:"海鮮丼",pr:1980,ds:"朝獲れの地魚がのった贅沢な丼"},
+ {n:"名物カレー",pr:980,ds:"食堂の名物。魚介だしが効いてる"},
 ];
 const CLOTHS=[
  {n:"ふつうの服",pr:0,c:"#57b7cf",ds:"いつものスタイル。"},
- {n:"麦わら帽子セット",pr:400,c:"#e8b84b",ds:"夏の釣り人スタイル。"},
- {n:"漁師の合羽",pr:900,c:"#e56a50",ds:"雨でもへっちゃら。"},
- {n:"星空パーカー",pr:1600,c:"#5a6ab8",ds:"夜釣りのお供に。"},
- {n:"黄金の釣り人装束",pr:5000,c:"#f0c94d",ds:"歩くたびに注目される。"},
+ {n:"麦わら帽子セット",pr:4000,c:"#e8b84b",ds:"夏の釣り人スタイル。"},
+ {n:"漁師の合羽",pr:9000,c:"#e56a50",ds:"雨でもへっちゃら。"},
+ {n:"星空パーカー",pr:16000,c:"#5a6ab8",ds:"夜釣りのお供に。"},
+ {n:"黄金の釣り人装束",pr:50000,c:"#f0c94d",ds:"歩くたびに注目される。"},
 ];
 const BOATUP={
- tank:{n:"燃料タンク",lv:["小","中","大","特大"],val:[20,35,55,85],pr:[0,600,1600,4000],ds:"最大燃料が増える"},
- sonar:{n:"ソナー",lv:["Lv1","Lv2","Lv3","Lv4"],val:[1,2,3,4],pr:[0,800,2200,5200],ds:"魚影を探せる範囲が広がる"},
+ tank:{n:"燃料タンク",lv:["小","中","大","特大"],val:[20,35,55,85],pr:[0,6000,16000,40000],ds:"最大燃料が増える"},
+ sonar:{n:"ソナー",lv:["Lv1","Lv2","Lv3","Lv4"],val:[1,2,3,4],pr:[0,8000,22000,52000],ds:"魚影を探せる範囲が広がる"},
 };
-const WELLUP=[{cap:10,pr:0},{cap:18,pr:700},{cap:28,pr:2000},{cap:45,pr:5000}];
+const WELLUP=[{cap:10,pr:0},{cap:18,pr:7000},{cap:28,pr:20000},{cap:45,pr:50000}];
 const TITLES=[[1,"かけだし釣り人"],[3,"島の釣り好き"],[5,"一人前の釣り師"],[8,"魚に好かれる人"],[12,"海の語り部"],[16,"伝説の釣り人"],[22,"つり島の主"],[30,"漁神"]];
 const NPCS=[
  {id:"sora",n:"ソラ",ic:"👧",col:"#f2a0b5",lines:["今日の海、キラキラしてるね！","大物釣れたら見せてね！","夕方の空が一番好きなんだ。"],fest:"お祭りだー！屋台の焼きそば食べた？"},
@@ -831,7 +835,7 @@ const NPC_ROUTES={
  mio:[[30,20],[30,20],[8,16],[24,42]],
  kai:[[100,10],[110,6],[-4,46],[36,12]],
  hana:[[17,16],[-2,44],[-40,10],[-16,44]],
- yuta:[[-2,46],[-2,46],[16,50],[-30,40]],
+ yuta:[[33,7],[37,9],[16,50],[-30,40]], /* v20: school hours are spent at つり島小学校 — he walks there in the morning and heads to the park after class */
  akari:[[-44,46],[4,14],[-6,48],[-18,44]],
  taro:[[98,2],[106,8],[94,10],[84,16]],
  sakura:[[-4,44],[0,20],[-8,50],[-160,36]],
@@ -907,7 +911,8 @@ const NPC_ROUTES={
 const SAVE_KEY="fishingIslandsSaveV1";
 let S;
 function defSave(){return{
- coins:150, xp:0, lv:1, day:1, timeMin:8*60, weather:0, weatherSeed:1,
+ coins:5000, xp:0, lv:1, day:1, timeMin:8*60, weather:0, weatherSeed:1,
+ hunger:80, sick:null, sickDay:0, meds:{}, maskDay:-1, onsenDay:-9, yen20:true,
  rod:0, rodsOwned:[0], baitInv:{bread:Infinity,shrimp:0,worm:0,lure:0,live:0,any:0}, bait:"bread",
  dex:{}, well:[], wellLv:0, tank:[],
  boat:{tank:0,sonar:0}, fuel:20, cloth:0, clothOwned:[0],
@@ -918,7 +923,7 @@ function defSave(){return{
  px:0, pz:34, sharedCatch:0,
  carX:-30, carZ:46, inCar:false, playerName:"つりびと", houseColor:"#e88a6a",
  easy:true, autoHook:true, orientMode:"auto", v2:true,
- tickets:0, plushies:[], garden:[null,null,null,null], mail:null,
+ tickets:0, plushies:[], furniture:[], garden:[null,null,null,null], mail:null,
  weatherTomorrow:-1, jobsDone:0, arcadePlays:0, wheelRides:0, hotelStays:0,
  trainRides:0, ferryRides:0, sushiCount:0, visitedStations:[],
 };}
@@ -927,6 +932,7 @@ function v5MigrateSave(){ if(!S)return; const d=defSave(); for(const k in d){ if
  /* v17: baits added in later versions get a 0 stock entry in old saves */
  if(S.baitInv)BAITS.forEach(b=>{ if(b.id!=="bread"&&S.baitInv[b.id]===undefined)S.baitInv[b.id]=0; }); }
 function load(){ try{ const j=localStorage.getItem(SAVE_KEY); if(j){ const old=JSON.parse(j); S=Object.assign(defSave(),old); if(S.baitInv) S.baitInv.bread=Infinity;
+   if(!old.yen20){ S.coins=Math.round((S.coins||0)*10); S.yen20=true; } /* v20: pre-yen saves convert to the new price scale */
    if(!old.v2){ /* v1 save: tile coords -> reset positions to v2 world spawn */ S.px=0; S.pz=34; S.carX=-30; S.carZ=46; S.inCar=false; }
    return; } }catch(e){} S=defSave(); }
 function save(){ try{ localStorage.setItem(SAVE_KEY,JSON.stringify(S)); }catch(e){} }
@@ -1042,7 +1048,7 @@ function ensureQuest(){
  const key=S.day;
  if(S.questDay!==key||!S.quest){
   const pool=FISH.filter(f=>f.r<=3&&(f.sn===-1||f.sn===seasonOf(key))&&f.sp.some(s=>["sea","river","pond","beach"].includes(s))); const f=pick(pool);
-  S.quest={fish:f.id,need:3,got:0,reward:250+f.r*120,claimed:false}; S.questDay=key;
+  S.quest={fish:f.id,need:3,got:0,reward:2500+f.r*1200,claimed:false}; S.questDay=key;
  }
 }
 let lastPhase=timeIdx();
@@ -1069,7 +1075,7 @@ function advanceDay(slept){
 }
 $("btnSleep").addEventListener("click",()=>{
  let msg="";
- if(isContest()&&S.contestBest>=60){ const prize=500; addCoins(prize); msg="🏆 釣り大会： "+S.contestBest.toFixed(1)+"cmで優勝！賞金"+prize+"🪙\n"; }
+ if(isContest()&&S.contestBest>=60){ const prize=5000; addCoins(prize); msg="🏆 釣り大会： "+S.contestBest.toFixed(1)+"cmで優勝！賞金"+prize+"🪙\n"; }
  S.timeMin=7*60; lastPhase=0; advanceDay(true);
  closePanels(); refreshHud();
  toast(msg+"🌅 "+S.day+"日目の朝。セーブしたよ！",3400); se("level");
@@ -1099,6 +1105,9 @@ const BRIDGES=[{x:-5.4,z:22,hw:8.5,hd:3.4,y:1.8},{x:-13.4,z:-40,hw:8.5,hd:3.4,y:
 const BUILDINGS3=[
  {x:-26,z:31.2,w:11,d:9,type:"home",n:"マイホーム",ic:"🏠",c:"#e88a6a"},
  {x:26,z:31.2,w:11,d:9,type:"homeP",n:"ともだちの家",ic:"🏡",c:"#7ab8e8"},
+ {x:56,z:31.2,w:13,d:9,type:"hospital",n:"潮騒病院",ic:"🏥",c:"#eef4f4",flat:true},
+ {x:-56,z:31.2,w:10,d:8,type:"drugstore",n:"ドラッグストアしおかぜ",ic:"💊",c:"#cfe8d2"},
+ {x:5,z:46.8,w:8,d:7,type:"konbini",n:"しおさいマート",ic:"🏪",c:"#a8d8f0",flat:true},
  {x:-15,z:10,w:10,d:8,type:"tackle",n:"釣具屋",ic:"🎣",c:"#57b7cf"},
  {x:1,z:9,w:10,d:8,type:"fishshop",n:"魚屋",ic:"🐟",c:"#43c465"},
  {x:17,z:10,w:10,d:8,type:"cloth",n:"服屋",ic:"👕",c:"#e8a0bf"},
@@ -2999,9 +3008,9 @@ function checkPickup3D(px,pz){
  if(i<0)return; const p=pickups[i];
  scene.remove(pickupMeshes[i]); pickupMeshes.splice(i,1); pickups.splice(i,1); se("pick");
  if(p.kind==="shell"){ S.shells++; toast("🐚 貝殻を拾った！（魚屋で1個15🪙で買い取り）");}
- else if(p.kind==="wood"){ addCoins(20); toast("🪵 流木を拾った！ 20🪙で売れた");}
- else if(p.kind==="trash"){ S.trash++; addCoins(30); toast("🗑️ ゴミ拾い！ 島がきれいに（+30🪙）");}
- else if(p.kind==="chest"){ const g=irnd(150,450); addCoins(g); toast("🎁 宝箱！ "+g+"🪙 入っていた！");}
+ else if(p.kind==="wood"){ addCoins(200); toast("🪵 流木を拾った！ 200🪙で売れた");}
+ else if(p.kind==="trash"){ S.trash++; addCoins(300); toast("🗑️ ゴミ拾い！ 島がきれいに（+300🪙）");}
+ else if(p.kind==="chest"){ const g=irnd(1500,4500); addCoins(g); toast("🎁 宝箱！ "+g+"🪙 入っていた！");}
  save();
 }
 
@@ -3848,7 +3857,7 @@ function talkTo(npc){
   extra="\n（お願い中： "+f.n+" を生け簀に入れて持ってきてね）";
  } else if(!S.npcQuest&&npc.def.quest!==false&&Math.random()<0.4){ /* errand quests come only from hometown locals */
   const pool=FISH.filter(f=>f.r<=3&&f.sp.some(s=>["sea","river","pond","beach"].includes(s))); const f=pick(pool);
-  S.npcQuest={npc:d.id,fish:f.id,reward:200+f.r*150};
+  S.npcQuest={npc:d.id,fish:f.id,reward:2000+f.r*1500};
   extra="\n"+f.n+"を1匹釣ってきてくれない？お礼に"+S.npcQuest.reward+"🪙あげる！";
  }
  if(S.talkedDay[d.id]!==today){ S.talkedDay[d.id]=today; S.friends[d.id]=(S.friends[d.id]||0)+1; }
@@ -4338,7 +4347,7 @@ $("btnBoatFish").addEventListener("click",()=>{
 $("btnRefuel").addEventListener("click",()=>{
  if(!boat.nearPier){ toast("給油は港（桟橋の近く）で！"); return; }
  const max=BOATUP.tank.val[S.boat.tank]; const need=max-S.fuel; if(need<=0){ toast("満タンだよ"); return; }
- const cost=need*4;
+ const cost=need*60; /* v20: yen-scale fuel */
  askConfirm("⛽ 給油","ガソリン "+need+" を "+cost+"🪙 で満タンにする？",()=>{ if(S.coins<cost){toast("コインが足りない…");return;} addCoins(-cost); S.fuel=max; se("buy"); refreshHud(); save(); updateBoatInfo(); });
 });
 $("btnBoatHome").addEventListener("click",()=>{ askConfirm("⚓ 帰港","港に戻る？（船は港に停泊します）",()=>{ leaveBoat(); }); });
@@ -4385,7 +4394,7 @@ function renderShop(){
      const cnt=S.baitInv[b.id]||0;
      L.appendChild(shopItem("🪱 "+b.n+"［所持 "+cnt+"］", b.ds+"／"+priceWithDiscount(b.pr)+"🪙"+disc, "買う", false, ()=>{ if(S.coins<priceWithDiscount(b.pr)){toast("コインが足りない…");return;} addCoins(-priceWithDiscount(b.pr)); S.baitInv[b.id]=cnt+(b.pack||(b.id==="any"?3:5)); toast("🪱 "+b.n+" を買った"); se("buy"); buildGearSelects(); renderShop(); save(); }));
    });
-   const shellDiv=shopItem("🐚 貝殻を売る［所持 "+S.shells+"］","拾った貝殻を1個15🪙で買い取り","売る",S.shells<=0,()=>{ const g=S.shells*15; S.shells=0; addCoins(g); toast("🐚 貝殻を売って "+g+"🪙"); se("coin"); renderShop(); save(); });
+   const shellDiv=shopItem("🐚 貝殻を売る［所持 "+S.shells+"］","拾った貝殻を1個150🪙で買い取り","売る",S.shells<=0,()=>{ const g=S.shells*150; S.shells=0; addCoins(g); toast("🐚 貝殻を売って "+g+"🪙"); se("coin"); renderShop(); save(); });
    L.appendChild(shellDiv);
  } else if(shopTab==="boat"){
    ["tank","sonar"].forEach(k=>{ const u=BOATUP[k]; const lv=S.boat[k];
@@ -4400,10 +4409,10 @@ function renderShop(){
    else { const nx=WELLUP[lv+1]; const np=priceWithDiscount(nx.pr);
      L.appendChild(shopItem("🪣 生け簀拡張 "+wellCap()+" → "+nx.cap+"匹", np+"🪙"+disc, "拡張する", false, ()=>{ if(S.coins<np){toast("コインが足りない…");return;} addCoins(-np); S.wellLv++; toast("🪣 生け簀が大きくなった！"); se("buy"); renderShop(); refreshHud(); save(); })); }
  } else if(shopTab==="food"){
-   FOODS.forEach(fd=>{ const active=S.buff===fd.buff;
-     L.appendChild(shopItem("🍚 "+fd.n+(active?"（効果中）":""), fd.ds+"／"+priceWithDiscount(fd.pr)+"🪙"+disc, active?"効果中":"食べる", active, ()=>{ if(S.coins<priceWithDiscount(fd.pr)){toast("コインが足りない…");return;} addCoins(-priceWithDiscount(fd.pr)); S.buff=fd.buff; S.buffDay=S.day; toast("🍚 "+fd.n+"！美味しい！釣りボーナスGET"); se("buy"); renderShop(); save(); }));
+   FOODS.forEach(fd=>{
+     L.appendChild(shopItem("🍚 "+fd.n, fd.ds+"／"+priceWithDiscount(fd.pr)+"🪙"+disc, "食べる", false, ()=>{ if(S.coins<priceWithDiscount(fd.pr)){toast("コインが足りない…");return;} addCoins(-priceWithDiscount(fd.pr)); S.hunger=Math.min(100,(S.hunger==null?80:S.hunger)+(fd.pr>=1500?70:55)); toast("🍚 "+fd.n+"！美味しい！お腹が満たされた（空腹度 "+Math.round(S.hunger)+"）"); se("buy"); renderShop(); save(); }));
    });
-   L.appendChild(Object.assign(document.createElement("p"),{className:"muted",textContent:"※ 食事ボーナスは今日中（寝ると消える）"}));
+   L.appendChild(Object.assign(document.createElement("p"),{className:"muted",textContent:"※ 食事は空腹度を回復するよ。お腹が空くと体調を崩しやすくなるから気をつけて"}));
  } else if(shopTab==="cloth"){
    CLOTHS.forEach((c,i)=>{ const owned=S.clothOwned.includes(i); const using=S.cloth===i;
      L.appendChild(shopItem("👕 "+c.n+(using?"（着用中）":""), c.ds+(owned?"":"／"+priceWithDiscount(c.pr)+"🪙")+disc, owned?(using?"着用中":"着る"):"買う", using, ()=>{ if(owned){S.cloth=i;toast("👕 着替えた！");} else { if(S.coins<priceWithDiscount(c.pr)){toast("コインが足りない…");return;} addCoins(-priceWithDiscount(c.pr)); S.clothOwned.push(i); S.cloth=i; toast("👕 "+c.n+" を買った！"); se("buy"); } if(playerBodyMat)playerBodyMat.color.set(c.c); renderShop(); save(); }));
@@ -4452,7 +4461,7 @@ function renderRecord(){
    return `<div class="kv"><span>${n.ic} ${n.n}</span><span class="heart">${hearts}</span></div>`; }).join("");
 }
 /* ================= ONLINE (PeerJS) ================= */
-const NET_PREFIX="fishingislands-"; const GAME_VER="19";
+const NET_PREFIX="fishingislands-"; const GAME_VER="20";
 let net={peer:null,conn:null,isHost:false,code:null,partner:null,lastPing:0,everConnected:false,joinTimer:null,joinTries:0,hostTries:0,
  /* v19 (net-flow audit): auto-reconnect + resend bookkeeping.
     pending[] queues important messages (catch notices) while the data
@@ -4992,8 +5001,8 @@ F5("マルタウグイ",["river"],2,20,40,210,["#c4b8a0","#8a7a5a"],1,"mid",-1,-
 F5("ギンブナ",["pond"],2,15,40,190,["#d8d3c0","#a39a7d"],0,"any",-1,-1,-1,"corn","銀色のフナ。コーンを出すと池のあちこちから寄ってくる。");
 /* v5 shop rods/clothes are pre-registered in a fixed order, so the indices
    stored in saves (rodsOwned / clothOwned / rod / cloth) stay valid across reloads */
-if(!RODS.some(r=>r.n==="麗転竿"))RODS.push({n:"麗転竿",pr:2600,pow:2.5,line:30,ds:"都会の名工が作った竿（パワー2.5）"});
-if(!RODS.some(r=>r.n==="夕凪竿"))RODS.push({n:"夕凪竿",pr:1900,pow:2.3,line:28,ds:"南国デザインの竿（パワー2.3）"});
+if(!RODS.some(r=>r.n==="麗転竿"))RODS.push({n:"麗転竿",pr:26000,pow:2.5,line:30,ds:"都会の名工が作った竿（パワー2.5）"});
+if(!RODS.some(r=>r.n==="夕凪竿"))RODS.push({n:"夕凪竿",pr:19000,pow:2.3,line:28,ds:"南国デザインの竿（パワー2.3）"});
 [["都会のジャケット","#3a4a68","きちんと感のある都会スタイル"],["星空コート","#2c3550","夜の都会に映えるコート"],["アロハシャツ","#e8734a","リゾート気分満点"],["ゲーセンTシャツ","#d84fd0","プレイランド麗転の限定T"]].forEach(([n,c,d])=>{ if(!CLOTHS.some(x=>x.n===n))CLOTHS.push({n:n,pr:0,c:c,ds:d}); });
 if(!RODS[S.rod])S.rod=0;
 if(!CLOTHS[S.cloth])S.cloth=0;
@@ -5168,17 +5177,17 @@ function v5OnNewDay(slept){
  /* mailbox: letters & gifts arrive on some mornings */
  if(!S.mail&&Math.random()<0.45){
   const gifts=[
-   {from:"ゲンじい",text:"若いの、元気か。畑の野菜が採れすぎた。おすそわけじゃ。",coins:80},
+   {from:"ゲンじい",text:"若いの、元気か。畑の野菜が採れすぎた。おすそわけじゃ。",coins:800},
    {from:"ミオ",text:"いつも食堂に来てくれてありがとう！次はデザートおまけするね。",coins:0},
    {from:"ソラ",text:"大物釣れた？あたしは昨日すごいの見たよ。今度教えて！",coins:0},
-   {from:"潮騒町役場",text:"ゴミ拾いへのご協力ありがとうございます。ささやかなお礼です。",coins:120},
+   {from:"潮騒町役場",text:"ゴミ拾いへのご協力ありがとうございます。ささやかなお礼です。",coins:1200},
    {from:"ハナ",text:"新しい服が入荷したわ。似合うと思うの、見に来てね。",coins:0},
    {from:"カイ",text:"船の整備しといたよ！沖の魚影、今日もバッチリだと思う。",coins:0},
   ];
   S.mail=pick(gifts);
   toast("📬 ポストに手紙が届いているみたい",3000);
  }
- if(slept){ S.buff="rest"; toast("🌅 よく眠れた！今日は釣りの調子が良さそう（レア魚アップ）",3200); }
+ if(slept){ if(S.sick==="fatigue")S.sick=null; toast("🌅 よく眠れた！体調も万全。朝ごはんが美味しそう",3200); }
  if(typeof applyWeather==="function")applyWeather();
  if(typeof refreshHud==="function")refreshHud();
  save();
@@ -5428,7 +5437,7 @@ function buildResort(){
  wg.userData.wheel=wheel; gResort.userData.wheel=wheel;
  const wsign=makeLabel("🎡 夕凪観覧車",{h:0.8}); wsign.position.set(wx,wy+2.6,wz+5); gResort.add(wsign);
  colliders.push({x:wx,z:wz,r:3.4});
- v5Props.push({x:wx,z:wz+5.5,r:4.2,label:"🎡 観覧車に乗る（100🪙）",fn:startWheelRide});
+ v5Props.push({x:wx,z:wz+5.5,r:4.2,label:"🎡 観覧車に乗る（500🪙）",fn:startWheelRide});
  /* lagoon sign */
  const ls=makeLabel("🪼 ラグーン",{h:0.7}); ls.position.set(1562,resortGround(1562,344)+2.2,344); gResort.add(ls);
  regLandmark(wx,wz,"🎡","夕凪観覧車","夕凪島のシンボル。頂上からは天音島まで見える");
@@ -6201,7 +6210,7 @@ function petCat(){
  se("pop");
  const lines=["🐱 みかん「にゃーん♪」気持ちよさそうに目を細めた。","🐱 みかんが足にすり寄ってきた。今日も安心な我が家。","🐱 みかん「にゃっ」小さく鳴いて、また日向ぼっこ。"];
  toast(pick(lines),2600);
- if(Math.random()<0.22){ addCoins(30); setTimeout(()=>toast("🐱 みかんが何かくわえてきた… 30🪙 落ちてた！"),900); }
+ if(Math.random()<0.22){ addCoins(300); setTimeout(()=>toast("🐱 みかんが何かくわえてきた… 300🪙 落ちてた！"),900); }
  if(S.friends["cat"]===undefined)S.friends["cat"]=0;
 }
 function updateCat(dt){
@@ -6288,7 +6297,7 @@ function openTrainPanel(){
  if(curIdx<0){ list.innerHTML='<p class="muted">この駅は '+L.n+' の停車駅ではないよ。乗り換え駅（潮騒／川辺／湊／湯之里／賑町／橋渡／南麗転／麗転／市場前／麗転港）で乗り換えてね。</p>'; openPanel("panelTrain"); return; }
  list.innerHTML="";
  L.stations.forEach((d,i)=>{
-  const stops=Math.abs(i-curIdx), fare=stops===0?0:100+60*stops;
+  const stops=Math.abs(i-curIdx), fare=stops===0?0:190+90*stops; /* v20: yen-scale local fares */
   const row=document.createElement("div"); row.className="stn-row";
   row.innerHTML=`<span class="stn-dot" style="background:${L.col}"></span><div class="grow"><div class="t" style="font-weight:800">${stDestName(d)}駅 ${i===curIdx?'<span class="chip">現在</span>':""}</div><div class="d muted" style="font-size:12px">${stDestDesc(d)}</div></div>`;
   const b=document.createElement("button"); b.className="btn small "+(stops===0?"ghost":"sun");
@@ -6317,9 +6326,9 @@ function rideTrain(L,fromIdx,toIdx,dest,fare){
 }
 /* ---------- ferry ---------- */
 const FERRY_ROUTES={
- main:[{to:"resort",n:"夕凪島（離島リゾート）",fare:300,mins:40},{to:"city",n:"麗転港（都会）",fare:900,mins:90}],
- resort:[{to:"main",n:"天音島・湊港",fare:300,mins:40},{to:"city",n:"麗転港（都会）",fare:600,mins:60}],
- city:[{to:"main",n:"天音島・湊港",fare:900,mins:90},{to:"resort",n:"夕凪島（離島リゾート）",fare:600,mins:60}],
+ main:[{to:"resort",n:"夕凪島（離島リゾート）",fare:1800,mins:40},{to:"city",n:"麗転港（都会）",fare:3400,mins:90}],
+ resort:[{to:"main",n:"天音島・湊港",fare:1800,mins:40},{to:"city",n:"麗転港（都会）",fare:2600,mins:60}],
+ city:[{to:"main",n:"天音島・湊港",fare:3400,mins:90},{to:"resort",n:"夕凪島（離島リゾート）",fare:2600,mins:60}],
 };
 const FERRY_DOCK={main:{x:122,z:10},resort:{x:1400,z:340},city:{x:1535,z:-390}};
 function openFerryPanel(from){
@@ -6345,8 +6354,8 @@ function openFerryPanel(from){
 /* ---------- ferris wheel ---------- */
 function startWheelRide(){
  if(wheelRide)return;
- if(S.coins<100){ toast("コインが足りない…（100🪙）"); return; }
- addCoins(-100); S.wheelRides++;
+ if(S.coins<500){ toast("コインが足りない…（500🪙）"); return; }
+ addCoins(-500); S.wheelRides++;
  const base={dist:camDist,pitch:camPitch,yaw:camYaw};
  wheelRide={t:0,base:base};
  toast("🎡 観覧車に乗った！ゆっくり上がっていくよ…",3000);
@@ -6369,27 +6378,27 @@ const v5Poll=setInterval(()=>{ if(typeof scene!=="undefined"&&scene){ buildV5Wor
 /* ---------- eateries ---------- */
 const EATERIES={
  ramen:{title:"🍜 麺屋なみのり",note:"港町のラーメン屋。店主は元漁師。",items:[
-  {n:"塩ラーメン",pr:180,buff:"bite",ds:"アタリが早くなる（今日中）"},
-  {n:"味噌バターラーメン",pr:260,buff:"fight",ds:"ファイトが少し楽になる（今日中）"},
-  {n:"特製つけ麺",pr:380,buff:"rare",ds:"レアな魚が寄りやすい（今日中）"}]},
+  {n:"塩ラーメン",pr:950,ds:"あっさり塩味。港の味がする一杯"},
+  {n:"味噌バターラーメン",pr:1150,ds:"こってり濃厚。寒い日に最高"},
+  {n:"特製つけ麺",pr:1480,ds:"魚介だしの太麺。店主の自信作"}]},
  sushi:{title:"🍣 すし処うみづき",note:"大将「いい魚が入ったら、うちで握らせておくれ」",items:[
-  {n:"おまかせ握り",pr:420,buff:"rare",ds:"レアな魚が寄りやすい（今日中）"},
-  {n:"海鮮ちらし",pr:300,buff:"bite",ds:"アタリが早くなる（今日中）"}]},
+  {n:"おまかせ握り",pr:2980,ds:"その日一番の地魚を大将が握る"},
+  {n:"海鮮ちらし",pr:1980,ds:"旬の海鮮がぎっしりのちらし"}]},
  cafe:{title:"☕ かふぇ しおかぜ",note:"窓から港が見える小さなカフェ。",items:[
-  {n:"ケーキセット",pr:220,buff:"bite",ds:"アタリが早くなる（今日中）"},
-  {n:"しおかぜパフェ",pr:340,buff:"rare",ds:"レアな魚が寄りやすい（今日中）"},
-  {n:"ブレンドコーヒー",pr:150,buff:"fight",ds:"ファイトが少し楽になる（今日中）"}]},
+  {n:"ケーキセット",pr:880,ds:"手作りケーキとドリンクのセット"},
+  {n:"しおかぜパフェ",pr:1080,ds:"季節のフルーツたっぷりパフェ"},
+  {n:"ブレンドコーヒー",pr:550,ds:"港を眺めながら一杯"}]},
  izakaya:{title:"🍶 酒場よるねこ",note:"夜だけ開く大人の酒場（出すのは特製ジュースと料理）。野良猫のみかんも時々いる。",items:[
-  {n:"やきとり盛り合わせ",pr:280,buff:"fight",ds:"ファイトが少し楽になる（今日中）"},
-  {n:"夕焼けジュース",pr:200,buff:"rare",ds:"レアな魚が寄りやすい（今日中）"},
-  {n:"大将の煮付け",pr:360,buff:"bite",ds:"アタリが早くなる（今日中）"}]},
+  {n:"やきとり盛り合わせ",pr:1280,ds:"炭火で焼いた5本盛り"},
+  {n:"夕焼けジュース",pr:680,ds:"夕日色の特製ミックスジュース"},
+  {n:"大将の煮付け",pr:1580,ds:"地魚の煮付け。酒場の看板メニュー"}]},
  teishoku:{title:"🍚 食堂はま風",note:"おばちゃん「いらっしゃい！今日は焼き魚がおすすめだよ」潮騒町の顔の定食屋。常連さんでいつもにぎわう。",items:[
-  {n:"日替わり定食",pr:220,buff:"bite",ds:"アタリが早くなる（今日中）"},
-  {n:"おばちゃんのカツ丼",pr:280,buff:"fight",ds:"ファイトが少し楽になる（今日中）"},
-  {n:"地魚の焼き魚定食",pr:340,buff:"rare",ds:"レアな魚が寄りやすい（今日中）"}]},
+  {n:"日替わり定食",pr:880,ds:"おばちゃんの日替わり。ごはん大盛り無料"},
+  {n:"おばちゃんのカツ丼",pr:980,ds:"サクサクのカツと甘めのつゆ"},
+  {n:"地魚の焼き魚定食",pr:1280,ds:"その朝獲れた地魚の焼き魚"}]},
  beachcafe:{title:"🏖️ ビーチカフェ（夕凪島）",note:"波の音を聞きながら南国の味。",items:[
-  {n:"トロピカルジュース",pr:240,buff:"rare",ds:"レアな魚が寄りやすい（今日中）"},
-  {n:"島バーガー",pr:300,buff:"fight",ds:"ファイトが少し楽になる（今日中）"}]},
+  {n:"トロピカルジュース",pr:780,ds:"南国フルーツのミックスジュース"},
+  {n:"島バーガー",pr:1080,ds:"地元野菜と島豚のパティ"}]},
 };
 let eateryKind=null;
 function openEatery(kind){
@@ -6400,17 +6409,20 @@ function openEatery(kind){
   const a=v5AreaAt(player.x,player.z); const h=HAM[a];
   if(!h){ toast("集落の商店で開いてね"); return; }
   E={title:"🏪 "+h.n+"商店",note:h.spec+"。ご当地グルメがあるよ。",items:[
-   {n:h.food,pr:200,buff:["bite","rare","fight"][h.n.length%3],ds:"ご当地の味！釣りバフ付き（今日中）"},
-   {n:"お茶とおにぎり",pr:120,buff:"bite",ds:"アタリが早くなる（今日中）"}]};
+   {n:h.food,pr:900,ds:"ご当地の味！お腹いっぱいになるよ"},
+   {n:"お茶とおにぎり",pr:600,ds:"ほっとする素朴なセット"}]};
  }
  $("eateryTitle").firstChild.textContent=E.title+" ";
  $("eateryNote").textContent=E.note+(isFestival()?"（🎪祭りで2割引中！）":"");
  E.items.forEach(it=>{
-  const active=S.buff===it.buff;
-  L.appendChild(shopItem("🍽️ "+it.n+(active?"（効果中）":""),it.ds+"／"+priceWithDiscount(it.pr)+"🪙",active?"効果中":"食べる",active,()=>{
+  /* v20: restaurant food is food — it fills your stomach, nothing more.
+     The old fishing buffs moved to the shrine's お守り (a dedicated shop). */
+  L.appendChild(shopItem("🍽️ "+it.n,it.ds+"／"+priceWithDiscount(it.pr)+"🪙","食べる",false,()=>{
    if(S.coins<priceWithDiscount(it.pr)){ toast("コインが足りない…"); return; }
-   addCoins(-priceWithDiscount(it.pr)); S.buff=it.buff; S.buffDay=S.day; se("buy");
-   toast("🍽️ "+it.n+"！美味しい！（"+it.ds.split("（")[0]+"）"); openEatery(kind); save();
+   addCoins(-priceWithDiscount(it.pr)); se("buy");
+   const fill=it.pr>=1500?70:it.pr>=900?55:40;
+   S.hunger=Math.min(100,(S.hunger==null?80:S.hunger)+fill);
+   toast("🍽️ "+it.n+"！美味しい！お腹が満たされた（空腹度 "+Math.round(S.hunger)+"）"); openEatery(kind); save();
   }));
  });
  if(kind==="sushi"){
@@ -6425,7 +6437,7 @@ function openEatery(kind){
   });
  }
  if(kind==="cafe"||kind==="ramen"){
-  L.appendChild(shopItem("🧑‍🍳 ここでバイトする","30秒の注文さばきミニゲーム。1品30🪙","バイト",false,()=>{ closePanels(); openJob(kind==="cafe"?"カフェ":"ラーメン屋"); }));
+  L.appendChild(shopItem("🧑‍🍳 ここでバイトする","30秒の注文さばきミニゲーム。1品350🪙","バイト",false,()=>{ closePanels(); openJob(kind==="cafe"?"カフェ":"ラーメン屋"); }));
  }
  openPanel("panelEatery");
 }
@@ -6463,7 +6475,7 @@ function renderJob(){
  <p style="font-weight:800;font-size:18px;margin:10px 0">注文： ${jobRt.target.n} ！</p>
  <div class="row" style="flex-wrap:wrap">${jobRt.opts.map((o,i)=>`<button class="btn ${i%2?"":"sun"} grow" data-job="${o.id}">${o.n}</button>`).join("")}</div>`;
  B.querySelectorAll("[data-job]").forEach(b=>b.onclick=()=>{
-  if(+b.dataset.job===jobRt.target.id){ jobRt.score++; jobRt.wage+=30; se("coin"); jobNext(); }
+  if(+b.dataset.job===jobRt.target.id){ jobRt.score++; jobRt.wage+=350; se("coin"); jobNext(); }
   else { jobRt.t=Math.max(0,jobRt.t-2); se("fail"); toast("ちがう魚だ！（-2秒）",900); }
   renderJob();
  });
@@ -6478,10 +6490,10 @@ function endJob(){
 }
 /* ---------- onsen ---------- */
 function useOnsen(){
- if(S.coins<200){ toast("コインが足りない…（200🪙）"); return; }
- askConfirm("♨️ 湯之里温泉","200🪙 で温泉に入る？体がほぐれてファイトが楽になるよ（今日中）。",()=>{
-  addCoins(-200); S.buff="fight"; S.buffDay=S.day; se("buy");
-  toast("♨️ いい湯だ…体がぽかぽか！（ファイト楽々バフ）",3000); save();
+ if(S.coins<600){ toast("コインが足りない…（600🪙）"); return; }
+ askConfirm("♨️ 湯之里温泉","600🪙 で温泉に入る？体がほぐれて、疲れが取れて、風邪もひきにくくなるよ。",()=>{
+  addCoins(-600); S.onsenDay=S.day; if(S.sick==="fatigue")S.sick=null; se("buy");
+  toast("♨️ いい湯だ…体がぽかぽか！疲れが取れた",3000); save();
  });
 }
 /* ---------- mailbox / garden / board ---------- */
@@ -6504,10 +6516,10 @@ function openMailbox(){
  $("panelMail").classList.add("on");
 }
 const CROPS=[
- {id:"carrot",n:"にんじん",ic:"🥕",days:1,seed:20,sell:65},
- {id:"tomato",n:"トマト",ic:"🍅",days:2,seed:30,sell:95},
- {id:"pumpkin",n:"かぼちゃ",ic:"🎃",days:3,seed:50,sell:170},
- {id:"melon",n:"メロン",ic:"🍈",days:4,seed:90,sell:340},
+ {id:"carrot",n:"にんじん",ic:"🥕",days:1,seed:200,sell:650},
+ {id:"tomato",n:"トマト",ic:"🍅",days:2,seed:300,sell:950},
+ {id:"pumpkin",n:"かぼちゃ",ic:"🎃",days:3,seed:500,sell:1700},
+ {id:"melon",n:"メロン",ic:"🍈",days:4,seed:900,sell:3400},
 ];
 function openGardenCell(i){
  const L=$("eateryList"); L.innerHTML="";
@@ -6550,7 +6562,7 @@ function openBoard(){
 }
 /* ---------- hotel / aquarium / city shops ---------- */
 function openHotel(isResort){
- const price=isResort?600:800, name=isResort?"🏨 夕凪ロッジ":"🏨 ホテル麗転";
+ const price=isResort?6500:8500, name=isResort?"🏨 夕凪ロッジ":"🏨 ホテル麗転";
  askConfirm(name,"1泊 "+price+"🪙 で泊まる？翌朝になってセーブされるよ（旅行気分！）。",()=>{
   if(S.coins<price){ toast("コインが足りない…"); return; }
   addCoins(-price); S.hotelStays++;
@@ -6575,24 +6587,24 @@ function openAquarium(){
 }
 const V5SHOP_ITEMS={
  market:{title:"🐟 麗転中央市場",items:[
-  {kind:"baitpack",n:"🪱 まほうエサ×6（市場価格）",pr:520,ds:"なんでも寄ってくる不思議なエサ6個"},
-  {kind:"rod",n:"🎣 麗転竿",pr:2600,pow:2.5,line:30,ds:"都会の名工が作った竿（パワー2.5）"},
-  {kind:"baitpack2",n:"🦐 生きエサ×10",pr:380,ds:"大物狙いの生きエサ10個"}]},
+  {kind:"baitpack",n:"🪱 まほうエサ×6（市場価格）",pr:5200,ds:"なんでも寄ってくる不思議なエサ6個"},
+  {kind:"rod",n:"🎣 麗転竿",pr:26000,pow:2.5,line:30,ds:"都会の名工が作った竿（パワー2.5）"},
+  {kind:"baitpack2",n:"🦐 生きエサ×10",pr:3800,ds:"大物狙いの生きエサ10個"}]},
  dept:{title:"🏬 麗転デパート",items:[
-  {kind:"cloth",n:"👔 都会のジャケット",pr:1800,c:"#3a4a68",ds:"きちんと感のある都会スタイル"},
-  {kind:"cloth",n:"🧥 星空コート",pr:2400,c:"#2c3550",ds:"夜の都会に映えるコート"},
-  {kind:"baitpack",n:"🪱 まほうエサ×3",pr:290,ds:"デパート厳選のまほうエサ3個"}]},
+  {kind:"cloth",n:"👔 都会のジャケット",pr:18000,c:"#3a4a68",ds:"きちんと感のある都会スタイル"},
+  {kind:"cloth",n:"🧥 星空コート",pr:24000,c:"#2c3550",ds:"夜の都会に映えるコート"},
+  {kind:"cloth",n:"☂️ 晴雨兼用コート",pr:9800,c:"#7a8a99",ds:"デパートの紳士服売り場から。雨の日もおしゃれに"}]},
  souvenir:{title:"🎁 お土産屋・夕凪",items:[
-  {kind:"rod",n:"🎣 夕凪竿",pr:1900,pow:2.3,line:28,ds:"南国デザインの竿（パワー2.3）"},
-  {kind:"cloth",n:"🌺 アロハシャツ",pr:1200,c:"#e8734a",ds:"リゾート気分満点"},
-  {kind:"baitpack2",n:"🦐 生きエサ×5",pr:200,ds:"リゾートの大物狙いに"}]},
+  {kind:"rod",n:"🎣 夕凪竿",pr:19000,pow:2.3,line:28,ds:"南国デザインの竿（パワー2.3）"},
+  {kind:"cloth",n:"🌺 アロハシャツ",pr:12000,c:"#e8734a",ds:"リゾート気分満点"},
+  {kind:"baitpack2",n:"🦐 生きエサ×5",pr:2000,ds:"リゾートの大物狙いに"}]},
  /* v17: the shopping mall — several tenants under one roof in 麗転 */
  mall:{title:"🛍️ 麗転モール「そらとみ」",items:[
-  {kind:"bait",n:"🎣 ルアー詰め合わせ（釣具フロア）",pr:480,ds:"ミノー・スプーン・ジグ・フライ各3個",give:{minnow:3,spoon:3,jig:3,fly:3}},
-  {kind:"bait",n:"🪱 新鮮エサセット（釣具フロア）",pr:300,ds:"イカナゴ5・コーン5・生きエサ3",give:{ikanago:5,corn:5,live:3}},
-  {kind:"food",n:"🍱 モール特製弁当（フードコート）",pr:260,buff:"rare",ds:"食べるとレアな魚が寄りやすい（今日中）"},
-  {kind:"cloth",n:"🧢 モール限定キャップセット",pr:1500,c:"#2f8f7a",ds:"そらとみモールの限定カラー"},
-  {kind:"rod",n:"🎣 カーボン竿（釣具フロア）",pr:1300,pow:2.1,line:27,ds:"軽くて感度抜群。中級者の相棒（モール価格）"}]},
+  {kind:"bait",n:"🎣 ルアー詰め合わせ（釣具フロア）",pr:4800,ds:"ミノー・スプーン・ジグ・フライ各3個",give:{minnow:3,spoon:3,jig:3,fly:3}},
+  {kind:"bait",n:"🪱 新鮮エサセット（釣具フロア）",pr:3000,ds:"イカナゴ5・コーン5・生きエサ3",give:{ikanago:5,corn:5,live:3}},
+  {kind:"food",n:"🍱 モール特製弁当（フードコート）",pr:1280,ds:"フードコートの人気弁当。お腹いっぱいになる"},
+  {kind:"cloth",n:"🧢 モール限定キャップセット",pr:15000,c:"#2f8f7a",ds:"そらとみモールの限定カラー"},
+  {kind:"rod",n:"🎣 カーボン竿（釣具フロア）",pr:13000,pow:2.1,line:27,ds:"軽くて感度抜群。中級者の相棒（モール価格）"}]},
 };
 function openV5Shop(kind){
  if(kind==="market"&&weekday()===6){ toast("🐟 麗転中央市場は日曜日が定休日だよ"); return; }
@@ -6613,7 +6625,7 @@ function openV5Shop(kind){
    else if(it.kind==="baitpack"){ S.baitInv.any=(S.baitInv.any||0)+6; toast("🪱 まほうエサを仕入れた！"); }
    else if(it.kind==="baitpack2"){ S.baitInv.live=(S.baitInv.live||0)+(kind==="market"?10:5); toast("🦐 生きエサを仕入れた！"); }
    else if(it.kind==="bait"){ for(const bk in it.give)S.baitInv[bk]=(S.baitInv[bk]||0)+it.give[bk]; toast("🎣 エサ・ルアーを仕入れた！"); }
-   else if(it.kind==="food"){ S.buff=it.buff; S.buffDay=S.day; toast("🍱 美味しい！釣りボーナスGET（今日中）"); }
+   else if(it.kind==="food"){ S.hunger=Math.min(100,(S.hunger==null?80:S.hunger)+60); toast("🍱 美味しい！お腹が満たされた（空腹度 "+Math.round(S.hunger)+"）"); }
    buildGearSelects(); openV5Shop(kind); save();
   }));
  });
@@ -6657,7 +6669,7 @@ function renderArcade(){
  $("arcCrane").onclick=startCrane; $("arcTaiko").onclick=startTaiko; $("arcSlot").onclick=startSlot;
 }
 function startCrane(){
- if(!arcPay(50))return;
+ if(!arcPay(300))return;
  const G=$("arcGame");
  const zoneL=rnd(8,72), zoneW=15;
  G.innerHTML=`<p style="font-weight:800;margin:8px 0 2px">🏗️ 緑のゾーンで止めると景品ゲット！</p>
@@ -6681,7 +6693,7 @@ function startCrane(){
  };
 }
 function startTaiko(){
- if(!arcPay(50))return;
+ if(!arcPay(300))return;
  const G=$("arcGame");
  G.innerHTML=`<p style="font-weight:800;margin:8px 0 2px">🥁 流れてくる音符が黄色い輪に重なったら、同じ色のボタンを叩く！（30秒）</p>
  <div class="note-lane" id="taikoLane"><div class="note-hit"></div></div>
@@ -6726,7 +6738,7 @@ function startTaiko(){
  $("tkDon").onclick=()=>hit(true); $("tkKa").onclick=()=>hit(false);
 }
 function startSlot(){
- if(!arcPay(50))return;
+ if(!arcPay(300))return;
  const G=$("arcGame");
  const SYMS=["🍒","🍋","🔔","⭐","🐟","💎"];
  G.innerHTML=`<p style="font-weight:800;margin:8px 0 2px">🎰 3つ揃えば大当たり！</p>
@@ -6896,6 +6908,879 @@ function drawRouteMap(g){
   });
  });
 }
+</script>
+<script>
+"use strict";
+/* ============================================================
+   V20 LIFE UPDATE
+   - Enterable interiors: my home / partner's home / neighbours'
+     houses / the school / hospital / drugstore / konbini, all in
+     3D, all visitable online (the partner is visible indoors when
+     you are in the same logical room).
+   - Life systems: hunger, sickness, temperature & exposure,
+     per-NPC daily routines (the town empties at night).
+   - Money was re-scaled to realistic yen in the data tables;
+     pre-v20 saves were converted in load().
+   - Normal shops sell only what such a shop sells, and food /
+     goods have NO fishing buffs any more — they feed you, cure
+     you, keep you warm. Fishing buffs live only at the shrine's
+     お守り stall, a dedicated special shop.
+   ============================================================ */
+if(!Array.isArray(S.furniture))S.furniture=[];
+if(S.hunger==null)S.hunger=80;
+if(S.sick===undefined)S.sick=null;
+if(!S.meds||typeof S.meds!=="object")S.meds={};
+if(S.maskDay==null)S.maskDay=-1;
+if(S.onsenDay==null)S.onsenDay=-9;
+if(S.chill==null)S.chill=0;
+if(S.heat==null)S.heat=0;
+
+/* ---------------- temperature ----------------
+   Season, time of day, weather, altitude and place decide the air
+   temperature; indoors is always comfortable. Long exposure to
+   cold or heat loads S.chill / S.heat, which feed the sickness
+   rolls — clothing, shelter, the onsen and cold drinks counter it. */
+function v20Temp(){
+ if(typeof MODE!=="undefined"&&MODE==="room")return 22;
+ const base=[16,27,18,6][seasonOf(S.day)];
+ const h=S.timeMin/60;
+ let t=base+Math.sin((h-9)/24*Math.PI*2)*4;      /* coldest ~3:00, warmest ~15:00 */
+ if(S.weather===2)t-=3; else if(S.weather===1)t-=1;
+ if(typeof player!=="undefined"){
+  const gy=groundY(player.x,player.z);
+  t-=Math.max(0,gy-2)*0.55;                       /* the mountains are cold */
+  if(S.inCar)t+=1;
+ }
+ if(S.weather===0&&seasonOf(S.day)===1)t+=1.5;   /* summer sun */
+ return Math.round(t*10)/10;
+}
+function v20WarmClothes(){
+ const c=(CLOTHS[S.cloth]&&CLOTHS[S.cloth].n)||"";
+ return /コート|パーカー|ジャケット|合羽|装束/.test(c);
+}
+
+/* ---------------- sickness ---------------- */
+const V20SICK={
+ cold:{n:"🤧 風邪",slow:0.18,med:"cold",fee:2500,desc:"鼻水とくしゃみが止まらない。体がだるい"},
+ fever:{n:"🤒 発熱",slow:0.32,med:"fever",fee:4500,desc:"熱が高くてふらふらする"},
+ stomach:{n:"🤢 お腹の不調",slow:0.12,med:"stomach",fee:3000,desc:"お腹がゴロゴロしている"},
+ fatigue:{n:"😩 疲労",slow:0.22,med:"drink",fee:1500,desc:"体が重い。しっかり休養が必要"},
+ heat:{n:"🥵 熱中症",slow:0.30,med:"drink",fee:3500,desc:"暑さでまいった。涼しい場所で休もう"},
+};
+const V20MEDS={
+ cold:{n:"💊 かぜ薬",pr:880,ds:"風邪を治す飲み薬"},
+ fever:{n:"💊 解熱剤",pr:980,ds:"熱を下げる薬"},
+ stomach:{n:"💊 胃腸薬",pr:780,ds:"お腹の不調を治す薬"},
+ drink:{n:"🧃 栄養ドリンク",pr:350,ds:"疲労回復。熱中症の応急にも"},
+ mask:{n:"😷 マスク（5枚入り）",pr:400,ds:"使うと明日まで風邪を予防"},
+ gargle:{n:"🧴 うがい薬",pr:650,ds:"使うと明日まで風邪を予防"},
+};
+function v20SickDef(){ return S.sick?V20SICK[S.sick]:null; }
+function v20SlowFactor(){
+ let s=0; const d=v20SickDef(); if(d)s+=d.slow;
+ if(S.hunger<=0)s+=0.15; else if(S.hunger<15)s+=0.08;
+ return Math.min(0.45,s);
+}
+function v20Cure(kind,how){
+ if(!S.sick)return;
+ const d=v20SickDef();
+ S.sick=null; S.sickDay=0;
+ toast("✨ "+(d?d.n:"不調")+"が治った！（"+how+"）",3000); se("level"); save();
+}
+function v20Infect(kind){
+ if(S.sick)return;
+ if(S.day<=S.maskDay&&kind==="cold"){ return; }       /* mask / gargle protection */
+ S.sick=kind; S.sickDay=S.day;
+ const d=V20SICK[kind];
+ toast("⚠️ "+d.n+"にかかった… "+d.desc+"。薬はドラッグストア、治療は病院で",4200); se("fail"); save();
+}
+function v20UseMed(k){
+ if(k==="mask"||k==="gargle"){ if((S.meds[k]||0)<=0)return; S.meds[k]--; S.maskDay=S.day+1; toast("😷 予防した。明日まで風邪をひきにくいよ"); se("buy"); save(); v20RenderLifePanel(); return; }
+ const d=v20SickDef();
+ if(k==="drink"){
+  if((S.meds.drink||0)<=0)return; S.meds.drink--;
+  S.hunger=Math.min(100,S.hunger+12); S.heat=Math.max(0,S.heat-40);
+  if(S.sick==="fatigue"||S.sick==="heat")v20Cure(k,"栄養ドリンク");
+  else toast("🧃 栄養ドリンクを飲んだ。少し元気が出た");
+  se("buy"); save(); v20RenderLifePanel(); return;
+ }
+ if(!d||d.med!==k){ toast("今の症状には合わない薬みたい"); return; }
+ if((S.meds[k]||0)<=0)return; S.meds[k]--; v20Cure(k,V20MEDS[k].n); v20RenderLifePanel();
+}
+
+/* ---------------- life tick: hunger / exposure / infection ---------------- */
+let v20LastHour=-1, v20HungerWarnT=-99;
+function v20LifeTick(mins){
+ if(typeof curScreen!=="undefined"&&curScreen!=="game")return;
+ const m=Math.min(mins,180);
+ /* hunger: ~100 points over a long day; fever and heat burn more */
+ let drain=0.16*m;
+ if(S.sick==="fever")drain*=1.4;
+ if(S.heat>60)drain*=1.5;
+ S.hunger=Math.max(0,S.hunger-drain);
+ if(S.hunger<=25&&S.timeMin-v20HungerWarnT>180){ v20HungerWarnT=S.timeMin; toast(S.hunger<=8?"🍚 お腹がペコペコ…何か食べないと体調を崩すよ":"🍚 お腹が空いてきた。そろそろ食事を",3200); }
+ /* temperature exposure */
+ const t=v20Temp(), indoors=(typeof MODE!=="undefined"&&MODE==="room");
+ if(indoors){ S.chill=Math.max(0,S.chill-4*m); S.heat=Math.max(0,S.heat-5*m); }
+ else if(t<7){ const rate=(7-t)*0.16*(v20WarmClothes()?0.45:1)*(S.inCar?0.5:1); S.chill=Math.min(100,S.chill+rate*m); }
+ else S.chill=Math.max(0,S.chill-1.6*m);
+ if(!indoors&&t>29){ S.heat=Math.min(100,S.heat+(t-29)*0.55*m*(S.sunDay===S.day?0.45:1)); }
+ else if(!indoors)S.heat=Math.max(0,S.heat-2.2*m);
+ if(S.onsenDay===S.day)S.chill=Math.max(0,S.chill-3*m);
+ if(S.umbrella&&S.weather===2)S.chill=Math.max(0,S.chill-0.8*m);
+ /* hourly infection roll while playing */
+ const hr=Math.floor(S.timeMin/60);
+ if(hr!==v20LastHour){ v20LastHour=hr;
+  if(!S.sick&&!indoors){
+   let p=0.010+S.chill/100*0.055+(S.hunger<25?0.030:0)+(S.weather===2?0.008:0)+(seasonOf(S.day)===3?0.006:0);
+   if(S.soapDay===S.day)p*=0.5;
+   if(Math.random()<p){
+    if(S.heat>=80)v20Infect("heat");
+    else if(S.chill>=70&&Math.random()<0.6)v20Infect("fever");
+    else if(Math.random()<0.18)v20Infect("stomach");
+    else v20Infect("cold");
+   } else if(S.heat>=100&&Math.random()<0.3)v20Infect("heat");
+   else if(S.chill>=100&&Math.random()<0.3)v20Infect("cold");
+  }
+ }
+}
+const _v20Tick=tickClock;
+tickClock=function(mins){ _v20Tick(mins); v20LifeTick(mins); };
+const _v20Adv=advanceDay;
+advanceDay=function(slept){
+ _v20Adv(slept);
+ /* overnight: sleep cures some things, an all-nighter with an empty
+    stomach brings fatigue, and a mask only lasts its day */
+ if(S.sick){
+  const d=v20SickDef();
+  if(slept&&d){ const p=S.sick==="fever"?0.35:S.sick==="heat"?0.8:0.55; if(Math.random()<p)v20Cure(S.sick,"睡眠と休養"); }
+  if(S.sick&&S.day-(S.sickDay||S.day)>=3)v20Cure(S.sick,"自然回復"); /* nothing lasts forever */
+ }
+ if(!slept&&S.hunger<20&&!S.sick&&Math.random()<0.5)v20Infect("fatigue");
+ if(slept)S.hunger=Math.max(0,S.hunger-18);   /* you wake up hungry */
+ save();
+};
+
+/* ---------------- life chips + health panel ---------------- */
+(function(){
+ const st=document.createElement("style");
+ st.textContent="#lifeChips{position:absolute;top:104px;left:8px;display:none;gap:6px;z-index:26;flex-wrap:wrap;max-width:70vw}"
+ +"#lifeChips .lchip{background:rgba(20,34,44,.72);color:#fff;font-weight:800;font-size:12.5px;padding:5px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.25);cursor:pointer;backdrop-filter:blur(3px)}"
+ +"#lifeChips .lchip.warn{background:rgba(150,44,30,.85)}";
+ document.head.appendChild(st);
+ const div=document.createElement("div"); div.id="lifeChips";
+ div.innerHTML='<span class="lchip" id="lcHunger">🍚 ―</span><span class="lchip" id="lcTemp">🌡️ ―</span><span class="lchip" id="lcHealth">🩺 良好</span>';
+ document.getElementById("app").appendChild(div);
+ let panel=document.createElement("div"); panel.className="panel"; panel.id="panelLife";
+ panel.innerHTML='<div class="sheet"><h2>🩺 体調とくらし<button class="x" data-close-life>✖</button></h2><div id="lifeBody"></div></div>';
+ document.getElementById("app").appendChild(panel);
+ panel.querySelector("[data-close-life]").addEventListener("click",()=>{ panel.classList.remove("on"); resetInputs(); });
+ div.querySelector("#lcHealth").addEventListener("click",()=>{ v20RenderLifePanel(); panel.classList.add("on"); resetInputs(); });
+ div.querySelector("#lcHunger").addEventListener("click",()=>{ toast("🍚 食事は食堂・レストラン・コンビニ・自宅の台所で。空腹が続くと病気になりやすいよ",3200); });
+ div.querySelector("#lcTemp").addEventListener("click",()=>{ const t=v20Temp(); toast("🌡️ 気温 "+t+"℃。"+(t<7?"寒い！コートや屋内で温まろう。温泉も効くよ":t>29?"暑い！冷たい飲み物と日陰で休もう":"過ごしやすい気温だよ"),3200); });
+ setInterval(()=>{
+  const show=document.body.classList.contains("playing");
+  div.style.display=show?"flex":"none";
+  if(!show)return;
+  const h=Math.round(S.hunger);
+  const hc=div.querySelector("#lcHunger"); hc.textContent="🍚 空腹 "+h; hc.classList.toggle("warn",h<25);
+  div.querySelector("#lcTemp").textContent="🌡️ "+v20Temp()+"℃"+(S.chill>60?" 🥶":S.heat>60?" 🥵":"");
+  const d=v20SickDef(); const hd=div.querySelector("#lcHealth");
+  hd.textContent=d?("🩺 "+d.n):"🩺 良好"; hd.classList.toggle("warn",!!d);
+ },600);
+})();
+function v20RenderLifePanel(){
+ const B=$("lifeBody"); if(!B)return;
+ const d=v20SickDef(), t=v20Temp();
+ let html='<div class="kv"><span>体調</span><span>'+(d?d.n+" ― "+d.desc:"良好")+'</span></div>'
+  +'<div class="kv"><span>空腹度</span><span>'+Math.round(S.hunger)+" / 100"+(S.hunger<25?"（お腹が空いている）":"")+'</span></div>'
+  +'<div class="kv"><span>気温</span><span>'+t+'℃／体の冷え '+Math.round(S.chill)+'／暑さ負荷 '+Math.round(S.heat)+'</span></div>'
+  +'<div class="kv"><span>予防</span><span>'+(S.day<=S.maskDay?"😷 マスク・うがいで予防中（明日まで）":"なし")+(S.onsenDay===S.day?"／♨️ 温泉でぽかぽか":"")+'</span></div>';
+ html+='<h3 style="margin:12px 0 6px">💊 薬の在庫（ドラッグストアで買える）</h3>';
+ let any=false;
+ for(const k in V20MEDS){ const c=S.meds[k]||0; if(c>0||true){ any=true;
+  html+='<div class="list-item"><div class="grow"><div class="t">'+V20MEDS[k].n+' ×'+c+'</div><div class="d">'+V20MEDS[k].ds+'</div></div>'
+   +(c>0?'<button class="btn small sun" data-med="'+k+'">使う</button>':'<span class="muted">なし</span>')+'</div>'; } }
+ html+='<p class="muted" style="margin-top:10px">治療は潮騒病院で受けられるよ（診察・治療費がかかる）。疲労と熱中症は休養と栄養ドリンクでも回復する。</p>';
+ B.innerHTML=html;
+ B.querySelectorAll("[data-med]").forEach(b=>b.addEventListener("click",()=>v20UseMed(b.dataset.med)));
+}
+/* ---------------- v20 shops: realistic assortments, no buffs ----------------
+   v20OpenShopPanel reuses the v5 shop sheet: a title, the coin
+   count and a list of shopItem rows. */
+function v20OpenShopPanel(title,items){
+ $("v5shopTitle").firstChild.textContent=title+" ";
+ $("v5shopCoins").textContent=S.coins;
+ const L=$("v5shopList"); L.innerHTML="";
+ items.forEach(it=>{
+  L.appendChild(shopItem(it.n,it.ds+"／"+priceWithDiscount(it.pr)+"🪙",it.btn||"買う",!!it.disabled,()=>{
+   const pr=priceWithDiscount(it.pr);
+   if(S.coins<pr){ toast("コインが足りない…"); return; }
+   addCoins(-pr); se("buy"); it.buy&&it.buy(); save();
+   v20OpenShopPanel(title,items);
+  }));
+ });
+ openPanel("panelV5Shop");
+}
+function v20EatNow(fill,msg){ S.hunger=Math.min(100,S.hunger+fill); if(msg)toast(msg+"（空腹度 "+Math.round(S.hunger)+"）"); }
+const V20DRUG_ITEMS=[
+ {n:"💊 かぜ薬",pr:880,ds:"風邪を治す飲み薬",buy:()=>{ S.meds.cold=(S.meds.cold||0)+1; toast("💊 かぜ薬を買った（体調パネルから使える）"); }},
+ {n:"💊 解熱剤",pr:980,ds:"熱を下げる薬",buy:()=>{ S.meds.fever=(S.meds.fever||0)+1; toast("💊 解熱剤を買った"); }},
+ {n:"💊 胃腸薬",pr:780,ds:"お腹の不調を治す薬",buy:()=>{ S.meds.stomach=(S.meds.stomach||0)+1; toast("💊 胃腸薬を買った"); }},
+ {n:"🧃 栄養ドリンク",pr:350,ds:"疲労回復ドリンク",buy:()=>{ S.meds.drink=(S.meds.drink||0)+1; toast("🧃 栄養ドリンクを買った"); }},
+ {n:"😷 マスク（5枚入り）",pr:400,ds:"風邪の予防に",buy:()=>{ S.meds.mask=(S.meds.mask||0)+1; toast("😷 マスクを買った"); }},
+ {n:"🧴 うがい薬",pr:650,ds:"風邪の予防に",buy:()=>{ S.meds.gargle=(S.meds.gargle||0)+1; toast("🧴 うがい薬を買った"); }},
+ {n:"🧼 ハンドソープ",pr:380,ds:"手洗いで感染予防（今日は感染しにくい）",buy:()=>{ S.soapDay=S.day; toast("🧼 ハンドソープを買った。手洗いバッチリ！"); }},
+ {n:"🧴 日焼け止め",pr:1200,ds:"夏の強い日差し対策（今日は暑さ負荷がたまりにくい）",buy:()=>{ S.sunDay=S.day; toast("🧴 日焼け止めを買った"); }},
+];
+const V20KONBINI_ITEMS=[
+ {n:"🍙 おにぎり",pr:150,ds:"コンビニの定番",buy:()=>v20EatNow(18,"🍙 おにぎりを食べた")},
+ {n:"🥪 サンドイッチ",pr:320,ds:"たまごサンド",buy:()=>v20EatNow(30,"🥪 サンドイッチを食べた")},
+ {n:"🍜 カップ麺",pr:220,ds:"お湯を注いで3分",buy:()=>v20EatNow(25,"🍜 カップ麺を食べた")},
+ {n:"🍮 プリン",pr:240,ds:"なめらかプリン",buy:()=>v20EatNow(15,"🍮 プリンを食べた")},
+ {n:"🍵 冷たいお茶",pr:160,ds:"暑い日に。体の熱も少し下がる",buy:()=>{ S.heat=Math.max(0,S.heat-15); v20EatNow(6,"🍵 冷たいお茶を飲んだ"); }},
+ {n:"🍦 アイスクリーム",pr:200,ds:"暑い日に最高。体の熱が下がる",buy:()=>{ S.heat=Math.max(0,S.heat-30); v20EatNow(12,"🍦 アイスを食べた"); }},
+ {n:"📖 釣り雑誌",pr:600,ds:"読むと島の魚に詳しくなる…気がする",buy:()=>toast("📖 釣り雑誌を買った。家で読もう")},
+ {n:"☂️ 折りたたみ傘",pr:900,ds:"持っていると雨で体が冷えにくい",disabled:!!S.umbrella,btn:S.umbrella?"所持済":"買う",buy:()=>{ S.umbrella=true; toast("☂️ 折りたたみ傘を買った！雨の日も安心"); }},
+];
+/* the shrine charm stall: the ONE place that sells fishing luck */
+function v20CharmShop(){
+ const items=[
+  {n:"🎣 必釣りのお守り",pr:800,ds:"アタリが早くなる（今日中）",buy:()=>{ S.buff="bite"; S.buffDay=S.day; toast("🎣 必釣りのお守りを身につけた"); }},
+  {n:"💪 力のお守り",pr:1000,ds:"ファイトが少し楽になる（今日中）",buy:()=>{ S.buff="fight"; S.buffDay=S.day; toast("💪 力のお守りを身につけた"); }},
+  {n:"✨ 大漁のお守り",pr:1200,ds:"レアな魚が寄りやすい（今日中）",buy:()=>{ S.buff="rare"; S.buffDay=S.day; toast("✨ 大漁のお守りを身につけた"); }},
+ ];
+ v20OpenShopPanel("⛩️ 潮騒神社・お守り授与所",items);
+}
+/* hospital treatment */
+function v20Doctor(){
+ const d=v20SickDef();
+ if(!d){
+  askConfirm("🩺 診察","診察料 1,500🪙 で診てもらう？",()=>{
+   if(S.coins<1500){ toast("コインが足りない…"); return; }
+   addCoins(-1500); se("buy");
+   showTalk("しお先生","異常なし、健康そのものだね。"+(S.hunger<30?"ただ、お腹が空いているみたい。ちゃんと食べなさい。":S.chill>50?"体が冷えているよ。温かくしなさい。":"この調子で島の生活を楽しんで。"));
+   save();
+  });
+  return;
+ }
+ askConfirm("🩺 治療",d.n+"の治療費 "+d.fee+"🪙（診察料込み）で治療する？",()=>{
+  if(S.coins<d.fee){ toast("コインが足りない…薬だけでも買っていこう"); return; }
+  addCoins(-d.fee); v20Cure(S.sick,"病院の治療"); save();
+ });
+}
+/* furniture at the department store / mall (placed in my home) */
+const V20FURN=[
+ {id:"tv",n:"📺 テレビ",pr:24800,ds:"お部屋で番組が見られる"},
+ {id:"sofa",n:"🛋️ ソファ",pr:15800,ds:"ふかふか。座ってくつろげる"},
+ {id:"shelf",n:"📚 本棚",pr:9800,ds:"釣りの本が並ぶ"},
+ {id:"kotatsu",n:"🍊 こたつ",pr:12800,ds:"冬の主役。みかん付き"},
+ {id:"plant",n:"🪴 観葉植物",pr:3800,ds:"お部屋に緑を"},
+ {id:"rug",n:"🧶 ラグ",pr:5600,ds:"足元あったか"},
+];
+const _v20Shop=openV5Shop;
+openV5Shop=function(kind){
+ _v20Shop(kind);
+ if(kind!=="dept"&&kind!=="mall")return;
+ const L=$("v5shopList"); if(!L)return;
+ const head=document.createElement("h3"); head.style.margin="14px 0 6px"; head.textContent="🛋️ 家具売り場（自宅に置かれるよ）"; L.appendChild(head);
+ V20FURN.forEach(f=>{
+  const owned=(S.furniture||[]).includes(f.id);
+  L.appendChild(shopItem(f.n,f.ds+"／"+priceWithDiscount(f.pr)+"🪙",owned?"設置済":"買う",owned,()=>{
+   const pr=priceWithDiscount(f.pr);
+   if(S.coins<pr){ toast("コインが足りない…"); return; }
+   addCoins(-pr); S.furniture.push(f.id); se("buy");
+   toast("🛋️ "+f.n+" を買った！自宅に置いたよ"); save();
+   if(v20Rooms.home)v20DecorHome(v20Rooms.home,"me");
+   openV5Shop(kind);
+  }));
+ });
+};
+/* the fish shop also sells today's fish to eat (its real job) */
+setInterval(()=>{
+ const p=$("panelWell"); if(!p||!p.classList.contains("on"))return;
+ if(p.querySelector("#v20FishBuy"))return;
+ const sec=document.createElement("div"); sec.id="v20FishBuy"; sec.style.marginTop="14px";
+ sec.innerHTML='<h3 style="margin:4px 0 6px">🐟 今日のおすすめ（買って食べる）</h3>';
+ [["🍣 刺身盛り合わせ",1280,50],["🍱 焼き魚弁当",880,45],["🍲 あら汁",480,25]].forEach(([n,pr,fill])=>{
+  sec.appendChild(shopItem(n,pr+"🪙","買う",false,()=>{
+   if(S.coins<pr){ toast("コインが足りない…"); return; }
+   addCoins(-pr); se("buy"); v20EatNow(fill,n+"！新鮮で美味しい"); save();
+  }));
+ });
+ const sheet=p.querySelector(".sheet"); if(sheet)sheet.appendChild(sec);
+},900);
+/* ============================================================
+   INTERIORS — rooms live far east of the world (x≈4000+) as
+   roofless dollhouse sets; MODE="room" swaps the update/camera.
+   Positions are shared online as room-local offsets, so a guest
+   in "your" home and you in your home see each other.
+   ============================================================ */
+const V20C={home:[4000,4000],phome:[4400,4000],school:[4800,4000],npc:[5200,4000],hospital:[5600,4000],drug:[6000,4000],konbini:[6400,4000]};
+let v20Room=null;
+const v20Rooms={};
+function v20Shell(cx,cz,W,D,wallC,floorC){
+ const g=new THREE.Group(); g.position.set(cx,0,cz); scene.add(g);
+ box(W,0.2,D,floorC,0,-0.1,0,g,false);
+ const h=2.7,t=0.3;
+ box(W,h,t,wallC,0,h/2,-D/2,g,false);
+ box(t,h,D,wallC,-W/2,h/2,0,g,false);
+ box(t,h,D,wallC,W/2,h/2,0,g,false);
+ const seg=(W-2.2)/2;
+ box(seg,h,t,wallC,-(1.1+seg/2),h/2,D/2,g,false);
+ box(seg,h,t,wallC,(1.1+seg/2),h/2,D/2,g,false);
+ box(2.2,0.55,t,wallC,0,h-0.27,D/2,g,false);
+ const lamp=new THREE.PointLight(0xffdca8,0.9,24); lamp.position.set(0,2.5,0); g.add(lamp);
+ box(0.55,0.1,0.55,"#fff6da",0,2.6,0,g,false);
+ g.visible=false;
+ return g;
+}
+function v20RoomDef(id,W,D,name){
+ const c=V20C[id];
+ return {id:id,cx:c[0],cz:c[1],W:W,D:D,name:name,solids:[],actions:[],figs:[],tankFish:[],furn:{},spawn:[0,3.3]};
+}
+function v20Sleep(){
+ askConfirm("🛏️ ベッド","今日はもう寝る？（翌朝になってセーブされるよ）",()=>{
+  let msg="";
+  if(isContest()&&S.contestBest>=60){ addCoins(5000); msg="🏆 釣り大会： "+S.contestBest.toFixed(1)+"cmで優勝！賞金5000🪙\n"; }
+  S.timeMin=7*60; lastPhase=0; advanceDay(true);
+  refreshHud(); toast(msg+"🌅 "+S.day+"日目の朝。セーブしたよ！",3400); se("level"); save();
+ });
+}
+function v20Rest(what){
+ askConfirm("🪑 "+what,"ゆっくり休むと、次の時間帯まで進むよ。休む？",()=>{
+  const targets=[6*60,10*60,16*60,19*60,24*60]; let nt=targets.find(t=>t>S.timeMin); if(nt===undefined)nt=24*60;
+  S.timeMin+=nt-S.timeMin; if(S.timeMin>=24*60){ S.timeMin-=24*60; advanceDay(false); }
+  lastPhase=timeIdx(); applyTimeOfDay(true); refreshHud();
+  S.chill=Math.max(0,S.chill-30); S.heat=Math.max(0,S.heat-30);
+  if(S.sick==="fatigue"&&Math.random()<0.6)v20Cure("fatigue","休憩");
+  toast("☕ ひと休みした（"+fmtClock()+"）"); save();
+ });
+}
+function v20Cook(){
+ if(!S.well.length){ toast("生け簀に魚がない…釣ってこよう"); return; }
+ const w=S.well[0], f=FISH[w.fid];
+ askConfirm("🍳 台所",f.n+" を料理する？（自分で釣った魚のごはんだよ）",()=>{
+  S.well.shift(); v20EatNow(65,"🍽️ "+f.n+"料理ができた！美味しい〜"); se("catch"); refreshHud(); save();
+ });
+}
+function v20TV(){
+ const lines=[
+  "📺 釣り番組「島の釣り人」。今日のポイント解説をしている。なるほど…",
+  "📺 ニュース。明日の天気は"+(S.weatherTomorrow>=0?WEATHERS[S.weatherTomorrow].n:"晴れ")+"の予報だ。",
+  "📺 ドラマ「港町の恋」。食堂のおばちゃん役の人が、はま風のおばちゃんにそっくりだ。",
+  "📺 お料理番組。地魚の煮付けを作っている…お腹が空いてきた。",
+  "📺 天気予報。島は"+WEATHERS[S.weather].n+"、気温は"+v20Temp()+"℃だそうだ。",
+  "📺 島まつり特集。屋台の準備で商店街が賑わっている。",
+ ];
+ showTalk("テレビ",pick(lines));
+}
+function v20BuildHomeRoom(id){
+ const mine=id==="home";
+ const R=v20RoomDef(id,13,10.5,mine?"🏠 マイホーム":"🏡 ともだちの家");
+ const g=v20Shell(R.cx,R.cz,R.W,R.D,mine?"#f3ead8":"#e8f0f6","#b08954"); R.group=g;
+ const S_=(x,z,hw,hd)=>R.solids.push({x:x,z:z,hw:hw,hd:hd});
+ const A_=(x,z,r,label,fn,when)=>R.actions.push({x:x,z:z,r:r,label:label,fn:fn,when:when});
+ /* bed */
+ box(2.6,0.45,3.6,"#8a6a4a",-4.6,0.22,-3.3,g,false);
+ box(2.4,0.3,3.4,"#f7f3ea",-4.6,0.6,-3.3,g,false);
+ box(2.4,0.18,2.1,mine?"#e88a6a":"#7ab8e8",-4.6,0.72,-2.75,g,false);
+ box(1.3,0.2,0.8,"#ffffff",-4.6,0.78,-4.45,g,false);
+ S_(-4.6,-3.3,1.35,1.85);
+ A_(-4.6,-0.9,2.1,mine?"🛏️ ベッドで寝る":"🛏️ ベッド",mine?v20Sleep:()=>toast("相手のベッドだ。勝手に寝るのは失礼かな…"));
+ /* aquarium (fish are rebuilt by v20DecorHome) */
+ box(2.6,0.75,1.0,"#5a4632",4.9,0.37,-4.55,g,false);
+ const glass=new THREE.Mesh(new THREE.BoxGeometry(2.6,1.05,1.0),new THREE.MeshLambertMaterial({color:"#9fd4e8",transparent:true,opacity:0.32}));
+ glass.position.set(4.9,1.32,-4.55); g.add(glass);
+ const water=new THREE.Mesh(new THREE.BoxGeometry(2.45,0.9,0.88),new THREE.MeshBasicMaterial({color:"#2f6f9f",transparent:true,opacity:0.4}));
+ water.position.set(4.9,1.3,-4.55); g.add(water);
+ R.tankAnchor={x:4.9,y:1.3,z:-4.55};
+ S_(4.9,-4.55,1.35,0.55);
+ A_(4.9,-3.4,1.9,"🐠 水槽を見る",mine?()=>{ renderTank(); openPanel("panelHome"); }:()=>renderPartnerHome());
+ /* kitchen along the east wall */
+ box(0.95,0.92,3.6,"#d8d2c4",5.95,0.46,-0.6,g,false);
+ box(1.05,0.08,3.7,"#8a8f96",5.95,0.96,-0.6,g,false);
+ box(0.7,0.04,0.7,"#33393f",5.95,1.01,-1.7,g,false);
+ box(0.6,0.05,0.9,"#aebfc6",5.95,1.0,0.2,g,false);
+ box(0.9,1.8,0.9,"#e8ecec",5.9,0.9,-3.7,g,false);
+ S_(5.95,-0.6,0.55,1.9); S_(5.9,-3.7,0.5,0.5);
+ A_(5.0,-0.6,1.9,mine?"🍳 台所で料理する":"🍳 台所",mine?v20Cook:()=>toast("相手の台所だ。いい匂いがする…"));
+ /* table + chairs */
+ box(2.4,0.1,1.4,"#9a744e",0.4,0.72,-0.9,g,false);
+ [[-0.6,-1.4],[1.4,-1.4],[-0.6,-0.4],[1.4,-0.4]].forEach(p=>box(0.12,0.72,0.12,"#7a5a3e",p[0],0.36,p[1],g,false));
+ box(0.55,0.5,0.55,"#8a6a4a",0.4,0.25,-2.2,g,false); box(0.55,0.6,0.12,"#8a6a4a",0.4,0.75,-2.42,g,false);
+ box(0.55,0.5,0.55,"#8a6a4a",0.4,0.25,0.45,g,false); box(0.55,0.6,0.12,"#8a6a4a",0.4,0.75,0.67,g,false);
+ S_(0.4,-0.9,1.25,0.75); S_(0.4,-2.2,0.34,0.34); S_(0.4,0.45,0.34,0.34);
+ A_(0.4,0.9,1.7,"🪑 椅子に座って休む",()=>v20Rest("椅子で休む"));
+ /* wall clock + picture */
+ box(0.52,0.52,0.06,"#f7f3ea",2.9,2.0,-5.06,g,false);
+ box(1.1,0.85,0.05,"#7fb2d9",-1.8,1.9,-5.07,g,false);
+ /* plushie shelf (blobs rebuilt by decor) */
+ box(2.2,0.08,0.5,"#8a6a4a",-0.9,1.95,-5.0,g,false);
+ /* ---- purchasable furniture ---- */
+ const mk=()=>{ const fg=new THREE.Group(); g.add(fg); return fg; };
+ let fg=mk(); R.furn.tv=fg;
+ box(2.2,0.5,0.5,"#5a4632",-3.4,0.25,-4.85,fg,false);
+ box(1.9,1.15,0.1,"#22262b",-3.4,1.38,-4.88,fg,false);
+ R.tvScreen=new THREE.Mesh(new THREE.BoxGeometry(1.7,0.95,0.04),new THREE.MeshBasicMaterial({color:"#7fd4e8"}));
+ R.tvScreen.position.set(-3.4,1.38,-4.82); fg.add(R.tvScreen);
+ A_(-3.4,-3.6,1.9,"📺 テレビを見る",v20TV,()=>R.furn.tv.visible);
+ fg=mk(); R.furn.sofa=fg;
+ box(2.4,0.55,1.05,"#c96a5a",-3.4,0.28,-2.7,fg,false);
+ box(2.4,0.8,0.28,"#c96a5a",-3.4,0.85,-2.24,fg,false);
+ box(0.28,0.5,1.05,"#b85a4c",-4.66,0.55,-2.7,fg,false); box(0.28,0.5,1.05,"#b85a4c",-2.14,0.55,-2.7,fg,false);
+ A_(-3.4,-1.7,1.8,"🛋️ ソファでくつろぐ",()=>v20Rest("ソファでくつろぐ"),()=>R.furn.sofa.visible);
+ fg=mk(); R.furn.shelf=fg;
+ box(1.9,2.1,0.42,"#7a5a3e",1.7,1.05,-4.95,fg,false);
+ const bookCols=["#c9533f","#3f6ab8","#57a047","#e0a83f","#8a5aa8","#5a8a99"];
+ for(let r2=0;r2<3;r2++)for(let i=0;i<5;i++)box(0.16,0.5,0.3,bookCols[(r2*5+i)%6],1.05+i*0.32,0.45+r2*0.62,-4.93,fg,false);
+ A_(1.7,-4.1,1.6,"📚 本棚をながめる",()=>showTalk("本棚",pick(["「島の魚図鑑」「渓流釣りの極意」「潮騒町史」…釣りと町の本が多い。","「おばちゃんの料理帖」手書きのメモが挟まっている。","魚の生態の本。釣りの勉強になる。"])),()=>R.furn.shelf.visible);
+ fg=mk(); R.furn.kotatsu=fg;
+ box(1.9,0.42,1.9,"#c9533f",3.1,0.21,2.5,fg,false);
+ box(1.7,0.06,1.7,"#e8dcc4",3.1,0.46,2.5,fg,false);
+ const mik=new THREE.Mesh(new THREE.SphereGeometry(0.13,8,7),mat("#f08a2d")); mik.position.set(3.1,0.58,2.5); fg.add(mik);
+ A_(3.1,1.1,1.8,"🍊 こたつに入る",()=>{ S.chill=0; toast("🍊 こたつでぬくぬく…体の冷えが取れた"); },()=>R.furn.kotatsu.visible);
+ fg=mk(); R.furn.plant=fg;
+ box(0.55,0.5,0.55,"#b06a44",-5.8,0.25,4.3,fg,false);
+ const leaf=new THREE.Mesh(new THREE.SphereGeometry(0.55,10,8),mat("#57a047")); leaf.position.set(-5.8,1.0,4.3); fg.add(leaf);
+ const leaf2=new THREE.Mesh(new THREE.SphereGeometry(0.4,10,8),mat("#6cb85e")); leaf2.position.set(-5.6,1.35,4.15); fg.add(leaf2);
+ fg=mk(); R.furn.rug=fg;
+ box(3.6,0.04,2.8,"#c96a5a",0.4,0.03,0.3,fg,false);
+ /* sofa/kotatsu solids apply only when the furniture exists: handled in v20Hit via R.furnSolids */
+ R.furnSolids=[{key:"tv",x:-3.4,z:-4.85,hw:1.15,hd:0.3},{key:"sofa",x:-3.4,z:-2.7,hw:1.25,hd:0.6},{key:"kotatsu",x:3.1,z:2.5,hw:1.0,hd:1.0},{key:"shelf",x:1.7,z:-4.95,hw:1.0,hd:0.28},{key:"plant",x:-5.8,z:4.3,hw:0.36,hd:0.36}];
+ A_(0,4.4,1.9,"🚪 外に出る",()=>v20ExitRoom());
+ return R;
+}
+function v20DecorHome(R,owner){
+ const furn=owner==="me"?(S.furniture||[]):((net.partner&&net.partner.furniture)||[]);
+ for(const k in R.furn)if(R.furn[k])R.furn[k].visible=furn.indexOf(k)>=0;
+ R.tankFish.forEach(f=>R.group.remove(f.g)); R.tankFish=[];
+ const tank=owner==="me"?S.tank:((net.partner&&net.partner.tank)||[]);
+ (tank||[]).slice(0,3).forEach((w,i)=>{
+  const f=FISH[w.fid]; if(!f)return;
+  const fg=new THREE.Group();
+  box(0.4,0.17,0.09,f.c[0],0,0,0,fg,false); box(0.15,0.13,0.05,f.c[1],0.27,0,0,fg,false);
+  fg.position.set(R.tankAnchor.x,R.tankAnchor.y+(i-1)*0.22,R.tankAnchor.z);
+  R.group.add(fg); R.tankFish.push({g:fg,ph:i*2.1,ax:R.tankAnchor.x});
+ });
+ if(R.plushG)R.group.remove(R.plushG);
+ R.plushG=new THREE.Group(); R.group.add(R.plushG);
+ const pl=owner==="me"?(S.plushies||[]):((net.partner&&net.partner.plush)||[]);
+ const cols=["#f2a0b5","#7ed491","#f2c14e","#7ab8e8","#e8b84b","#c9a0e8","#f08a6a","#57b7cf"];
+ pl.slice(0,8).forEach((p,i)=>{ const s=new THREE.Mesh(new THREE.SphereGeometry(0.16,10,8),mat(cols[i%cols.length])); s.position.set(-1.75+i*0.24,2.14,-5.0); R.plushG.add(s); });
+ if(R.tvScreen)R.tvScreen.material.color.set(owner==="me"?"#7fd4e8":"#a8e6c9");
+}
+/* ---------------- neighbours' houses ---------------- */
+function v20ResidentHome(b){
+ const ti=timeIdx();
+ if(ti===3||ti===0)return true;                 /* night & morning: home */
+ return hash2(b.x*1.7,b.z*2.3)<0.45;            /* daytime: some are in, some out */
+}
+function v20BuildNpcRoom(){
+ const R=v20RoomDef("npc",10.5,8.5,"🏠 よその家");
+ const g=v20Shell(R.cx,R.cz,R.W,R.D,"#f0e8d8","#c9b98a"); R.group=g;
+ const S_=(x,z,hw,hd)=>R.solids.push({x:x,z:z,hw:hw,hd:hd});
+ const A_=(x,z,r,label,fn,when)=>R.actions.push({x:x,z:z,r:r,label:label,fn:fn,when:when});
+ box(1.9,0.35,1.15,"#8a6a4a",0,0.18,-0.3,g,false);
+ box(0.6,0.08,0.6,"#d8cfb8",-0.8,0.04,0.9,g,false); box(0.6,0.08,0.6,"#d8cfb8",0.8,0.04,0.9,g,false);
+ S_(0,-0.3,1.0,0.62);
+ box(1.9,1.5,0.6,"#8a5a3e",3.6,0.75,-3.55,g,false); S_(3.6,-3.55,1.0,0.35);
+ box(1.4,0.45,0.45,"#5a4632",-2.6,0.22,-3.85,g,false);
+ box(1.15,0.8,0.08,"#22262b",-2.6,1.25,-3.9,g,false); S_(-2.6,-3.85,0.75,0.3);
+ box(0.8,0.9,2.6,"#d8d2c4",-4.6,0.45,0.6,g,false); S_(-4.6,0.6,0.45,1.35);
+ box(1.1,0.25,2.2,"#a8c8e8",-3.7,0.13,-3.2,g,false); S_(-3.7,-3.2,0.6,1.15);
+ box(0.5,0.45,0.5,"#b06a44",4.5,0.22,3.4,g,false);
+ const leaf=new THREE.Mesh(new THREE.SphereGeometry(0.42,10,8),mat("#57a047")); leaf.position.set(4.5,0.75,3.4); g.add(leaf);
+ A_(0,0.9,1.8,"📝 テーブルのメモを見る",()=>showTalk("メモ","「買い物に行ってきます。夕方には戻ります ― "+(R.plate||"")+"」と書いてある。"),()=>!R.residentHere);
+ A_(1.9,0.6,2.4,"💬 家主と話す",()=>{ showTalk(R.residentName||"家主",pick(R.residentLines||["あら、いらっしゃい。"])); },()=>!!R.residentHere);
+ A_(-2.6,-2.9,1.8,"📺 テレビを見る",v20TV);
+ A_(0,3.5,1.9,"🚪 外に出る",()=>v20ExitRoom());
+ R.spawn=[0,2.6];
+ return R;
+}
+function v20SetupNpcRoom(R,b){
+ R.name=b.ic+" "+b.n; R.plate=b.plate||b.n||"";
+ R.residentHere=v20ResidentHome(b);
+ if(R.residentG){ R.group.remove(R.residentG); R.residentG=null; R.figs=[]; }
+ if(R.residentHere){
+  const nm=(b.plate||"住人")+"さん";
+  R.residentName=nm;
+  R.residentLines=[
+   "あら、いらっしゃい。よく来てくれたねえ。",
+   "この町に住んでもう長いよ。静かでいいところさ。",
+   "釣りの調子はどうだい？無理せず休むのも大事だよ。",
+   "夜になると窓の明かりが増えて、町がほっとする顔になるんだ。",
+   "ごはんはちゃんと食べてる？体が資本だよ。",
+  ];
+  const fig=makeChar(b.c||"#a8b87a",undefined,Math.abs(Math.floor(b.x*3+b.z*7))%90+3);
+  fig.position.set(R.cx+1.9,0,R.cz+1.7); fig.rotation.y=0.4;
+  const lb=makeLabel(nm); lb.position.set(0,2.45,0); fig.add(lb);
+  scene.add(fig); R.residentG=fig; R.figs=[{g:fig,y:0,ph:1.3}];
+ }
+}
+/* ---------------- school ---------------- */
+function v20SchoolOpen(){
+ return weekday()<5&&S.timeMin>=470&&S.timeMin<940;
+}
+function v20BuildSchoolRoom(){
+ const R=v20RoomDef("school",17,11.5,"🏫 つり島小学校・教室");
+ const g=v20Shell(R.cx,R.cz,R.W,R.D,"#f0e5c8","#c8a878"); R.group=g;
+ const S_=(x,z,hw,hd)=>R.solids.push({x:x,z:z,hw:hw,hd:hd});
+ const A_=(x,z,r,label,fn,when)=>R.actions.push({x:x,z:z,r:r,label:label,fn:fn,when:when});
+ box(7.5,1.8,0.14,"#2e4a3a",0,1.75,-5.6,g,false);
+ box(3.2,0.05,0.02,"#ffffff",-1.6,2.1,-5.52,g,false); box(2.2,0.05,0.02,"#ffffff",-2.1,1.7,-5.52,g,false); box(2.8,0.05,0.02,"#ffffff",-1.8,1.3,-5.52,g,false);
+ box(7.5,0.12,0.3,"#8a6a4a",0,0.8,-5.55,g,false);
+ box(1.7,0.75,0.8,"#9a744e",0,0.37,-4.1,g,false); S_(0,-4.1,0.9,0.45);
+ const desks=[[-5,-1.6],[0,-1.6],[5,-1.6],[-5,1.4],[0,1.4],[5,1.4]];
+ desks.forEach(d=>{
+  box(1.5,0.08,0.9,"#c9a06a",d[0],0.72,d[1],g,false);
+  box(1.3,0.6,0.7,"#a8825a",d[0],0.36,d[1],g,false);
+  box(0.5,0.5,0.5,"#8a6a4a",d[0],0.25,d[1]+0.85,g,false);
+  S_(d[0],d[1],0.8,0.5); S_(d[0],d[1]+0.85,0.3,0.3);
+ });
+ R.deskSeats=desks.map(d=>({x:d[0],z:d[1]+0.85}));
+ box(0.5,1.9,2.6,"#7a5a3e",7.9,0.95,-2,g,false); S_(7.9,-2,0.3,1.35);
+ box(0.06,1.2,1.8,"#8fc1e8",-8.4,1.7,0,g,false);
+ box(2.2,0.9,0.5,"#8a6a4a",6.8,0.45,4.9,g,false); S_(6.8,4.9,1.15,0.3);
+ A_(0,-3.2,2.6,"📋 黒板を見る",()=>{
+  if(v20SchoolOpen())showTalk("黒板","今日の授業： 「魚の活性は "+fishActivity().label+"（"+fishActivity().tide+"）」／おすすめの釣り場は "+fishActivity().goodNames+"。 ― センセイの字だ。");
+  else showTalk("黒板","明日の予定： 朝の会のあと、港で魚の観察。給食は地魚のフライ。");
+ });
+ A_(1.8,-3.4,2.2,"💬 センセイと話す",()=>showTalk("センセイ",pick(["子どもたちは魚の名前をよく知ってますよ。","給食の地魚フライ、楽しみにしててね。","宿題？今日は「一番好きな魚を描くこと」です。"])),()=>v20SchoolOpen());
+ A_(0,0.2,3.0,"💬 子どもたちと話す",()=>showTalk("子どもたち",pick(["ユウタ「ぼく貝殻集めてるんだ！」","リン「大きな魚、私も釣ってみたいな」","「給食のフライ、今日はアジだよ！」","「先生、魚の名前なら負けないよ！」"])),()=>v20SchoolOpen());
+ A_(6.8,3.9,1.8,"👟 上履き棚",()=>toast("上履きが並んでいる。小さい靴がずらり"));
+ A_(0,4.6,1.9,"🚪 外に出る",()=>v20ExitRoom());
+ R.spawn=[0,3.8];
+ return R;
+}
+function v20SetupSchoolRoom(R){
+ if(R.classG){ scene.remove(R.classG); R.classG=null; R.figs=R.figs.filter(f=>f.g!==R._classFig); }
+ R.figs=[];
+ if(!v20SchoolOpen())return;
+ const cg=new THREE.Group(); scene.add(cg); R.classG=cg; R._classFig=cg;
+ const t=makeChar("#c96a96",undefined,7); t.position.set(R.cx+1.8,0,R.cz-4.3);
+ const tl=makeLabel("センセイ"); tl.position.set(0,2.45,0); t.add(tl); cg.add(t);
+ const kidCols=["#7ed491","#f2d38a","#f2a0b5","#7ab8e8"];
+ R.deskSeats.slice(0,4).forEach((s,i)=>{
+  const k=makeChar(kidCols[i],undefined,20+i*3);
+  k.position.set(R.cx+s.x,-0.52,R.cz+s.z); k.rotation.y=Math.PI; cg.add(k);
+ });
+}
+/* ---------------- hospital ---------------- */
+function v20BuildHospitalRoom(){
+ const R=v20RoomDef("hospital",13,9.5,"🏥 潮騒病院");
+ const g=v20Shell(R.cx,R.cz,R.W,R.D,"#eef2f2","#dfe7ea"); R.group=g;
+ const S_=(x,z,hw,hd)=>R.solids.push({x:x,z:z,hw:hw,hd:hd});
+ const A_=(x,z,r,label,fn,when)=>R.actions.push({x:x,z:z,r:r,label:label,fn:fn,when:when});
+ box(0.9,0.3,0.07,"#d84a3a",0,2.15,-4.68,g,false); box(0.3,0.9,0.07,"#d84a3a",0,2.15,-4.68,g,false);
+ box(3.4,1.0,0.8,"#cfd8dc",0,0.5,-2.8,g,false); S_(0,-2.8,1.75,0.45);
+ [[-4.5,-3.4],[4.5,-3.4]].forEach(p=>{
+  box(1.4,0.4,2.6,"#b9c4c9",p[0],0.2,p[1],g,false);
+  box(1.3,0.25,2.5,"#ffffff",p[0],0.5,p[1],g,false);
+  box(1.3,0.14,1.4,"#a8d8f0",p[0],0.62,p[1]+0.5,g,false);
+  S_(p[0],p[1],0.75,1.35);
+ });
+ for(let i=0;i<4;i++){ box(0.55,0.5,0.55,"#9fc6d8",-2.4+i*1.6,0.25,1.6,g,false); S_(-2.4+i*1.6,1.6,0.32,0.32); }
+ box(0.55,0.5,0.55,"#b06a44",5.6,0.25,3.6,g,false);
+ const leaf=new THREE.Mesh(new THREE.SphereGeometry(0.45,10,8),mat("#57a047")); leaf.position.set(5.6,0.8,3.6); g.add(leaf);
+ const doc=makeChar("#eef2f2",undefined,11); doc.position.set(R.cx+0,0,R.cz-3.95);
+ const dl=makeLabel("しお先生"); dl.position.set(0,2.45,0); doc.add(dl);
+ scene.add(doc); doc.visible=false; R.docG=doc; R.figs=[{g:doc,y:0,ph:0.6}];
+ A_(0,-1.9,2.4,"🩺 診察・治療を受ける",v20Doctor);
+ A_(-4.5,-1.8,1.9,"🛏️ 病室のベッド",()=>toast("入院患者さん用のベッド。白くて清潔だ"));
+ A_(0,3.6,1.9,"🚪 外に出る",()=>v20ExitRoom());
+ R.spawn=[0,2.9];
+ return R;
+}
+/* ---------------- drugstore & konbini ---------------- */
+function v20ShelfUnit(g,x,z,cols){
+ box(2.6,1.7,0.6,"#e8ecec",x,0.85,z,g,false);
+ for(let r2=0;r2<3;r2++)for(let i=0;i<6;i++)
+  box(0.3,0.34,0.4,cols[(r2*6+i)%cols.length],x-1.05+i*0.42,0.45+r2*0.55,z+0.05,g,false);
+}
+function v20BuildDrugRoom(){
+ const R=v20RoomDef("drug",11,8.5,"💊 ドラッグストアしおかぜ");
+ const g=v20Shell(R.cx,R.cz,R.W,R.D,"#eef6ee","#d5dde2"); R.group=g;
+ const S_=(x,z,hw,hd)=>R.solids.push({x:x,z:z,hw:hw,hd:hd});
+ const A_=(x,z,r,label,fn,when)=>R.actions.push({x:x,z:z,r:r,label:label,fn:fn,when:when});
+ v20ShelfUnit(g,-3.2,-3.7,["#ffffff","#e8734a","#7ab8e8","#f2d38a"]);
+ v20ShelfUnit(g,0.6,-3.7,["#ffffff","#57a047","#e8a0bf","#a8d8f0"]);
+ S_(-3.2,-3.7,1.35,0.35); S_(0.6,-3.7,1.35,0.35);
+ box(3.2,1.5,0.7,"#e8ecec",-1.6,0.75,0.4,g,false);
+ for(let i=0;i<7;i++)box(0.3,0.3,0.3,["#f2a0b5","#7ed491","#f2c14e","#7ab8e8"][i%4],-2.9+i*0.44,1.62,0.4,g,false);
+ S_(-1.6,0.4,1.65,0.4);
+ box(0.7,1.7,2.2,"#cfe8ef",5.0,0.85,-1,g,false); S_(5.0,-1,0.4,1.15);
+ box(2.2,1.0,0.7,"#cfd8dc",3.6,0.5,3.3,g,false); S_(3.6,3.3,1.15,0.4);
+ const clerk=makeChar("#7ab8a0",undefined,31); clerk.position.set(R.cx+3.6,0,R.cz+3.95); clerk.rotation.y=Math.PI;
+ const cl=makeLabel("店員さん"); cl.position.set(0,2.45,0); clerk.add(cl);
+ scene.add(clerk); clerk.visible=false; R.clerkG=clerk; R.figs=[{g:clerk,y:0,ph:2.0}];
+ A_(-1.3,-2.6,2.4,"💊 薬と日用品を買う",()=>v20OpenShopPanel("💊 ドラッグストアしおかぜ",V20DRUG_ITEMS));
+ A_(3.6,2.2,2.0,"💬 店員さんと話す",()=>showTalk("店員さん",pick(["お薬の飲み合わせ、分からなければ聞いてくださいね。","風邪が流行ってます。手洗い・うがい・マスクですよ。","栄養ドリンク、冷えてます。"])));
+ A_(0,3.4,1.9,"🚪 外に出る",()=>v20ExitRoom());
+ R.spawn=[0,2.7];
+ return R;
+}
+function v20BuildKonbiniRoom(){
+ const R=v20RoomDef("konbini",11,8.5,"🏪 しおさいマート");
+ const g=v20Shell(R.cx,R.cz,R.W,R.D,"#f4f6f8","#e3e8ec"); R.group=g;
+ const S_=(x,z,hw,hd)=>R.solids.push({x:x,z:z,hw:hw,hd:hd});
+ const A_=(x,z,r,label,fn,when)=>R.actions.push({x:x,z:z,r:r,label:label,fn:fn,when:when});
+ v20ShelfUnit(g,-3.4,-3.7,["#f2d38a","#e8734a","#a5dd8e","#f2a0b5"]);
+ v20ShelfUnit(g,0.2,-3.7,["#7ab8e8","#ffffff","#f2c14e","#c9a0e8"]);
+ S_(-3.4,-3.7,1.35,0.35); S_(0.2,-3.7,1.35,0.35);
+ box(3.0,1.4,0.65,"#dfe7ea",-1.8,0.7,0.6,g,false);
+ for(let i=0;i<6;i++)box(0.34,0.3,0.3,["#e8734a","#f2d38a","#57a047","#7ab8e8","#e8a0bf","#f08a2d"][i],-2.9+i*0.46,1.5,0.6,g,false);
+ S_(-1.8,0.6,1.55,0.38);
+ box(0.7,1.7,2.4,"#bfe0ea",5.0,0.85,-0.6,g,false); S_(5.0,-0.6,0.4,1.25);
+ box(1.4,1.1,0.5,"#e8ecec",3.4,0.55,-3.8,g,false); S_(3.4,-3.8,0.75,0.3);
+ box(2.4,1.0,0.7,"#ffd9a0",3.4,0.5,3.3,g,false); S_(3.4,3.3,1.25,0.4);
+ const clerk=makeChar("#e8734a",undefined,41); clerk.position.set(R.cx+3.4,0,R.cz+3.95); clerk.rotation.y=Math.PI;
+ const cl=makeLabel("店員さん"); cl.position.set(0,2.45,0); clerk.add(cl);
+ scene.add(clerk); clerk.visible=false; R.clerkG=clerk; R.figs=[{g:clerk,y:0,ph:0.9}];
+ A_(-1.6,-2.6,2.6,"🍙 食品と日用品を買う",()=>v20OpenShopPanel("🏪 しおさいマート",V20KONBINI_ITEMS));
+ A_(3.4,2.2,2.0,"💬 店員さんと話す",()=>showTalk("店員さん",pick(["いらっしゃいませ！おにぎり、温めますか？","夜中でも開いてるのがコンビニです。","新作プリン、入荷しましたよ。"])));
+ A_(0,3.4,1.9,"🚪 外に出る",()=>v20ExitRoom());
+ R.spawn=[0,2.7];
+ return R;
+}
+function v20BuildRooms(){
+ if(v20Rooms.home)return;
+ v20Rooms.home=v20BuildHomeRoom("home");
+ v20Rooms.phome=v20BuildHomeRoom("phome");
+ v20Rooms.npc=v20BuildNpcRoom();
+ v20Rooms.school=v20BuildSchoolRoom();
+ v20Rooms.hospital=v20BuildHospitalRoom();
+ v20Rooms.drug=v20BuildDrugRoom();
+ v20Rooms.konbini=v20BuildKonbiniRoom();
+}
+/* ---------------- enter / exit / movement ---------------- */
+function v20Hit(R,wx,wz){
+ const lx=wx-R.cx, lz=wz-R.cz;
+ if(Math.abs(lx)>R.W/2-0.55||Math.abs(lz)>R.D/2-0.55)return true;
+ for(const s of R.solids)if(Math.abs(lx-s.x)<s.hw+0.48&&Math.abs(lz-s.z)<s.hd+0.48)return true;
+ if(R.furnSolids)for(const s of R.furnSolids){ const fg=R.furn[s.key]; if(fg&&fg.visible&&Math.abs(lx-s.x)<s.hw+0.48&&Math.abs(lz-s.z)<s.hd+0.48)return true; }
+ return false;
+}
+function v20EnterRoom(id,b){
+ v20BuildRooms();
+ const R=v20Rooms[id]; if(!R)return;
+ if(id==="home")v20DecorHome(R,"me");
+ if(id==="phome"){ v20DecorHome(R,"partner"); R.name="🏡 "+((net.partner&&net.partner.name)||"ともだち")+"の家"; }
+ if(id==="npc"&&b)v20SetupNpcRoom(R,b);
+ if(id==="school")v20SetupSchoolRoom(R);
+ for(const k in v20Rooms)if(v20Rooms[k].group)v20Rooms[k].group.visible=false;
+ if(v20Rooms.hospital.docG)v20Rooms.hospital.docG.visible=(id==="hospital");
+ if(v20Rooms.drug.clerkG)v20Rooms.drug.clerkG.visible=(id==="drug");
+ if(v20Rooms.konbini.clerkG)v20Rooms.konbini.clerkG.visible=(id==="konbini");
+ if(R.residentG)R.residentG.visible=true;
+ if(R.classG)R.classG.visible=true;
+ R.group.visible=true;
+ R.returnTo={x:player.x,z:player.z,heading:player.heading};
+ v20Room=R;
+ MODE="room";
+ player.x=R.cx+R.spawn[0]; player.z=R.cz+R.spawn[1];
+ player.y=0; player.vy=0; player.grounded=true; player.heading=Math.PI; camYaw=0;
+ if(rainPts)rainPts.visible=false;
+ actCtx=null; v20RoomUpdate._l=null;
+ toast(R.name+" に入った",1800); se("pop");
+ netSendPos();
+}
+function v20ExitRoom(){
+ if(!v20Room)return;
+ const R=v20Room, rt=R.returnTo||{x:0,z:34,heading:0};
+ R.group.visible=false;
+ if(R.residentG)R.residentG.visible=false;
+ if(R.classG)R.classG.visible=false;
+ ["hospital","drug","konbini"].forEach(k=>{ const r2=v20Rooms[k]; if(r2){ if(r2.docG)r2.docG.visible=false; if(r2.clerkG)r2.clerkG.visible=false; } });
+ v20Room=null;
+ MODE="world";
+ player.x=rt.x; player.z=rt.z; player.heading=rt.heading;
+ player.y=groundY(player.x,player.z); player.grounded=true;
+ S.px=player.x; S.pz=player.z;
+ closePanels();
+ if(typeof applyWeather==="function")applyWeather();
+ actCtx=null;
+ toast("🚪 外に出た",1400); se("pop");
+ netSendPos(); save();
+}
+function v20RoomUpdate(dt,t,ts){
+ const R=v20Room; if(!R)return;
+ const iv=inputVec();
+ player.moving=iv.mag>0.08&&!inputLocked();
+ if(player.moving){
+  const ang=stickAngle(iv), sp=5.2*(1-v20SlowFactor()*0.7);
+  const nx=player.x+Math.sin(ang)*sp*iv.mag*dt, nz=player.z+Math.cos(ang)*sp*iv.mag*dt;
+  if(!v20Hit(R,nx,player.z))player.x=nx;
+  if(!v20Hit(R,player.x,nz))player.z=nz;
+  player.heading=ang;
+  if(ts-(v20RoomUpdate._s||0)>380){ v20RoomUpdate._s=ts; se("step"); }
+  netSendPos();
+ }
+ player.y=0;
+ syncActorMeshes(t);
+ R.figs.forEach(f=>{ f.g.position.y=f.y+Math.sin(t*1.8+f.ph)*0.03; });
+ R.tankFish.forEach(f=>{ f.g.position.x=f.ax+Math.sin(t*0.7+f.ph)*0.8; f.g.rotation.y=Math.cos(t*0.7+f.ph)>0?0:Math.PI; });
+ if(rainPts)rainPts.visible=false;
+ let best=null,bd=1e12;
+ for(const a of R.actions){ if(a.when&&!a.when())continue;
+  const d=Math.hypot(a.x+R.cx-player.x,a.z+R.cz-player.z);
+  if(d<a.r&&d<bd){ bd=d; best=a; } }
+ const act=best?{label:best.label,fn:best.fn}:{label:"👋 しらべる",fn:function(){}};
+ actCtx=act;
+ if(v20RoomUpdate._l!==act.label){ v20RoomUpdate._l=act.label; $("btnAct").textContent=act.label; }
+ const pt=$("placeTag"); if(pt){ pt.style.display=""; pt.textContent=R.name; }
+}
+function v20RoomCamera(){
+ if(!v20Room)return;
+ const D=8.4,P=1.03;
+ camera.position.set(
+  player.x+Math.sin(camYaw)*Math.cos(P)*D,
+  player.y+Math.sin(P)*D+1.1,
+  player.z+Math.cos(camYaw)*Math.cos(P)*D);
+ camera.lookAt(player.x,player.y+0.9,player.z);
+}
+/* ---------------- NPC daily routines ----------------
+   Routes already give every NPC a morning / day / evening / night
+   anchor; v20 completes the rhythm: at night most people go home
+   (their mesh goes indoors — the town visibly empties), children
+   go home in the evening, and a few night owls stay out. */
+function v20NpcFlow(){
+ const ti=timeIdx();
+ for(let i=0;i<npcRt.length;i++){
+  const n=npcRt[i], m=npcMeshes[i]; if(!m)continue;
+  const d=n.def;
+  if(n._v20owl===undefined){ let h=0; for(let j=0;j<d.id.length;j++)h+=d.id.charCodeAt(j)*(j+3); n._v20owl=(h%100)<20; }
+  const kid=(d.id==="yuta"||d.id==="rin"||d.id==="c_ren"||d.id==="c_saki"||d.id==="c_yui");
+  let home=false;
+  if(ti===3)home=!n._v20owl;
+  else if(ti===2&&kid)home=true;
+  if(home&&!n._v20home){
+   n._v20home=true;
+   const hp=d.home||(NPC_ROUTES[d.id]||[])[3]||[n.x,n.z];
+   n.x=hp[0]; n.z=hp[1]; n.tx=hp[0]; n.tz=hp[1]; n.q=[];
+  }
+  if(!home&&n._v20home)n._v20home=false;
+  if(n._v20home)m.visible=false;
+ }
+}
+/* ---------------- engine wrappers ---------------- */
+const _v20UpdateWorld=updateWorld;
+updateWorld=function(dt,t,ts){
+ if(MODE==="room"){ v20RoomUpdate(dt,t,ts); return; }
+ const ox=player.x, oz=player.z;
+ _v20UpdateWorld(dt,t,ts);
+ const slow=v20SlowFactor();
+ if(slow>0&&!S.inCar&&MODE==="world"){
+  player.x=ox+(player.x-ox)*(1-slow); player.z=oz+(player.z-oz)*(1-slow);
+  S.px=player.x; S.pz=player.z;
+  if(playerG){ playerG.position.x=player.x; playerG.position.z=player.z; }
+ }
+ v20NpcFlow();
+};
+const _v20UpdateCamera=updateCamera;
+updateCamera=function(dt){
+ if(MODE==="room"){ v20RoomCamera(); return; }
+ _v20UpdateCamera(dt);
+};
+const _v20Sync=syncActorMeshes;
+syncActorMeshes=function(t){
+ _v20Sync(t);
+ /* partner indoors: visible only when we share the same room */
+ if(!net.partner)return;
+ const pr=net.partner.room;
+ if(MODE==="room"&&v20Room){
+  let same=false;
+  if(pr==="own"&&v20Room.id==="phome")same=true;
+  else if(pr==="partner"&&v20Room.id==="home")same=true;
+  else if(pr==="school"&&v20Room.id==="school")same=true;
+  else if(pr&&pr.indexOf("npc:")===0&&v20Room.id==="npc"&&v20Room.plate===pr.slice(4))same=true;
+  if(same&&partnerG){
+   partnerG.visible=!net.partner.inCar;
+   partnerG.position.set(v20Room.cx+(net.partner.rx||0),Math.abs(Math.sin(performance.now()/280))*0.04,v20Room.cz+(net.partner.rz||0));
+   if(net.partner.heading!==undefined)partnerG.rotation.y=net.partner.heading;
+  } else if(partnerG){ partnerG.visible=false; }
+  if(partnerCarG)partnerCarG.visible=false;
+ } else if(pr){
+  if(partnerG)partnerG.visible=false;
+  if(partnerCarG)partnerCarG.visible=false;
+ }
+};
+const _v20Enter=enterBuilding;
+enterBuilding=function(b){
+ if(b.type==="home"){ v20EnterRoom("home",b); return; }
+ if(b.type==="homeP"){ v20EnterRoom("phome",b); return; }
+ if(b.type==="house2"){ v20EnterRoom("npc",b); return; }
+ if(b.type==="school"){ v20EnterRoom("school",b); return; }
+ if(b.type==="hospital"){ v20EnterRoom("hospital",b); return; }
+ if(b.type==="drugstore"){ v20EnterRoom("drug",b); return; }
+ if(b.type==="konbini"){ v20EnterRoom("konbini",b); return; }
+ _v20Enter(b);
+};
+/* ---------------- online: room-aware position sharing ---------------- */
+function v20RoomSync(){
+ if(MODE!=="room"||!v20Room)return null;
+ const id=v20Room.id;
+ const sid=id==="home"?"own":id==="phome"?"partner":id==="school"?"school":"npc:"+(v20Room.plate||"");
+ return {id:sid,rx:+(player.x-v20Room.cx).toFixed(2),rz:+(player.z-v20Room.cz).toFixed(2)};
+}
+netSendPos=function(){
+ const now=performance.now(); if(now-posThrottle<140)return; posThrottle=now;
+ if(net.conn&&net.conn.open){
+  const rm=v20RoomSync();
+  net.conn.send({t:"pos",
+   x:+player.x.toFixed(2), z:+player.z.toFixed(2), heading:+player.heading.toFixed(2),
+   inCar:!!S.inCar, mode:MODE,
+   bx:+boat.x.toFixed(2), bz:+boat.z.toFixed(2),
+   cx:+car.x.toFixed(2), cz:+car.z.toFixed(2), cheading:+car.heading.toFixed(2),
+   room:rm?rm.id:null, rx:rm?rm.rx:0, rz:rm?rm.rz:0});
+ }
+};
+netSendHello=function(){
+ if(net.conn&&net.conn.open)net.conn.send({t:"hello",name:S.playerName||"つりびと",ver:GAME_VER,tank:S.tank,house:S.houseColor,catches:S.totalCatch,furniture:S.furniture||[],plush:(S.plushies||[])});
+};
+const _v20OnData=netOnData;
+netOnData=function(d){
+ _v20OnData(d);
+ if(!d||!d.t)return;
+ if(d.t==="hello"&&net.partner){
+  net.partner.furniture=d.furniture||[]; net.partner.plush=d.plush||[];
+  if(v20Room&&v20Room.id==="phome")v20DecorHome(v20Room,"partner");
+ }
+ if(d.t==="pos"&&net.partner){ net.partner.room=d.room||null; net.partner.rx=d.rx||0; net.partner.rz=d.rz||0; }
+};
+/* keyboard parity indoors (the on-screen button already works) */
+document.addEventListener("keydown",e=>{
+ if((e.key===" "||e.key==="Enter")&&typeof MODE!=="undefined"&&MODE==="room"&&!inputLocked()){
+  e.preventDefault(); if(actCtx)actCtx.fn();
+ }
+});
+/* ---------------- world dressing: signs + the shrine stall ---------------- */
+let v20WorldInit=false;
+const _v20GoWorld=goWorld;
+goWorld=function(){
+ _v20GoWorld();
+ if(v20WorldInit||typeof scene==="undefined"||!scene)return;
+ v20WorldInit=true;
+ try{
+  const sign=(txt,x,z,h)=>{ const lb=makeLabel(txt,{h:h||0.8}); lb.position.set(x,terrainH(x,z)+5.4,z); scene.add(lb); };
+  sign("🏥 潮騒病院",56,31.2); sign("💊 ドラッグストアしおかぜ",-56,31.2,0.7); sign("🏪 しおさいマート",5,46.8,0.7);
+  /* a red cross on the hospital facade */
+  const hy=terrainH(56,31.2);
+  box(0.95,0.32,0.1,"#d84a3a",56,hy+2.6,36.02,scene,false);
+  box(0.32,0.95,0.1,"#d84a3a",56,hy+2.6,36.02,scene,false);
+  /* the shrine's charm stall, beside the torii path */
+  const sx=-41.6, sz=-26.6, sy=terrainH(sx,sz);
+  const stall=new THREE.Group(); stall.position.set(sx,sy,sz); scene.add(stall);
+  box(1.9,0.85,0.9,"#8a6a4a",0,0.42,0,stall,false);
+  box(2.1,0.08,1.1,"#b8432f",0,1.78,0,stall,false);
+  box(0.09,1.8,0.09,"#8a6a4a",-0.95,0.9,-0.45,stall,false); box(0.09,1.8,0.09,"#8a6a4a",0.95,0.9,-0.45,stall,false);
+  box(0.09,1.8,0.09,"#8a6a4a",-0.95,0.9,0.45,stall,false); box(0.09,1.8,0.09,"#8a6a4a",0.95,0.9,0.45,stall,false);
+  box(1.9,0.5,0.04,"#f7f3ea",0,1.45,0.48,stall,false);
+  const sl=makeLabel("⛩️ お守り授与所",{h:0.55}); sl.position.set(sx,sy+2.6,sz); scene.add(sl);
+  colliders.push({x:sx,z:sz,hw:1.05,hd:0.6});
+  v5Props.push({x:sx,z:sz+2.2,r:3.4,label:"⛩️ お守りを買う",fn:()=>v20CharmShop()});
+ }catch(e){}
+};
 </script>
 <script>
 /* ================= BOOT GUARD =================
