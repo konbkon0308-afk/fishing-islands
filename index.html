@@ -142,6 +142,8 @@ body.playing #scr-title{display:none;}
 .hud .spacer{flex:1;}
 .icon-btn{width:44px;height:44px;border-radius:50%;border:none;background:#fff;box-shadow:var(--shadow);font-size:19px;flex:none;}
 #placeTag{position:absolute;top:calc(56px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:5;display:none;pointer-events:none;}
+#homeGuide{position:absolute;top:calc(96px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:5;display:none;pointer-events:none;}
+#homeArrow{display:inline-block;transition:transform .25s ease;}
 #talkBox{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(150px + env(safe-area-inset-bottom));width:min(520px,92vw);background:rgba(255,253,246,.97);border-radius:16px;box-shadow:var(--shadow);
   padding:11px 13px;display:none;z-index:40;}
 #talkBox .who{font-weight:800;color:var(--teal-d);font-size:14px;}
@@ -219,6 +221,7 @@ body.rot-fallback .sheet{width:min(680px,94vh);width:min(680px,94dvh);max-height
 body.portrait .hud{flex-wrap:wrap;row-gap:4px;}
 body.portrait .hud .spacer{display:none;}
 body.portrait #placeTag{top:calc(112px + env(safe-area-inset-top));}
+body.portrait #homeGuide{top:calc(152px + env(safe-area-inset-top));}
 body.portrait .quest-mini{top:calc(150px + env(safe-area-inset-top));max-width:56vw;}
 body.portrait #v5chip{top:calc(226px + env(safe-area-inset-top));}
 body.portrait #joy{width:112px;height:112px;left:calc(14px + env(safe-area-inset-left));bottom:calc(18px + env(safe-area-inset-bottom));}
@@ -296,7 +299,7 @@ setTimeout(function(){ if(!window.__bootDone){ var s=document.getElementById("bo
  <div class="title-inner">
   <span class="title-fish">🐠</span>
   <div class="logo">つり島<span style="font-size:29px">🎣</span><span class="en">FISHING ISLANDS</span></div>
-  <div class="ver-badge">バージョン 21（3D）</div>
+  <div class="ver-badge">バージョン 22（3D）</div>
   <div id="titleToday" class="auto-note"></div>
   <div id="loadErr">⚠️ 3Dライブラリを読み込めなかったよ。<br>通信環境を確認して、もう一度読み込んでね。<br><button class="btn coral" id="btnReload">🔄 再読み込み</button></div>
   <div id="saveErr">⚠️ セーブデータを読み込めなかったよ。<br><span id="saveErrMsg"></span><br>データは消さずにそのまま残してあるよ。通信環境のいい場所で、もう一度読み込んでみてね。<br><button class="btn coral" id="btnSaveReload">🔄 再読み込み</button></div>
@@ -335,6 +338,7 @@ setTimeout(function(){ if(!window.__bootDone){ var s=document.getElementById("bo
     <button class="icon-btn" id="btnMapTop" title="マップ・路線図">🗺️</button>
   </div>
   <div id="placeTag" class="chip">🏝️ 島の広場</div>
+  <div id="homeGuide" class="chip">🏠 <span id="homeArrow">⬆</span> <span id="homeDist">自宅まで ―</span></div>
   <div id="rotBadge">🔄 回転表示中（スマホは縦のままでOK）</div>
   <div class="quest-mini" id="questMini">
     <div class="row"><b>📜 今日のお題</b><span class="grow"></span><span class="chip" id="questProg">0/3</span></div>
@@ -492,6 +496,7 @@ setTimeout(function(){ if(!window.__bootDone){ var s=document.getElementById("bo
   </div>
   <p class="muted" style="margin:10px 0 6px">通信ログ</p>
   <div class="logbox" id="netLog"></div>
+  <p class="muted">つながらないときは： ①相手がルームを作ってから参加する ②コードが合っているか確認 ③ダメなら両方ともページを開き直して、もう一度試してね。バージョンが少し違っても、そのまま一緒に遊べるよ。</p>
   <p class="muted">合流したら島で相手の姿と車が見えるよ。お互いの家にも入れる！</p>
 </div></div>
 
@@ -577,7 +582,12 @@ setTimeout(function(){ if(!window.__bootDone){ var s=document.getElementById("bo
     <button class="tab" id="mapZoomIn">➕</button>
   </div>
   <div class="map-wrap" id="mapWrap"><canvas id="mapCanvas" width="860" height="600"></canvas></div>
-  <p class="muted" id="mapLegend">🔴＝自分　🔵＝オンラインの相方　🏠自宅 🚃駅 ⛴️港 🕹️ゲーセン 🐠水族館 🏨ホテル</p>
+  <p class="muted" id="mapLegend">🔴＝自分　🔵＝オンラインの相方　🏠自宅（金色の丸） 🚃駅 ⛴️港 🕹️ゲーセン 🐠水族館 🏨ホテル</p>
+  <div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap">
+    <button class="btn coral" id="btnGoHome">🏠 自宅へもどる</button>
+    <button class="btn ghost" id="btnHomeGuide">🧭 自宅への案内：ON</button>
+    <span class="muted">案内ONで、画面の上に自宅の方角と距離が出るよ</span>
+  </div>
 </div></div>
 <div class="panel" id="panelBoard"><div class="sheet">
   <h2>📰 島だより掲示板<button class="x" data-close>✖</button></h2>
@@ -1833,7 +1843,7 @@ function makeHouse(b){
  }
  /* door with frame, step and a small porch light */
  box(1.34,2.24,0.14,"#efece4",0,1.12,b.d/2+0.04,g,false);
- box(1.14,2.06,0.2,"#7a5230",0,1.05,b.d/2+0.07,g);
+ box(1.14,2.06,0.2,b.type==="home"?"#c23b2e":"#7a5230",0,1.05,b.d/2+0.07,g); /* v22: only the player's own home gets the red door */
  box(0.09,0.09,0.06,"#d8b84a",0.38,1.05,b.d/2+0.19,g,false);
  box(1.7,0.14,0.7,"#b9b2a4",0,0.07,b.d/2+0.4,g,false);
  /* framed windows: two on the front, one on each side */
@@ -1880,6 +1890,24 @@ function makeHouse(b){
   }
  }
  const sign=textSprite(b.ic,150,2.6); sign.position.set(0,4.35,b.d/2+0.9); g.add(sign);
+ if(b.type==="home"){
+  /* v22: the player's own home must read as THEIR home from across the
+     island — a big floating 自宅 sign over the roof, a waving red flag
+     in the front yard, and a soft gold light pillar above the house
+     (HOME_SPIN animates flag + beacon in the main loop). NPC houses
+     and the partner's house get none of this. */
+  const hs=makeLabel("🏠 自宅",{h:1.15}); hs.position.set(0,6.7,0); g.add(hs);
+  const px=b.w/2-1.1, pz=b.d/2+1.9;
+  box(0.09,3.6,0.09,"#8a6a48",px,1.8,pz,g,false); /* flag pole */
+  box(0.17,0.17,0.17,"#f2c230",px,3.68,pz,g,false); /* gold finial */
+  const flag=new THREE.Group(); flag.position.set(px,3.15,pz); g.add(flag);
+  box(1.3,0.78,0.05,"#e0342b",0.68,0,0,flag,false);
+  box(1.3,0.16,0.055,"#ffffff",0.68,-0.31,0,flag,false);
+  const bm=new THREE.MeshBasicMaterial({color:0xffcf5a,transparent:true,opacity:0.15,side:THREE.DoubleSide,depthWrite:false});
+  const beam=new THREE.Mesh(new THREE.CylinderGeometry(0.55,1.3,30,12,1,true),bm);
+  beam.position.set(0,18.6,0); g.add(beam);
+  HOME_SPIN.push({flag:flag,bm:bm});
+ }
  CAM_BLOCKERS.push({g:g,hw:b.w/2,hd:b.d/2,hgt:b.flat?4.9:5.6});
  addPorchLight(g,b.d/2);
  const hasSign=isShop||b.type==="office"||b.type==="school"||b.type==="v5";
@@ -3335,6 +3363,7 @@ function mainLoop(ts){
  if(splashMat)splashMat.opacity=0.24+0.09*Math.sin(t*6.3)+0.04*Math.sin(t*11.7); /* waterfall spray breathing */
  if(lighthouseBeam&&lighthouseBeam.visible)lighthouseBeam.parent.rotation.y=t*0.7;
  SPIN18.forEach((s,i)=>{ s.rotation.z=-t*(0.6+i*0.25); }); /* v18: waterwheel + windmill blades */
+ HOME_SPIN.forEach(o=>{ o.flag.rotation.y=Math.sin(t*2.3)*0.45-0.2; o.bm.opacity=0.12+0.05*Math.sin(t*1.8); }); /* v22: home flag wave + beacon breathing */
  cloudGs.forEach(g=>{ g.position.x+=g.userData.v*dt; if(g.position.x>190)g.position.x=-190; });
  if(rainPts&&rainPts.visible){ rainPts.position.set(player.x,player.y+2,player.z);
   const rp=rainPts.geometry.attributes.position;
@@ -4580,20 +4609,31 @@ function renderRecord(){
    return `<div class="kv"><span>${n.ic} ${n.n}</span><span class="heart">${hearts}</span></div>`; }).join("");
 }
 /* ================= ONLINE (PeerJS) ================= */
-const NET_PREFIX="fishingislands-"; const GAME_VER="21";
+const NET_PREFIX="fishingislands-";
+/* v22: GAME_VER is the WIRE protocol version, deliberately kept at "21":
+   the protocol did not change in v22 (client behaviour only), and the
+   v19–v21 builds hard-disconnect any peer whose ver differs from their
+   own — bumping this number would lock out every not-yet-updated phone.
+   The on-screen badge （表示バージョン) is 22; this number is not. */
+const GAME_VER="21";
 let net={peer:null,conn:null,isHost:false,code:null,partner:null,lastPing:0,everConnected:false,joinTimer:null,joinTries:0,hostTries:0,
  /* v19 (net-flow audit): auto-reconnect + resend bookkeeping.
     pending[] queues important messages (catch notices) while the data
     channel is down and flushes them on the next "open"; autoTries caps
-    automatic rejoin attempts; noRetry is set on a version mismatch,
-    where reconnecting can never help; helloDone stops the two hellos
+    automatic rejoin attempts; noRetry is set only when a gated old
+    build hangs up on us over a version mismatch (v22 itself never
+    disconnects over versions — see netOnData); helloDone stops the hellos
     from answering each other forever. */
  pending:[],autoTries:0,reTimer:null,noRetry:false,helloDone:false};
 /* PeerJS cloud (0.peerjs.com) + STUN + free TURN relay, so NAT越えでもつながりやすくする */
 const PEER_OPTS={debug:0,host:"0.peerjs.com",port:443,path:"/",secure:true,config:{iceServers:[
  {urls:"stun:stun.l.google.com:19302"},
  {urls:"stun:stun1.l.google.com:19302"},
+ {urls:"stun:stun2.l.google.com:19302"},
+ {urls:"stun:stun3.l.google.com:19302"},
+ {urls:"stun:stun.cloudflare.com:3478"},
  {urls:"turn:openrelay.metered.ca:80",username:"openrelayproject",credential:"openrelayproject"},
+ {urls:"turn:openrelay.metered.ca:80?transport=tcp",username:"openrelayproject",credential:"openrelayproject"},
  {urls:"turn:openrelay.metered.ca:443",username:"openrelayproject",credential:"openrelayproject"},
  {urls:"turns:openrelay.metered.ca:443?transport=tcp",username:"openrelayproject",credential:"openrelayproject"}
 ]}};
@@ -4668,7 +4708,7 @@ function netWireConn(c){
   netStatusUI(); toast("👥 オンライン接続！"); });
  c.on("data",d=>{ if(net.conn===c)netOnData(d); });
  c.on("close",()=>{ if(net.conn!==c)return; nlog("🔴 相手が切断した"); net.conn=null; net.partner=null; netStatusUI();
-  if(net.noRetry){ toast("バージョン違いのため切断しました"); return; }
+  if(net.noRetry){ toast("⛔ 相手のバージョンが古いみたい。相手に最新版を開き直してもらってね",4200); return; }
   toast("相手が切断しました");
   /* v19: auto-reconnect. The host keeps its peer open, so a returning
      guest lands on the still-listening "connection" handler — nothing
@@ -4711,30 +4751,33 @@ function addCatchLog(txt){ const el=$("catchLog"); el.style.display="block"; con
 function netOnData(d){
  if(!d||!d.t)return;
  if(d.t==="hello"){
-   /* v19: version exchange is a gate, not a warning. On mismatch we
-      tell the partner WHY (a "bye" packet, so their screen explains it
-      too), log the reason here, and close — and set noRetry so the
-      auto-reconnect never loops two different versions together. */
-   if(d.ver!==GAME_VER){
-    nlog("⛔ バージョンが違うため切断します（自分 v"+GAME_VER+" / 相手 v"+(d.ver||"不明")+"）。お互い同じバージョンにそろえてね");
-    toast("⛔ バージョン違いで切断（自分 v"+GAME_VER+" / 相手 v"+(d.ver||"?")+"）");
-    net.noRetry=true;
-    try{ net.conn.send({t:"bye",why:"ver",ver:GAME_VER}); }catch(e){}
-    const cc=net.conn; setTimeout(()=>{ try{ cc&&cc.close(); }catch(e){} },200);
-    netStatusUI(); return;
+   /* v22: version exchange is a NOTICE, not a gate. The wire protocol
+      (hello/pos/state/catch/ping) has only ever gained optional fields,
+      and unknown fields/types are ignored on both sides, so a skew is
+      playable — a hard disconnect is not: phone browsers hold cached
+      builds for hours, so under the v19 gate one updated phone + one
+      cached phone could NEVER connect （オンラインできないの主因). */
+   const verDiff=d.ver!==GAME_VER;
+   if(verDiff){
+    nlog("ℹ️ バージョンが少し違うけど（自分 v"+GAME_VER+" / 相手 v"+(d.ver||"不明")+"）、そのまま一緒に遊べるよ。時間のあるときに両方とも最新版にそろえてね");
+    toast("ℹ️ バージョンが少し違うけど、そのまま一緒に遊べるよ",3600);
    }
    net.partner=Object.assign(net.partner||{},{name:d.name,ver:d.ver,tank:d.tank||[],catches:d.catches||0});
    if(partnerTag)partnerTag.userData.setText(d.name||"ともだち");
    if(partnerHouseRoofMat&&d.house)partnerHouseRoofMat.color.set(d.house);
-   nlog("📩 相手の情報: "+d.name+" / ver "+d.ver+"（一致 ✅）");
+   nlog("📩 相手の情報: "+d.name+" / ver "+(d.ver||"不明")+(verDiff?"（少し違うけど接続は続けるよ）":"（一致 ✅）"));
    /* answer the hello exactly once per connection: both sides send a
       hello on "open", and answering every hello with another hello
       would ping-pong forever and drown the channel. */
    if(!net.helloDone){ net.helloDone=true; netSendHello(); netSendState(); }
    netStatusUI(); }
  else if(d.t==="bye"){ if(d.why==="ver"){ net.noRetry=true;
-   nlog("⛔ 相手のバージョン（v"+(d.ver||"?")+"）と違うため切断されました。自分は v"+GAME_VER+" です。同じバージョンにそろえてね");
-   toast("⛔ バージョン違いで切断されました（自分 v"+GAME_VER+"）"); } }
+   /* v22: an older gated build (v19–v21 with a different GAME_VER)
+      hangs up from its side and would do so again on every rejoin —
+      so don't loop forever: stop the auto-reconnect, say exactly why,
+      and leave manual 再接続/参加 armed for after that phone updates. */
+   nlog("⛔ 相手のバージョン（v"+(d.ver||"?")+"）が古いため、相手側が切断しました。自分は v"+GAME_VER+" です。相手に最新版のページを開き直してもらってね");
+   toast("⛔ 相手のバージョンが古いみたい。相手に最新版を開き直してもらってね",4200); } }
  else if(d.t==="pos"){ if(!net.partner)net.partner={};
    if(d.mode==="boat"){ net.partner.wx=d.bx; net.partner.wz=d.bz; }
    else { net.partner.wx=d.x; net.partner.wz=d.z; }
@@ -4775,13 +4818,13 @@ function netJoinAttempt(){
  clearTimeout(net.joinTimer);
  net.joinTimer=setTimeout(()=>{
   if(net.conn&&net.conn.open)return;
-  if(net.joinTries<3){ nlog("⏱️ 10秒つながらなかったので再試行します"); netJoinAttempt(); }
+  if(net.joinTries<6){ nlog("⏱️ 10秒つながらなかったので再試行します"); netJoinAttempt(); }
   else { nlog("⏱️ つながりませんでした。相手がルームを作っているか、コードが合っているか確認してね"); toast("⏱️ つながらない…相手のルームとコードを確認してね"); netStatusUI(); }
  },10000);
 }
 function netJoinRetry(){
  /* peer-unavailable: the host room may not exist yet; wait, then try again */
- if((net.joinTries||0)>=3){ nlog("⚠️ 相手が見つからない。相手がルームを作ってから参加してね"); toast("⚠️ 相手が見つからない（ルームが無いみたい）"); netStatusUI(); return; }
+ if((net.joinTries||0)>=6){ nlog("⚠️ 相手が見つからない。相手がルームを作ってから参加してね"); toast("⚠️ 相手が見つからない（ルームが無いみたい）"); netStatusUI(); return; }
  nlog("🕐 相手のルームがまだ無いかも。2秒後に再試行します");
  clearTimeout(net.joinTimer);
  net.joinTimer=setTimeout(()=>netJoinAttempt(),2000);
@@ -5206,6 +5249,7 @@ const v5Props=[]; /* {x,z,r,label,fn,when} */
    marks every one of them. SPIN18 holds the meshes the main loop turns
    (the 水車 wheel, the 南岬 windmill blades). */
 const LANDMARKS=[]; const SPIN18=[];
+const HOME_SPIN=[]; /* v22: own-home flag + beacon refs, animated in mainLoop */
 function regLandmark(x,z,ic,n,d){ LANDMARKS.push({x:x,z:z,ic:ic,n:n,d:d}); }
 /* verification hook: the live registry, readable from the console / probes */
 try{ window.__LANDMARKS18=LANDMARKS; }catch(e){}
@@ -6984,7 +7028,14 @@ function drawMap(){
  /* facility icons on main island */
  g.font="19px sans-serif"; g.textAlign="center";
  const icon=(x,z,t)=>{ const[mx,my]=schematicPos(x,z); g.fillText(t,mx,my); };
- icon(-26,30,"🏠"); icon(108,6,"⛴️"); icon(58,15,"🚃"); icon(-72,-6,"🎣"); icon(94,-58,"🗼");
+ icon(108,6,"⛴️"); icon(58,15,"🚃"); icon(-72,-6,"🎣"); icon(94,-58,"🗼");
+ /* v22: home gets a gold-ringed halo + a 自宅 caption, not a bare emoji,
+    so it can be picked out of the town at a glance */
+ { const[hx,hy]=schematicPos(-26,31.2);
+   g.fillStyle="rgba(255,252,240,.94)"; g.beginPath(); g.arc(hx,hy,13.5,0,Math.PI*2); g.fill();
+   g.strokeStyle="#e8a812"; g.lineWidth=2.8; g.beginPath(); g.arc(hx,hy,13.5,0,Math.PI*2); g.stroke();
+   g.font="19px sans-serif"; g.fillText("🏠",hx,hy+7);
+   label("自宅",hx,hy+29,12.5,"#a86e00"); }
  icon(1505,-495,"🕹️");
  /* v18: landmark markers — a gold-ringed halo with the landmark's emoji,
     so every town's face is findable from the map */
@@ -7901,6 +7952,45 @@ goWorld=function(){
   v5Props.push({x:sx,z:sz+2.2,r:3.4,label:"⛩️ お守りを買う",fn:()=>v20CharmShop()});
  }catch(e){}
 };
+</script>
+<script>
+/* ================= v22: own-home guide + warp =================
+   The player's house used to be one brown roof among many. The 3D
+   markers (big 自宅 sign, red flag, gold beacon, red door) live in
+   makeHouse(); this block adds the HUD compass chip — direction arrow
+   + distance to home, refreshed on a timer like the landmark watcher —
+   and the map panel's 自宅へもどる warp + 案内 toggle. */
+let homeGuideOn=true;
+function v22GoHome(){
+ if(typeof MODE==="undefined"||MODE!=="world"){ toast("🚶 歩いているときだけ使えるよ"); return; }
+ if(typeof S!=="undefined"&&S.inCar){ toast("🚗 車を降りてから使ってね"); return; }
+ let tx=-26, tz=37.4; /* the home forecourt, just south of the door */
+ if(collide(tx,tz,0.7)||groundY(tx,tz)<0.14){ const s=findSafe(tx,tz); tx=s.x; tz=s.z; }
+ player.x=tx; player.z=tz; player.y=groundY(tx,tz);
+ camYaw=Math.PI; camPitch=0.46;
+ closePanels(); save(); netSendPos();
+ toast("🏠 自宅前に着いたよ"); se("pop");
+}
+$("btnGoHome").addEventListener("click",()=>{ askConfirm("🏠 自宅へもどる","自宅の前にワープする？",v22GoHome); });
+$("btnHomeGuide").addEventListener("click",()=>{
+ homeGuideOn=!homeGuideOn;
+ $("btnHomeGuide").textContent="🧭 自宅への案内："+(homeGuideOn?"ON":"OFF");
+ if(!homeGuideOn)$("homeGuide").style.display="none";
+ toast(homeGuideOn?"🧭 自宅への案内をONにしたよ":"🧭 自宅への案内をOFFにしたよ");
+});
+setInterval(()=>{
+ const el=$("homeGuide"); if(!el)return;
+ try{
+  if(!homeGuideOn||typeof player==="undefined"||!player||typeof MODE==="undefined"||MODE!=="world"||typeof curScreen==="undefined"||curScreen!=="game"){ el.style.display="none"; return; }
+  const dx=-26-player.x, dz=31.2-player.z, dist=Math.hypot(dx,dz);
+  const area=(typeof v5AreaAt==="function")?v5AreaAt(player.x,player.z):"main";
+  el.style.display="block";
+  if(area!=="main"){ $("homeDist").textContent="自宅は天音島だよ"; $("homeArrow").style.transform="rotate(0deg)"; return; }
+  $("homeDist").textContent=dist<10?"自宅はもうすぐそこ！":"自宅まで あと約"+Math.round(dist)+"m";
+  const rc=dx*(-Math.cos(camYaw))+dz*Math.sin(camYaw), fc=dx*Math.sin(camYaw)+dz*Math.cos(camYaw);
+  $("homeArrow").style.transform="rotate("+(Math.atan2(rc,fc)*180/Math.PI)+"deg)";
+ }catch(e){ el.style.display="none"; }
+},300);
 </script>
 <script>
 /* ================= BOOT GUARD =================
