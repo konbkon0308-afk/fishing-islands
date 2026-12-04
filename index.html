@@ -67,6 +67,12 @@ html.wv .title-fish{animation:none;}
 #loadErr{display:none;width:min(340px,86vw);margin-top:14px;background:#fff;border:2px solid #f0a49c;border-radius:16px;
   box-shadow:var(--shadow);padding:12px 14px;color:var(--ink);font-weight:700;font-size:13.5px;line-height:1.6;text-align:center;}
 #loadErr .btn{margin-top:10px;}
+/* v21: save-read failure notice — shown instead of silently starting over
+   when a save exists but cannot be read or recovered. The data is left
+   exactly as found; the notice explains that and offers a reload. */
+#saveErr{display:none;width:min(340px,86vw);margin-top:14px;background:#fff;border:2px solid #f0564a;border-radius:16px;
+  box-shadow:var(--shadow);padding:12px 14px;color:var(--ink);font-weight:700;font-size:13.5px;line-height:1.6;text-align:center;}
+#saveErr .btn{margin-top:10px;}
 .screen{display:none;position:absolute;inset:0;flex-direction:column;}
 .screen.on{display:flex;}
 /* v12: the title screen is visible by CSS default, not by JS favour.
@@ -290,9 +296,10 @@ setTimeout(function(){ if(!window.__bootDone){ var s=document.getElementById("bo
  <div class="title-inner">
   <span class="title-fish">🐠</span>
   <div class="logo">つり島<span style="font-size:29px">🎣</span><span class="en">FISHING ISLANDS</span></div>
-  <div class="ver-badge">バージョン 20（3D）</div>
+  <div class="ver-badge">バージョン 21（3D）</div>
   <div id="titleToday" class="auto-note"></div>
   <div id="loadErr">⚠️ 3Dライブラリを読み込めなかったよ。<br>通信環境を確認して、もう一度読み込んでね。<br><button class="btn coral" id="btnReload">🔄 再読み込み</button></div>
+  <div id="saveErr">⚠️ セーブデータを読み込めなかったよ。<br><span id="saveErrMsg"></span><br>データは消さずにそのまま残してあるよ。通信環境のいい場所で、もう一度読み込んでみてね。<br><button class="btn coral" id="btnSaveReload">🔄 再読み込み</button></div>
   <div class="name-row"><span>🧑</span><input type="text" id="nameInput" maxlength="8" placeholder="なまえ（8文字まで）" autocomplete="off" /></div>
   <div class="title-menu">
     <button class="btn big coral" id="btnStart">▶ 島へ行く</button>
@@ -909,7 +916,22 @@ const NPC_ROUTES={
 
 /* ================= STATE ================= */
 const SAVE_KEY="fishingIslandsSaveV1";
+/* v21 save protection — a player's progress (Riana's included) must never
+   be erased by an update. Three keys:
+   - SAVE_KEY: the live save.
+   - SAVE_BACKUP_KEY: a write-once pristine copy of the raw stored save,
+     taken at the first v21 boot BEFORE any migration/conversion reads it.
+     Written only when no backup exists yet; never overwritten, never
+     deleted on later boots.
+   - SAVE_PREV_KEY: a rolling copy of the previous live save. save()
+     refreshes it BEFORE every overwrite, so a failed write can never
+     take the last good state down with it. */
+const SAVE_BACKUP_KEY="fishingIslandsSaveV1_backup_v21";
+const SAVE_PREV_KEY="fishingIslandsSaveV1_prev";
 let S;
+let SAVE_HALTED=false;    /* save existed but could not be read or recovered: the game refuses to start and save() is a no-op, so the unreadable data is never overwritten */
+let SAVE_RECOVERED=false; /* this boot restored S from SAVE_BACKUP_KEY / SAVE_PREV_KEY */
+let SAVE_ERR_MSG="";
 function defSave(){return{
  coins:5000, xp:0, lv:1, day:1, timeMin:8*60, weather:0, weatherSeed:1,
  hunger:80, sick:null, sickDay:0, meds:{}, maskDay:-1, onsenDay:-9, yen20:true,
@@ -931,12 +953,109 @@ function defSave(){return{
 function v5MigrateSave(){ if(!S)return; const d=defSave(); for(const k in d){ if(S[k]===undefined)S[k]=d[k]; }
  /* v17: baits added in later versions get a 0 stock entry in old saves */
  if(S.baitInv)BAITS.forEach(b=>{ if(b.id!=="bread"&&S.baitInv[b.id]===undefined)S.baitInv[b.id]=0; }); }
-function load(){ try{ const j=localStorage.getItem(SAVE_KEY); if(j){ const old=JSON.parse(j); S=Object.assign(defSave(),old); if(S.baitInv) S.baitInv.bread=Infinity;
-   if(!old.yen20){ S.coins=Math.round((S.coins||0)*10); S.yen20=true; } /* v20: pre-yen saves convert to the new price scale */
-   if(!old.v2){ /* v1 save: tile coords -> reset positions to v2 world spawn */ S.px=0; S.pz=34; S.carX=-30; S.carZ=46; S.inCar=false; }
-   return; } }catch(e){} S=defSave(); }
-function save(){ try{ localStorage.setItem(SAVE_KEY,JSON.stringify(S)); }catch(e){} }
+/* v21: copy the raw stored save into the write-once backup. Called with
+   the exact string read from SAVE_KEY, before it is parsed or converted. */
+function saveBackupOnce(raw){
+ try{
+  if(raw==null)return;
+  if(localStorage.getItem(SAVE_BACKUP_KEY)!=null)return; /* first time only — an existing backup is never overwritten */
+  localStorage.setItem(SAVE_BACKUP_KEY,raw);
+ }catch(e){}
+}
+/* v21: convert a parsed stored object into a live state. Kept separate
+   from load() so a conversion failure is catchable and recoverable.
+   Throws on structurally invalid data instead of guessing. */
+function migrateSave(old){
+ if(!old||typeof old!=="object"||Array.isArray(old))throw new Error("セーブの形式がおかしいよ");
+ const m=Object.assign(defSave(),old);
+ if(m.baitInv)m.baitInv.bread=Infinity;
+ /* v20 yen conversion (×10). The gate is the STORED object's flag:
+    defSave() defaults yen20:true, so the merged object cannot be trusted
+    for this check. A save already carrying yen20 is never multiplied
+    again, so the conversion runs exactly once per save. */
+ if(!old.yen20){ m.coins=Math.round((m.coins||0)*10); m.yen20=true; }
+ if(!old.v2){ /* v1 save: tile coords -> reset positions to v2 world spawn */ m.px=0; m.pz=34; m.carX=-30; m.carZ=46; m.inCar=false; }
+ return m;
+}
+/* v21: recovery path — pristine backup first, then the rolling previous
+   save. Returns a migrated state, or null when neither can be read. */
+function tryRestoreSave(){
+ const keys=[SAVE_BACKUP_KEY,SAVE_PREV_KEY];
+ for(let i=0;i<keys.length;i++){
+  try{
+   const raw=localStorage.getItem(keys[i]);
+   if(!raw)continue;
+   return migrateSave(JSON.parse(raw));
+  }catch(e){}
+ }
+ return null;
+}
+/* v21: surface a save failure on the title screen and lock the start
+   buttons. Uses only document.getElementById (no game helpers), so it is
+   safe to call this early in boot. */
+function showSaveError(msg){
+ try{
+  const e=document.getElementById("saveErr");
+  if(e){ e.style.display="block"; const t=document.getElementById("saveErrMsg"); if(t)t.textContent=msg||""; }
+  const rb=document.getElementById("btnSaveReload");
+  if(rb&&!rb._wired){ rb._wired=true; rb.addEventListener("click",function(){ location.reload(); }); }
+  ["btnStart","btnStartFs"].forEach(function(id){ const b=document.getElementById(id); if(b)b.disabled=true; });
+ }catch(e){}
+}
+function load(){
+ let raw=null, readErr=null;
+ try{ raw=localStorage.getItem(SAVE_KEY); }catch(e){ readErr=e; }
+ if(raw==null&&!readErr){ S=defSave(); return; } /* genuine first run: no save exists yet */
+ if(raw!=null)saveBackupOnce(raw); /* BEFORE parse / migration / conversion */
+ try{
+  if(readErr)throw readErr;
+  S=migrateSave(JSON.parse(raw));
+  return;
+ }catch(e1){
+  const restored=tryRestoreSave();
+  if(restored){
+   S=restored; SAVE_RECOVERED=true;
+   /* repair the live key with the recovered state (best effort). The
+      backups are left untouched; if this write fails, the in-memory
+      state still plays and recovery can happen again next boot. */
+   try{ localStorage.setItem(SAVE_KEY,JSON.stringify(S)); }catch(e2){}
+   return;
+  }
+  /* Unrecoverable: do NOT fall back to a fresh save — the next save()
+     would silently erase the player's data. Halt instead, leave every
+     stored byte exactly as found, and say so on screen. S gets an inert
+     placeholder only so the title screen can render; save() and
+     startGame() refuse while SAVE_HALTED. */
+  SAVE_HALTED=true; SAVE_ERR_MSG=(e1&&e1.message)||String(e1);
+  S=defSave();
+ }
+}
+function save(){
+ if(SAVE_HALTED)return; /* never overwrite an unreadable save */
+ if(!S)return;
+ let payload;
+ try{ payload=JSON.stringify(S); }catch(e){ return; }
+ /* evacuate the currently stored state BEFORE overwriting it */
+ try{
+  const prev=localStorage.getItem(SAVE_KEY);
+  if(prev&&prev!==payload){ try{ localStorage.setItem(SAVE_PREV_KEY,prev); }catch(e){} }
+ }catch(e){}
+ try{
+  localStorage.setItem(SAVE_KEY,payload);
+ }catch(e){
+  /* write failed (quota, storage hiccup): the previous state survives in
+     SAVE_PREV_KEY; if the live key was left empty, put it back. */
+  try{
+   if(localStorage.getItem(SAVE_KEY)==null){
+    const p=localStorage.getItem(SAVE_PREV_KEY);
+    if(p)localStorage.setItem(SAVE_KEY,p);
+   }
+  }catch(e2){}
+ }
+}
 load();
+if(SAVE_HALTED)showSaveError(SAVE_ERR_MSG);
+else if(SAVE_RECOVERED)setTimeout(function(){ try{ toast("💾 セーブをバックアップから復旧したよ"); }catch(e){} },600);
 /* helpers */
 const $=id=>document.getElementById(id);
 const rnd=(a,b)=>a+Math.random()*(b-a);
@@ -4461,7 +4580,7 @@ function renderRecord(){
    return `<div class="kv"><span>${n.ic} ${n.n}</span><span class="heart">${hearts}</span></div>`; }).join("");
 }
 /* ================= ONLINE (PeerJS) ================= */
-const NET_PREFIX="fishingislands-"; const GAME_VER="20";
+const NET_PREFIX="fishingislands-"; const GAME_VER="21";
 let net={peer:null,conn:null,isHost:false,code:null,partner:null,lastPing:0,everConnected:false,joinTimer:null,joinTries:0,hostTries:0,
  /* v19 (net-flow audit): auto-reconnect + resend bookkeeping.
     pending[] queues important messages (catch notices) while the data
@@ -4779,6 +4898,7 @@ function applyPlayerName(){
 }
 $("nameInput").addEventListener("change",applyPlayerName);
 function startGame(){
+ if(SAVE_HALTED){ toast("⚠️ セーブを読み込めなかったため開始できないよ。データを消さずに残してあるので、再読み込みしてみてね"); return; }
  ac();
  if(typeof THREE==="undefined"){ toast("3Dライブラリを読み込めなかった…通信環境を確認してね"); return; }
  applyPlayerName();
