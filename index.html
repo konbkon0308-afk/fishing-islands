@@ -284,7 +284,8 @@ setTimeout(function(){ if(!window.__bootDone){ var s=document.getElementById("bo
  <div class="title-inner">
   <span class="title-fish">🐠</span>
   <div class="logo">つり島<span style="font-size:29px">🎣</span><span class="en">FISHING ISLANDS</span></div>
-  <div class="ver-badge">バージョン 16（3D）</div>
+  <div class="ver-badge">バージョン 18（3D）</div>
+  <div id="titleToday" class="auto-note"></div>
   <div id="loadErr">⚠️ 3Dライブラリを読み込めなかったよ。<br>通信環境を確認して、もう一度読み込んでね。<br><button class="btn coral" id="btnReload">🔄 再読み込み</button></div>
   <div class="name-row"><span>🧑</span><input type="text" id="nameInput" maxlength="8" placeholder="なまえ（8文字まで）" autocomplete="off" /></div>
   <div class="title-menu">
@@ -436,7 +437,9 @@ setTimeout(function(){ if(!window.__bootDone){ var s=document.getElementById("bo
   <div style="line-height:1.75;font-weight:600;font-size:14.5px">
     <p>📱 <b>横画面がおすすめ（縦でも遊べる）</b><br>左のスティックで移動、右側をスワイプするとカメラが回る。右下のボタンで「調べる／釣る／乗る」など。🦘ボタンでジャンプ！向きは端末にそのまま追従するよ。横に固定したい時はタイトルの「📐 画面の向き：横に固定」を選んでね。</p>
     <p>🎣 <b>釣り方（あつ森式・かんたん）</b><br>①水辺で「🎣 ここで釣る」→キャストで飛距離ゲージを止める（失敗なし）。②魚影がウキに近づいて、ツンツン…パクッと沈んだら「あわせる！」（オート合わせONなら自動）。③あとは「連打でリール！」を連打して寄せる。ただし魚が💦暴れている間は連打しても寄らず、糸の負担が溜まって切れてしまう。暴れたら手を止めて待つのがコツ。大物・レア魚ほど暴れが強く、合わせもシビアだよ。</p>
-    <p>📕 <b>図鑑 全111種</b><br>釣り場・時間帯・天気・季節・飛距離・エサで出現が変わる。未捕獲はシルエット＋ヒント付き。</p>
+    <p>📕 <b>図鑑 全131種</b><br>釣り場・時間帯・天気・季節・飛距離・エサで出現が変わる。街ごとに限定種がいて、図鑑に「主な生息地」が出るよ。未捕獲はシルエット＋ヒント付き。</p>
+    <p>🎣 <b>エサとルアー</b><br>エサは魚の好みで選ぼう（イカナゴは海、コーンは池・川に人気）。ルアー（ミノー／スプーン／ジグ／毛針）は獰猛な魚が襲いかかる仕掛けで、アタリが早く、種類ごとに効く魚が違う。釣具屋と麗転モールで買えるよ。</p>
+    <p>📅 <b>釣れる日・釣れない日</b><br>潮（大潮〜長潮）と曜日と天気で魚の活性が毎日変わる。タイトル画面・右上のチップ・掲示板に「今日は○○の日」とおすすめの釣り場が出るので、遠征の計画に使おう。</p>
     <p>⛵ <b>船</b><br>港の桟橋から船に乗って3Dの海へ。スティックで操船、ソナーで魚影を探して真上で釣ろう。遠くの深海ポイントでは夜に光る魚も…？</p>
     <p>🚗 <b>車</b><br>大人しいハッチバック。スティックでハンドル、アクセルボタン長押しで走る。道路と駐車スポットを走れるよ。</p>
     <p>🏠 <b>島ライフ</b><br>自宅で寝ると日付が進みセーブ。季節は5日ごとに変わる。食堂のごはんは釣りボーナス付き。島民のお願いを叶えると仲良し度UP。貝殻や流木を拾ったり、ゴミ拾いでお小遣いも。</p>
@@ -449,6 +452,7 @@ setTimeout(function(){ if(!window.__bootDone){ var s=document.getElementById("bo
     <p>🕹️ <b>ゲーセン</b><br>麗転市の大型ゲーセンにはクレーンゲーム・太鼓リズム・スロットの3つ。チケットを貯めて景品（ぬいぐるみ・レアエサ）と交換。自宅に飾れるよ。</p>
     <p>🏠 <b>ホームの安心感</b><br>自宅前にはポスト（手紙や贈り物が届く）と小さな畑、野良猫もいる。よく眠ると翌日は釣りの調子が上がる。曜日と定休日、明日の天気予報、駅前の「島だより」掲示板もチェック。</p>
     <p>🗺️ <b>マップ</b><br>右上の🗺️ボタンで全体マップと路線図が開ける。自分の居場所と、オンライン時は相方の位置も分かるよ。</p>
+    <p>⛩️ <b>潮騒町のランドマーク</b><br>始まりの町・潮騒の顔は2つ。町の北西はずれに立つ、地元では有名な「潮騒神社の鳥居」（初詣も祭りの神輿もここから）と、駅前の定食屋「食堂はま風」——おばちゃんの味と、店先の常連の自転車が目印だよ。どちらも近づくと名前と一言紹介が出て、マップにも印がつくよ。</p>
   <div class="set-row" style="width:100%">
     <button class="btn ghost" id="btnEasyHow">🍀 かんたんモード：ON</button>
     <button class="btn ghost" id="btnAutoHow">🎯 オート合わせ：ON</button>
@@ -697,7 +701,17 @@ const BAITS=[
  {id:"lure",n:"ルアー（5個）",pr:130,one:30,ds:"獰猛な魚が襲いかかる。"},
  {id:"live",n:"生きエサ（5個）",pr:220,one:50,ds:"大物狙いの切り札。"},
  {id:"any",n:"まほうエサ（3個）",pr:300,one:110,ds:"なんでも寄ってくる不思議なエサ。"},
+ /* v17: more baits + a lure family. Lures are not eaten — predatory fish
+    strike them, so they work differently from food baits (see chooseFish):
+    any lure raises other lure-fish a little, the matching lure a lot. */
+ {id:"ikanago",n:"イカナゴ（5個）",pr:80,one:18,ds:"海の小魚に大人気の小魚エサ。"},
+ {id:"corn",n:"コーン（5個）",pr:50,one:12,ds:"池・川の魚が大好きな黄色い粒。"},
+ {id:"minnow",n:"ミノー（3個）",pr:170,one:60,pack:3,ds:"小魚そっくりのルアー。池・港のハンターが襲う。"},
+ {id:"spoon",n:"スプーン（3個）",pr:150,one:55,pack:3,ds:"キラキラ光る金属ルアー。渓流のマス類に効く。"},
+ {id:"jig",n:"メタルジグ（3個）",pr:190,one:68,pack:3,ds:"重い金属ルアー。沖の青物・回遊魚に効く。"},
+ {id:"fly",n:"毛針フライ（3個）",pr:120,one:45,pack:3,ds:"虫そっくりの毛針。川の上流の魚に効く。"},
 ];
+const LURE_IDS=["lure","minnow","spoon","jig","fly"];
 const FOODS=[
  {n:"おにぎり定食",pr:120,buff:"bite",ds:"アタリが早くなる（今日中）"},
  {n:"海鮮丼",pr:300,buff:"rare",ds:"レアな魚が寄りやすい（今日中）"},
@@ -903,7 +917,9 @@ function defSave(){return{
  trainRides:0, ferryRides:0, sushiCount:0, visitedStations:[],
 };}
 /* v5 save migration: older saves get the new fields with defaults (called from the v5 module, after load()) */
-function v5MigrateSave(){ if(!S)return; const d=defSave(); for(const k in d){ if(S[k]===undefined)S[k]=d[k]; } }
+function v5MigrateSave(){ if(!S)return; const d=defSave(); for(const k in d){ if(S[k]===undefined)S[k]=d[k]; }
+ /* v17: baits added in later versions get a 0 stock entry in old saves */
+ if(S.baitInv)BAITS.forEach(b=>{ if(b.id!=="bread"&&S.baitInv[b.id]===undefined)S.baitInv[b.id]=0; }); }
 function load(){ try{ const j=localStorage.getItem(SAVE_KEY); if(j){ const old=JSON.parse(j); S=Object.assign(defSave(),old); if(S.baitInv) S.baitInv.bread=Infinity;
    if(!old.v2){ /* v1 save: tile coords -> reset positions to v2 world spawn */ S.px=0; S.pz=34; S.carX=-30; S.carZ=46; S.inCar=false; }
    return; } }catch(e){} S=defSave(); }
@@ -970,9 +986,18 @@ function fishSVG(f,lock){
  const spot=(f.id%4===1)?`<circle cx="42" cy="18" r="3.4" fill="${c2}" opacity=".6"/><circle cx="56" cy="26" r="2.6" fill="${c2}" opacity=".6"/><circle cx="34" cy="28" r="2.4" fill="${c2}" opacity=".6"/>`:"";
  return `<svg viewBox="0 0 100 48"><path d="M78 24 L97 8 Q100 24 97 40 Z" fill="${c2}"/><path d="M45 6 Q55 -2 64 5 Q54 8 45 6Z" fill="${c2}"/><ellipse cx="42" cy="24" rx="38" ry="17" fill="${c1}"/>${stripe}${spot}<circle cx="18" cy="20" r="4.6" fill="#fff"/><circle cx="19" cy="20" r="2.6" fill="#23404d"/><path d="M6 27 q5 3 9 0" stroke="#23404d" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M40 36 q6 6 14 2 q-8 2 -14 -2Z" fill="${c2}" opacity=".8"/></svg>`;
 }
+function areaNameOf(f){
+ if(!f||!f.area)return "";
+ if(f.area==="main")return "天音島";
+ if(f.area==="resort")return "夕凪島";
+ if(f.area==="city")return "麗転市";
+ if(typeof HAM!=="undefined"&&HAM[f.area])return HAM[f.area].n;
+ return "";
+}
 function hintOf(f){
  const sp=f.sp.map(s=>SPOTS[s].n).join("・");
  let h=sp+"で釣れる。";
+ const an=areaNameOf(f); if(an)h+="主な生息地は"+an+"。";
  if(f.tm>=0)h+=TIMES[f.tm].n+"が狙い目。";
  if(f.wx>=0)h+=WEATHERS[f.wx].n+"の日によく出る。";
  if(f.sn>=0)h+=SEASONS[f.sn].n+"限定。";
@@ -1068,7 +1093,7 @@ const BUILDINGS3=[
  {x:-15,z:10,w:10,d:8,type:"tackle",n:"釣具屋",ic:"🎣",c:"#57b7cf"},
  {x:1,z:9,w:10,d:8,type:"fishshop",n:"魚屋",ic:"🐟",c:"#43c465"},
  {x:17,z:10,w:10,d:8,type:"cloth",n:"服屋",ic:"👕",c:"#e8a0bf"},
- {x:30,z:13.5,w:10,d:8,type:"food",n:"食堂",ic:"🍚",c:"#f0a03f"},
+ {x:30,z:13.5,w:10,d:8,type:"v5",v5kind:"teishoku",n:"食堂はま風",ic:"🍚",c:"#f0a03f"},
  {x:98,z:-2,w:9,d:7,type:"port",n:"港",ic:"⚓",c:"#8a9aad"},
  {x:-36,z:14,w:9,d:8,type:"house2",n:"たなかさん家",ic:"🏠",c:"#f2d38a",plate:"たなか"},
  {x:38,z:6,w:9,d:8,type:"house2",n:"すずきさん家",ic:"🏠",c:"#a8d8a0",plate:"すずき"},
@@ -3070,6 +3095,7 @@ function mainLoop(ts){
  if(fallMat&&fallMat.map)fallMat.map.offset.y=-t*1.4;
  if(splashMat)splashMat.opacity=0.24+0.09*Math.sin(t*6.3)+0.04*Math.sin(t*11.7); /* waterfall spray breathing */
  if(lighthouseBeam&&lighthouseBeam.visible)lighthouseBeam.parent.rotation.y=t*0.7;
+ SPIN18.forEach((s,i)=>{ s.rotation.z=-t*(0.6+i*0.25); }); /* v18: waterwheel + windmill blades */
  cloudGs.forEach(g=>{ g.position.x+=g.userData.v*dt; if(g.position.x>190)g.position.x=-190; });
  if(rainPts&&rainPts.visible){ rainPts.position.set(player.x,player.y+2,player.z);
   const rp=rainPts.geometry.attributes.position;
@@ -3841,7 +3867,8 @@ function doCast(zone,power){
  fishShadowG.position.set(FST.shadow.x,-0.3,FST.shadow.z);
  const sc=0.5+fish.mx/160; fishShadowG.scale.set(sc,1,sc);
  fishShadowG.visible=true;
- const baseWait=(S.buff==="bite"?0.55:1)*(curSpot==="pond"?0.8:1);
+ /* v17: lures get struck fast (hunters chase movement); a lively day helps too */
+ const baseWait=(S.buff==="bite"?0.55:1)*(curSpot==="pond"?0.8:1)*(LURE_IDS.includes(S.bait)?0.62:1)*((typeof fishActivity==="function"&&fishActivity().score>=1)?0.85:1);
  FST.approachT=rnd(1.6,3.4)*baseWait;
  setStatus("魚影が近づいてくる…","ウキをツンツンしたら合図。パクッと沈んだら合わせよう！");
 }
@@ -4028,8 +4055,18 @@ function chooseFish(zone){
    if(f.tm>=0)w*=(f.tm===ti?2.6:0.24);
    if(f.wx>=0)w*=(f.wx===wx?2.4:0.3);
    if(f.sn>=0)w*=(f.sn===sn?3:0.06);
-   if(f.bt!=="bread"&&(S.bait===f.bt||S.bait==="any"))w*=2.3;
-   if(f.bt==="lure"&&S.bait!=="lure"&&S.bait!=="any")w*=0.45;
+   if(LURE_IDS.includes(f.bt)){
+     /* v17 lure family: the exact lure is best, any other lure still draws
+        strikes from hunters, food baits barely interest them */
+     if(S.bait===f.bt)w*=2.7; else if(S.bait==="any")w*=2.3; else if(LURE_IDS.includes(S.bait))w*=1.15; else w*=0.3;
+   }
+   else if(f.bt!=="bread"&&(S.bait===f.bt||S.bait==="any"))w*=2.3;
+   /* v17 activity calendar: on a 釣れる日 the rare fish move, on a 静かな日
+      they sulk; the day's recommended waters hold more of everything */
+   if(typeof fishActivity==="function"){ const act=fishActivity();
+     if(act.score>=1&&f.r>=3)w*=1.45;
+     if(act.score<=-1)w*=(f.r>=3?0.5:0.82);
+     if(act.good&&act.good.includes(curSpot))w*=1.25; }
    if(S.buff==="rare"&&f.r>=3)w*=1.8;
    if(S.buff==="rest"&&f.r>=3)w*=1.4;
    pool.push([f,w]);
@@ -4178,7 +4215,7 @@ function renderDex(){
  const list=FISH.filter(f=>dexFilter==="all"||f.sp.includes(dexFilter));
  $("dexGrid").innerHTML=list.map(f=>{ const d=S.dex[f.id];
    if(!d)return `<div class="dex-card locked">${fishSVG(f,true)}<div class="nm">？？？</div><div class="rar" style="color:${RARC[f.r]}">${RARN[f.r]}</div><div class="meta">${hintOf(f)}</div></div>`;
-   return `<div class="dex-card">${fishSVG(f)}<div class="nm">${f.n}</div><div class="rar" style="color:${RARC[f.r]}">${RARN[f.r]}</div><div class="meta">最大 ${d.max.toFixed(1)}cm ／ ${d.count}匹</div></div>`;
+   return `<div class="dex-card">${fishSVG(f)}<div class="nm">${f.n}</div><div class="rar" style="color:${RARC[f.r]}">${RARN[f.r]}</div><div class="meta">最大 ${d.max.toFixed(1)}cm ／ ${d.count}匹</div><div class="meta">📍 ${areaNameOf(f)||"鈴田県の水辺各地"}</div></div>`;
  }).join("");
 }
 /* ================= SHOP ================= */
@@ -4205,7 +4242,7 @@ function renderShop(){
  } else if(shopTab==="bait"){
    BAITS.forEach(b=>{ if(b.id==="bread"){ L.appendChild(shopItem("🪱 "+b.n,"無料・無限に使える基本エサ","所持∞",true,()=>{})); return; }
      const cnt=S.baitInv[b.id]||0;
-     L.appendChild(shopItem("🪱 "+b.n+"［所持 "+cnt+"］", b.ds+"／"+priceWithDiscount(b.pr)+"🪙"+disc, "買う", false, ()=>{ if(S.coins<priceWithDiscount(b.pr)){toast("コインが足りない…");return;} addCoins(-priceWithDiscount(b.pr)); S.baitInv[b.id]=cnt+(b.id==="any"?3:5); toast("🪱 "+b.n+" を買った"); se("buy"); buildGearSelects(); renderShop(); save(); }));
+     L.appendChild(shopItem("🪱 "+b.n+"［所持 "+cnt+"］", b.ds+"／"+priceWithDiscount(b.pr)+"🪙"+disc, "買う", false, ()=>{ if(S.coins<priceWithDiscount(b.pr)){toast("コインが足りない…");return;} addCoins(-priceWithDiscount(b.pr)); S.baitInv[b.id]=cnt+(b.pack||(b.id==="any"?3:5)); toast("🪱 "+b.n+" を買った"); se("buy"); buildGearSelects(); renderShop(); save(); }));
    });
    const shellDiv=shopItem("🐚 貝殻を売る［所持 "+S.shells+"］","拾った貝殻を1個15🪙で買い取り","売る",S.shells<=0,()=>{ const g=S.shells*15; S.shells=0; addCoins(g); toast("🐚 貝殻を売って "+g+"🪙"); se("coin"); renderShop(); save(); });
    L.appendChild(shellDiv);
@@ -4274,7 +4311,7 @@ function renderRecord(){
    return `<div class="kv"><span>${n.ic} ${n.n}</span><span class="heart">${hearts}</span></div>`; }).join("");
 }
 /* ================= ONLINE (PeerJS) ================= */
-const NET_PREFIX="fishingislands-"; const GAME_VER="12";
+const NET_PREFIX="fishingislands-"; const GAME_VER="18";
 let net={peer:null,conn:null,isHost:false,code:null,partner:null,lastPing:0,everConnected:false,joinTimer:null,joinTries:0,hostTries:0};
 /* PeerJS cloud (0.peerjs.com) + STUN + free TURN relay, so NAT越えでもつながりやすくする */
 const PEER_OPTS={debug:0,host:"0.peerjs.com",port:443,path:"/",secure:true,config:{iceServers:[
@@ -4702,6 +4739,29 @@ F5("ヌシ・タカネ",["river"],5,35,60,5200,["#eef0e6","#97a184"],2,"mid",-1,
 /* v14: 岬町 (the new 夕日線 terminus) — cape endemics */
 F5("ミサキアジ",["sea"],3,15,35,620,["#cfd6d9","#8a9a72"],1,"mid",-1,-1,-1,"lure","岬の潮目に群れるアジ。脂ののりが自慢。","h_misaki");
 F5("ヌシ・ミサキ",["sea"],5,80,200,6400,["#5a7a9e","#2f4a68"],4,"far",-1,-1,-1,"any","岬の沖の深みに棲むという巨大な回遊魚。港の爺さまの昔話の中の魚。","h_misaki");
+/* v17: every town gets its own fish — endemics for the areas that had none,
+   plus specialists for the new baits and lures (corn / ikanago / the lure
+   family), so where you fish and what you tie on both matter more */
+F5("シオサイカサゴ",["sea"],3,12,30,610,["#d88a6a","#9a4a30"],0,"near",-1,-1,-1,"shrimp","潮騒の岩陰に棲む赤いカサゴ。天音島の磯だけの顔。","main");
+F5("アマネバス",["pond"],4,30,65,990,["#8aa86a","#4f7038"],3,"mid",-1,-1,-1,"minnow","眠の池のヌシ候補。小魚そっくりのミノーにだけ反応するという。","main");
+F5("タンボタナゴ",["pond"],3,4,9,720,["#e8c88a","#b8934a"],0,"near",-1,-1,-1,"corn","田圃前の用水池に棲む金色のタナゴ。コーンが大好物。","h_tanbo");
+F5("アキナイフナ",["pond"],3,15,38,560,["#c9b98a","#8a743f"],0,"mid",-1,-1,-1,"corn","賑町の池の主。商い上手で、エサの吟味が厳しい。","h_akinai");
+F5("オオハシイカ",["sea"],4,30,55,1180,["#e8e0d0","#b89a80"],1,"mid",3,-1,-1,"jig","大橋の橋脚に集まる大きなイカ。ジグの動きに弱い。","h_hashi");
+F5("ユウヒダイ",["sea"],4,20,45,1320,["#f0a35e","#c96a3a"],2,"mid",2,-1,-1,"shrimp","夕日ヶ丘の夕凪にだけ現れる、夕焼け色のタイ。","h_yuhi");
+F5("ヒガタハゼ",["sea"],2,6,16,210,["#c9b18a","#96795a"],0,"near",1,-1,-1,"worm","夕日ヶ丘の干潟に棲むハゼ。干潮の水たまりが好き。","h_yuhi");
+F5("モリノテナガエビ",["pond"],3,10,22,540,["#a8c8a0","#6a9a5f"],0,"near",3,-1,-1,"worm","森ノ里の池の底に棲む、長い腕のエビ。夜行性。","h_mori");
+F5("ユキワカサギ",["pond"],3,5,13,610,["#eef2f5","#b9c9d4"],0,"near",-1,-1,3,"worm","北山の池にだけ群れる、雪のように白いワカサギ。冬限定。","h_kita");
+F5("ワカバアユ",["river"],3,15,30,480,["#b8d8a0","#7aa858"],1,"mid",-1,-1,1,"fly","若葉の清流のアユ。毛針フライを虫と間違えて食いつく。","h_wakaba");
+F5("スイシャウグイ",["river"],2,15,35,240,["#b5c4ad","#7d9272"],1,"mid",-1,-1,-1,"corn","水車小屋の水路に棲むウグイ。コーンでよく釣れる。","h_suisha");
+F5("ケイリュウカジカ",["river"],2,7,16,260,["#a08a6a","#6a5638"],0,"near",-1,-1,-1,"worm","清流の石の下に隠れるカジカ。集落の沢だけの顔。","h_keiryu");
+F5("レイテンスズキ",["city"],4,40,95,1480,["#b9c9d4","#5f8296"],3,"mid",3,-1,-1,"minnow","麗転港の夜に回遊する大スズキ。ミノーで狙う都会のハンター。","city");
+F5("トカイノハゼ",["city"],1,5,15,48,["#c9b18a","#96795a"],0,"near",-1,-1,-1,"shrimp","都会の港の足元にちょこんといる。麗転の日常。","city");
+F5("ユウナギハナダイ",["resort"],3,8,18,860,["#f2a8c8","#d86a9a"],1,"mid",1,-1,1,"shrimp","夕凪島のラグーンに群れる、桜色の小さな宝石。","resort");
+F5("ラグーンタコ",["resort"],3,20,55,690,["#d88a6a","#a85a3f"],4,"near",-1,-1,1,"shrimp","ラグーンの岩陰に棲むタコ。夕凪島の名物になる予感。","resort");
+F5("ギンガジグサバ",["boat"],3,25,50,420,["#8ab8d8","#3f6b9a"],1,"mid",-1,-1,-1,"jig","銀色の群れでジグに襲いかかるサバ。沖の表層の主。");
+F5("オキスズキ",["boat"],4,45,110,1650,["#a9c3cf","#4a7086"],3,"mid",-1,-1,-1,"jig","沖の瀬に棲む大スズキ。ジグへの反応が鋭い。");
+F5("マルタウグイ",["river"],2,20,40,210,["#c4b8a0","#8a7a5a"],1,"mid",-1,-1,0,"fly","春に川を上る大きなウグイ。フライフィッシングの相手。");
+F5("ギンブナ",["pond"],2,15,40,190,["#d8d3c0","#a39a7d"],0,"any",-1,-1,-1,"corn","銀色のフナ。コーンを出すと池のあちこちから寄ってくる。");
 /* v5 shop rods/clothes are pre-registered in a fixed order, so the indices
    stored in saves (rodsOwned / clothOwned / rod / cloth) stay valid across reloads */
 if(!RODS.some(r=>r.n==="麗転竿"))RODS.push({n:"麗転竿",pr:2600,pow:2.5,line:30,ds:"都会の名工が作った竿（パワー2.5）"});
@@ -4774,6 +4834,31 @@ function v5PlaceName(){
 }
 /* ---------- v5 props & buildings ---------- */
 const v5Props=[]; /* {x,z,r,label,fn,when} */
+/* ---------- v18 landmarks: every town / area gets a face ----------
+   Builders call regLandmark() as they place each landmark; walking close
+   shows its name + a one-line intro (once per approach), and drawMap()
+   marks every one of them. SPIN18 holds the meshes the main loop turns
+   (the 水車 wheel, the 南岬 windmill blades). */
+const LANDMARKS=[]; const SPIN18=[];
+function regLandmark(x,z,ic,n,d){ LANDMARKS.push({x:x,z:z,ic:ic,n:n,d:d}); }
+/* verification hook: the live registry, readable from the console / probes */
+try{ window.__LANDMARKS18=LANDMARKS; }catch(e){}
+const lmNear=new Set();
+setInterval(()=>{ if(typeof MODE==="undefined"||MODE!=="world"||typeof player==="undefined"||!player)return;
+ LANDMARKS.forEach((L,i)=>{ const dist=Math.hypot(L.x-player.x,L.z-player.z);
+  if(dist<14&&!lmNear.has(i)){ lmNear.add(i); toast(L.ic+" "+L.n+" ― "+L.d,4200); }
+  else if(dist>24)lmNear.delete(i); });
+},700);
+/* a resident's bicycle: two torus wheels, a frame, a basket — the kind of
+   life detail that makes a shop read as somebody's everyday place */
+function addBike18(x,z,ry){
+ const gy=terrainH(x,z); const bk=new THREE.Group(); bk.position.set(x,gy,z); bk.rotation.y=ry||0; scene.add(bk);
+ [-0.85,0.85].forEach(wx=>{ const w=new THREE.Mesh(new THREE.TorusGeometry(0.42,0.045,6,14),mat("#3a3f44")); w.position.set(wx,0.42,0); bk.add(w); });
+ box(1.5,0.07,0.07,"#c24936",0,0.62,0,bk,false);
+ box(0.07,0.5,0.07,"#3a3f44",0.8,0.85,0,bk,false); box(0.07,0.42,0.07,"#3a3f44",-0.8,0.8,0,bk,false);
+ box(0.5,0.06,0.3,"#6e4c2c",-0.85,0.98,0,bk,false);
+ box(0.55,0.3,0.4,"#a8896a",0.98,0.8,0,bk,false); /* front basket */
+}
 function v5Action(){
  if(MODE!=="world"||S.inCar)return null;
  for(const p of v5Props){
@@ -4791,12 +4876,14 @@ function v5Enter(b){
  else if(k==="sushi")openEatery("sushi");
  else if(k==="cafe")openEatery("cafe");
  else if(k==="izakaya"){ if(timeIdx()!==3){ toast("🌙 酒場「よるねこ」は夜だけ営業だよ"); } else openEatery("izakaya"); }
+ else if(k==="teishoku")openEatery("teishoku");
  else if(k==="arcade")openArcade();
  else if(k==="hotel")openHotel(false);
  else if(k==="lodge")openHotel(true);
  else if(k==="aquarium")openAquarium();
  else if(k==="market")openV5Shop("market");
  else if(k==="dept")openV5Shop("dept");
+ else if(k==="mall")openV5Shop("mall");
  else if(k==="souvenir")openV5Shop("souvenir");
  else if(k==="beachcafe")openEatery("beachcafe");
  else if(k==="hamletshop")openEatery("hamlet");
@@ -4807,6 +4894,35 @@ function v5Enter(b){
 const WEEKDAYS=["月","火","水","木","金","土","日"];
 function weekday(){ return (S.day-1)%7; }
 function weekdayName(){ return WEEKDAYS[weekday()]+"曜日"; }
+/* ---------- v17: fish activity calendar （釣れる日／釣れない日) ----------
+   Deterministic per in-game day: tide cycle × weekday × weather decides
+   how active the fish are. Shown on the title, the map chip and the
+   board; chooseFish() applies the same score, so the forecast is honest. */
+const TIDE_CYCLE=["大潮","中潮","中潮","小潮","長潮","若潮","中潮","中潮"];
+function tideOf(day){ return TIDE_CYCLE[(((day||S.day)-1)%TIDE_CYCLE.length+TIDE_CYCLE.length)%TIDE_CYCLE.length]; }
+function fishActivity(day){
+ day=day||S.day;
+ const tide=tideOf(day), wd=(day-1)%7;
+ let score=0;
+ if(tide==="大潮")score+=1; else if(tide==="長潮")score-=1;
+ if(wd===5||wd===6)score+=1;                    /* weekend: the fish (and anglers) are out */
+ const h=Math.sin(day*12.9898)*43758.5453, fr=h-Math.floor(h);
+ if(fr<0.22)score-=1; else if(fr>0.82)score+=1; /* the day's own temperament */
+ const wx=S.weather;
+ const good=[];
+ if(wx===2){ good.push("river","pond"); if(score<2)score+=0; }        /* rain wakes the fresh water */
+ if(wx===0){ good.push("sea","beach"); }
+ if(tide==="大潮")good.push("boat","deep");
+ if(wx===1&&!good.length)good.push("sea","river");
+ let label,ic;
+ if(score>=2){ label="大漁の日"; ic="🎉"; }
+ else if(score===1){ label="釣れる日"; ic="🎣"; }
+ else if(score===0){ label="ふつうの日"; ic="🐟"; }
+ else if(score===-1){ label="魚が静かな日"; ic="😴"; }
+ else { label="釣れない日"; ic="🌫️"; }
+ const goodNames=good.map(s=>SPOTS[s]?SPOTS[s].n.split("（")[0]:s).join("・");
+ return {score:score,label:label,ic:ic,tide:tide,good:good,goodNames:goodNames};
+}
 function v5OnNewDay(slept){
  if(S.weatherTomorrow>=0){ S.weather=S.weatherTomorrow; }
  S.weatherTomorrow=irnd(0,2);
@@ -5078,6 +5194,7 @@ function buildResort(){
  v5Props.push({x:wx,z:wz+5.5,r:4.2,label:"🎡 観覧車に乗る（100🪙）",fn:startWheelRide});
  /* lagoon sign */
  const ls=makeLabel("🪼 ラグーン",{h:0.7}); ls.position.set(1562,resortGround(1562,344)+2.2,344); gResort.add(ls);
+ regLandmark(wx,wz,"🎡","夕凪観覧車","夕凪島のシンボル。頂上からは天音島まで見える");
 }
 function buildCity(){
  gCity=new THREE.Group(); scene.add(gCity);
@@ -5109,6 +5226,8 @@ function buildCity(){
  B({x:1548,z:-532,w:14,d:10,type:"v5",v5kind:"arcade",n:"プレイランド麗転",ic:"🕹️",c:"#d84fd0",flatRoof:true});
  B({x:1562,z:-462,w:14,d:10,type:"v5",v5kind:"dept",n:"麗転デパート",ic:"🏬",c:"#aebbc2",flatRoof:true});
  B({x:1442,z:-448,w:12,d:9,type:"v5",v5kind:"hotel",n:"ホテル麗転",ic:"🏨",c:"#e8b84b",flatRoof:true});
+ /* v17: the shopping mall on the south row — several tenants, one big roof */
+ B({x:1470,z:-404,w:22,d:12,type:"v5",v5kind:"mall",n:"麗転モール そらとみ",ic:"🛍️",c:"#e88aa0",flatRoof:true});
  /* station building at central */
  B({x:1505,z:-512,w:13,d:8,type:"v5",v5kind:"station",n:"麗転駅",ic:"🚃",c:"#d84a3a",flatRoof:true});
  /* v13: towers stand on a real lot grid, not a random scatter. Blocks align
@@ -5129,6 +5248,11 @@ function buildCity(){
   const hgt=7+Math.pow(hash2(jx*0.53,jz*1.13),1.35)*16+centreK*13;
   spots.push([jx,jz,hgt,"",7.5+hash2(jx,jz*3.1)*5.5,7.5+hash2(jx*2.3,jz)*4.5]);
  } }
+ /* v17: keep tower lots clear of the new landmark tower and the south
+    suburb houses, so nothing spawns inside them */
+ for(let i=spots.length-1;i>=0;i--){ const sx=spots[i][0],sz=spots[i][1];
+  if(Math.hypot(sx-1598,sz+574)<17)spots.splice(i,1);
+  else if(sz>-428&&sz<-412&&sx>1454&&sx<1524)spots.splice(i,1); }
  const towers=spots.filter(s=>s[2]>0);
  const im=new THREE.InstancedMesh(new THREE.BoxGeometry(9,1,9),new THREE.MeshLambertMaterial({map:facadeTex()}),towers.length);
  const M=new THREE.Matrix4(),Q=new THREE.Quaternion(),P=new THREE.Vector3(),Sc=new THREE.Vector3();
@@ -5163,6 +5287,26 @@ function buildCity(){
    CAM_BLOCKERS.push({x:s[0],z:s[1],hw:7.5,hd:6.5,top:1.3+hh+0.4}); });
   sim.instanceMatrix.needsUpdate=true; if(sim.instanceColor)sim.instanceColor.needsUpdate=true; gCity.add(sim);
  }
+ /* v17 landmark: 麗転タワー on 未来の丘 — the capital's symbol, a tapered
+    observation tower with a lit deck and a spire */
+ {
+  const tg=new THREE.Group(); tg.position.set(1598,1.3,-574); gCity.add(tg);
+  const shaft=new THREE.Mesh(new THREE.CylinderGeometry(3.1,4.6,26,10),mat("#dfe5e9")); shaft.position.y=13; shaft.castShadow=true; tg.add(shaft);
+  const band=new THREE.Mesh(new THREE.CylinderGeometry(3.6,3.9,2.2,10),mat("#e0564a")); band.position.y=9; tg.add(band);
+  const deck=new THREE.Mesh(new THREE.CylinderGeometry(5.6,4.6,3.4,12),mat("#8fa3ad")); deck.position.y=27.5; deck.castShadow=true; tg.add(deck);
+  const glass=new THREE.Mesh(new THREE.CylinderGeometry(5.0,5.0,1.7,12),new THREE.MeshBasicMaterial({color:"#ffe9a0"})); glass.position.y=27.5; tg.add(glass);
+  const spire=new THREE.Mesh(new THREE.CylinderGeometry(0.16,0.5,7,6),mat("#5a6a75")); spire.position.y=32.5; tg.add(spire);
+  const tip=new THREE.Mesh(new THREE.SphereGeometry(0.5,8,8),new THREE.MeshBasicMaterial({color:"#ff5f4d"})); tip.position.y=36.2; tg.add(tip);
+  box(11,0.5,11,"#b9bfc4",0,0.25,0,tg,false);
+  const tl=makeLabel("🗼 麗転タワー",{h:0.95}); tl.position.set(1598,10.5,-567.5); gCity.add(tl);
+  colliders.push({x:1598,z:-574,r:5.2});
+  CAM_BLOCKERS.push({x:1598,z:-574,hw:5.8,hd:5.8,top:38});
+  regLandmark(1598,-574,"🗼","麗転タワー","県庁所在地のシンボル。展望デッキから県全体が見渡せる");
+ }
+ /* v17 suburb: a quiet housing row in 南麗転 — the middle ring between the
+    rural hamlets and the tower core (田舎→郊外→都会 made visible) */
+ [[1467,-420,"#f2d38a"],[1489,-420,"#a8d8a0"],[1511,-420,"#f2a8c0"]].forEach(([hx,hz,cc])=>{
+  const hg=v5House({x:hx,z:hz,w:8.5,d:7,type:"house2",n:"南麗転の家",ic:"🏠",c:cc},gCity); hg.position.y=1.3; });
  /* the open lots: pocket parks (lawn disc + trees) and kerb parking pads */
  spots.filter(s=>s[2]===0).forEach(s=>{
   if(s[3]==="park"){
@@ -5177,7 +5321,7 @@ function buildCity(){
   }
  });
  /* glowing shopfront signs on the big venues (unlit material: they shine day and night, neon after dark) */
- [[1548,-526.6,"#ff5fd0","🕹️ プレイランド麗転"],[1435,-522.4,"#43d68a","🐟 麗転中央市場"],[1562,-456.4,"#ffc94d","🏬 麗転デパート"],[1505,-507.2,"#57b7cf","🚃 麗転駅"]].forEach(([x,z,cc,txt])=>{
+ [[1548,-526.6,"#ff5fd0","🕹️ プレイランド麗転"],[1435,-522.4,"#43d68a","🐟 麗転中央市場"],[1562,-456.4,"#ffc94d","🏬 麗転デパート"],[1505,-507.2,"#57b7cf","🚃 麗転駅"],[1470,-397.5,"#ff8ab0","🛍️ 麗転モール そらとみ"]].forEach(([x,z,cc,txt])=>{
   const bd=box(9.6,1.15,0.24,cc,x,2.95,z,gCity,false); bd.material=new THREE.MeshBasicMaterial({color:cc});
   const sl=makeLabel(txt,{h:0.82,bg:null,color:"#ffffff"}); sl.position.set(x,2.95,z+0.35); gCity.add(sl);
  });
@@ -5239,6 +5383,60 @@ function buildCity(){
  v5Props.push({x:1535,z:-392,r:4.5,label:"⛴️ フェリーに乗る",fn:()=>openFerryPanel("city")});
  /* park trees */
  [[1570,-420],[1585,-408],[1430,-405],[1420,-420]].forEach(([x,z])=>v5Tree(x,z,1.1,"#47884a",gCity,1.3));
+ /* v17: a fountain for the east park corner, so 海辺公園 has a centre */
+ {
+  const fb=new THREE.Mesh(new THREE.CylinderGeometry(2.6,2.9,0.7,14),mat("#aebbc2")); fb.position.set(1578,1.65,-414); gCity.add(fb);
+  const fw=new THREE.Mesh(new THREE.CircleGeometry(2.35,14),new THREE.MeshLambertMaterial({color:"#7ec8e3",transparent:true,opacity:0.9}));
+  fw.rotation.x=-Math.PI/2; fw.position.set(1578,1.98,-414); gCity.add(fw);
+  const fp=new THREE.Mesh(new THREE.CylinderGeometry(0.22,0.3,1.5,8),mat("#8fa3ad")); fp.position.set(1578,2.4,-414); gCity.add(fp);
+  const fj=new THREE.Mesh(new THREE.ConeGeometry(0.5,1.3,8),new THREE.MeshBasicMaterial({color:"#bfe6f5",transparent:true,opacity:0.75})); fj.position.set(1578,3.6,-414); gCity.add(fj);
+  colliders.push({x:1578,z:-414,r:2.9});
+  const fl=makeLabel("⛲ 海辺公園",{h:0.7}); fl.position.set(1578,5,-414); gCity.add(fl);
+ }
+}
+/* v17: a small park for every town — the feature rotates by town
+   (fountain / playground / flower garden / pond) so no two parks match */
+function buildPark17(parent,x,z,gy,variant,name){
+ const g=new THREE.Group(); g.position.set(x,gy,z); parent.add(g);
+ const lawn=new THREE.Mesh(new THREE.CylinderGeometry(7,7.4,0.14,18),mat("#6f9a58"));
+ lawn.position.y=0.07; lawn.receiveShadow=true; g.add(lawn);
+ const path=new THREE.Mesh(new THREE.CylinderGeometry(2.2,2.2,0.16,14),mat("#d8d2c2")); path.position.y=0.08; g.add(path);
+ if(variant===0){ /* fountain */
+  const fb=new THREE.Mesh(new THREE.CylinderGeometry(1.9,2.1,0.6,14),mat("#aebbc2")); fb.position.y=0.42; fb.castShadow=true; g.add(fb);
+  const fw=new THREE.Mesh(new THREE.CircleGeometry(1.7,14),new THREE.MeshLambertMaterial({color:"#7ec8e3",transparent:true,opacity:0.9}));
+  fw.rotation.x=-Math.PI/2; fw.position.y=0.7; g.add(fw);
+  const fp=new THREE.Mesh(new THREE.CylinderGeometry(0.16,0.24,1.1,8),mat("#8fa3ad")); fp.position.y=1; g.add(fp);
+  const fj=new THREE.Mesh(new THREE.ConeGeometry(0.42,1.1,8),new THREE.MeshBasicMaterial({color:"#bfe6f5",transparent:true,opacity:0.75})); fj.position.y=1.95; g.add(fj);
+  colliders.push({x:x,z:z,r:2.2});
+ } else if(variant===1){ /* playground: slide + swing + sandbox */
+  const sl1=box(0.9,0.14,3.4,"#e0564a",-1.8,1.05,0,g,false); sl1.rotation.x=0.5;
+  box(0.14,1.5,0.14,"#8a8f94",-2.6,0.75,-1.2,g,false); box(0.14,1.5,0.14,"#8a8f94",-1,0.75,-1.2,g,false);
+  box(3,0.16,0.16,"#57b7cf",1.9,2.2,0,g,false);
+  box(0.14,2.2,0.14,"#8a8f94",0.5,1.1,0,g,false); box(0.14,2.2,0.14,"#8a8f94",3.3,1.1,0,g,false);
+  box(0.7,0.08,0.4,"#e8b84b",1.9,0.85,0,g,false);
+  box(2.4,0.3,2.4,"#e3d3a8",1.6,0.2,2.6,g,false);
+ } else if(variant===2){ /* flower garden */
+  [[-3.4,-2.6],[3.4,-2.6],[-3.4,2.8],[3.4,2.8]].forEach(([bx,bz])=>{
+   box(2.6,0.42,1.7,"#8a6a42",bx,0.28,bz,g,false);
+   for(let i=0;i<4;i++){ const s=textSprite(pick(["🌷","🌼","🌻","🌸","🌹"]),85,0.85);
+    s.position.set(bx-0.9+i*0.6,0.85,bz+rnd(-0.4,0.4)); g.add(s); } });
+  const arch=box(3.4,0.22,0.22,"#7a5230",0,2.5,0,g,false);
+  box(0.18,2.5,0.18,"#7a5230",-1.6,1.25,0,g,false); box(0.18,2.5,0.18,"#7a5230",1.6,1.25,0,g,false);
+ } else { /* little pond with rocks and a red bridge */
+  const pw=new THREE.Mesh(new THREE.CircleGeometry(2.5,16),new THREE.MeshLambertMaterial({color:"#5fa8c9",transparent:true,opacity:0.92}));
+  pw.rotation.x=-Math.PI/2; pw.position.y=0.16; g.add(pw);
+  for(let i=0;i<4;i++){ const a=i/4*Math.PI*2+0.4; const r=new THREE.Mesh(new THREE.DodecahedronGeometry(rnd(0.35,0.6)),mat("#8f8a82"));
+   r.position.set(Math.cos(a)*2.6,rnd(0.1,0.3),Math.sin(a)*2.6); r.castShadow=true; g.add(r); }
+  const br=box(3.6,0.18,1.1,"#c0392b",0,0.55,-2.9,g,false); br.rotation.z=0.0;
+  box(0.14,0.6,1,"#8f2f24",-1.6,0.3,-2.9,g,false); box(0.14,0.6,1,"#8f2f24",1.6,0.3,-2.9,g,false);
+ }
+ [[-4.6,3.4,0.4],[4.6,3.4,-0.4],[-4.6,-3.8,-0.4],[4.6,-3.8,0.4]].forEach(([bx,bz,ry])=>{
+  const bch=box(2,0.13,0.5,"#a5713d",bx,0.55,bz,g,false); bch.rotation.y=ry;
+  const l1=box(0.15,0.55,0.42,"#7a4e26",bx-0.8*Math.cos(ry),0.27,bz+0.8*Math.sin(ry),g,false); l1.rotation.y=ry;
+  const l2=box(0.15,0.55,0.42,"#7a4e26",bx+0.8*Math.cos(ry),0.27,bz-0.8*Math.sin(ry),g,false); l2.rotation.y=ry; });
+ v5Tree(x-5.6,z-4.6,0.95,undefined,parent,gy); v5Tree(x+5.8,z+4.2,0.85,undefined,parent,gy);
+ const pl=makeLabel("🌳 "+name,{h:0.66}); pl.position.set(x,gy+3.1,z+5.4); parent.add(pl);
+ return g;
 }
 function buildHamlet(h){
  const g=new THREE.Group(); g.userData.gy=1.15; scene.add(g); hamletGroups.push(g);
@@ -5325,6 +5523,12 @@ function buildHamlet(h){
    const hg=v5House(b,g); hg.position.y=hamletGround(h,b.x,b.z); }
   else { const hg=v5House(b,g); hg.position.y=hamletGround(h,b.x,b.z); }
  });
+ /* v17: every hamlet gets its own little park, west of the station —
+    the feature rotates (fountain / playground / flower garden / pond) */
+ {
+  const px=h.x-25, pz=h.z+15, py=hamletGround(h,px,pz);
+  if(py!==null&&py>0.3)buildPark17(g,px,pz,py,HAMLETS.indexOf(h)%4,h.n+"公園");
+ }
  /* vending machine + bench: the soul of a tiny station */
  box(1.15,1.95,0.78,"#d84a3a",h.x+5.4,hamletGround(h,h.x+5.4,h.z+10)+0.98,h.z+10,g);
  colliders.push({x:h.x+5.4,z:h.z+10,r:0.65});
@@ -5389,6 +5593,47 @@ function buildHamlet(h){
    b2.position.set(h.x+dx,0.05,h.z+dz); b2.rotation.y=dx*0.4; g.add(b2); });
   addLampPost(h.x+9,h.z+10.5,g,hamletGround(h,h.x+9,h.z+10.5));
  }
+ /* v17 town character: torii at the onsen town, tidal flats on the sunset
+    coast, reef rocks off the cape, gorge walls at the mountain terminus,
+    and a shopping-street arch for 賑町 — the suburb of the prefecture */
+ if(h.id==="h_yuno"){
+  const tx=h.x+24, tz=h.z-3, ty=hamletGround(h,tx,tz);
+  if(ty!==null){ const tg=new THREE.Group(); tg.position.set(tx,ty,tz); g.add(tg);
+   box(0.42,4.6,0.42,"#d84a3a",-1.9,2.3,0,tg); box(0.42,4.6,0.42,"#d84a3a",1.9,2.3,0,tg);
+   box(5.6,0.5,0.6,"#d84a3a",0,4.7,0,tg); box(4.4,0.4,0.5,"#c93a2c",0,3.7,0,tg);
+   box(0.3,1,0.3,"#d84a3a",0,4.1,0,tg,false);
+   const tl=makeLabel("⛩️ 湯之里大鳥居",{h:0.66}); tl.position.set(tx,ty+6.1,tz); g.add(tl);
+   colliders.push({x:tx-1.9,z:tz,r:0.5}); colliders.push({x:tx+1.9,z:tz,r:0.5}); }
+ }
+ if(h.id==="h_yuhi"||h.id==="h_hashi"){
+  const fx=h.x+25, fz=h.z+19;
+  const flat=new THREE.Mesh(new THREE.CylinderGeometry(9.5,10.5,0.22,18),mat("#e0d0a0"));
+  flat.position.set(fx,0.02,fz); flat.receiveShadow=true; g.add(flat);
+  [[3,2],[-4,4],[0,-5]].forEach(([ox,oz])=>{ const pool=new THREE.Mesh(new THREE.CircleGeometry(rnd(1.4,2.1),12),new THREE.MeshLambertMaterial({color:"#7ec8e3",transparent:true,opacity:0.85}));
+   pool.rotation.x=-Math.PI/2; pool.position.set(fx+ox,0.15,fz+oz); g.add(pool); });
+  const fl=makeLabel("🏖️ "+h.n+"の干潟",{h:0.62}); fl.position.set(fx,2.2,fz-8); g.add(fl);
+ }
+ if(h.id==="h_misaki"){
+  for(let i=0;i<6;i++){ const rx=h.x+rnd(26,42), rz=h.z+rnd(-16,26), rs=rnd(0.9,2.1);
+   const r=new THREE.Mesh(new THREE.DodecahedronGeometry(rs),mat("#7d7a74"));
+   r.position.set(rx,rs*0.25,rz); r.rotation.set(rnd(0,3),rnd(0,3),0); r.castShadow=true; g.add(r);
+   colliders.push({x:rx,z:rz,r:rs*0.8}); }
+  const rl=makeLabel("🪨 岬の岩礁",{h:0.62}); rl.position.set(h.x+33,3.4,h.z+6); g.add(rl);
+ }
+ if(h.id==="h_takane"){
+  for(let i=0;i<7;i++){ const rx=h.x+(Math.random()<0.5?rnd(-42,-33):rnd(-2,42)), rz=h.z+rnd(11,15), rs=rnd(1.4,2.8);
+   const r=new THREE.Mesh(new THREE.DodecahedronGeometry(rs),mat("#8a8d90"));
+   const ry=hamletGround(h,rx,rz); r.position.set(rx,(ry===null?1.1:ry)+rs*0.4,rz); r.rotation.set(rnd(0,3),rnd(0,3),0); r.castShadow=true; g.add(r); }
+  const kl=makeLabel("🏔️ 高嶺渓谷",{h:0.66}); kl.position.set(h.x-14,hamletGround(h,h.x-14,h.z+12)+4.6,h.z+12); g.add(kl);
+ }
+ if(h.id==="h_akinai"){
+  const ax=h.x, az=h.z-5.5, ay=hamletGround(h,ax,az);
+  if(ay!==null){ box(0.3,4.4,0.3,"#e08a00",ax-4.6,ay+2.2,az,g); box(0.3,4.4,0.3,"#e08a00",ax+4.6,ay+2.2,az,g);
+   box(10.4,1,0.34,"#e08a00",ax,ay+4.3,az,g);
+   const al=makeLabel("🛍️ 賑町商店街",{h:0.8,bg:null,color:"#ffffff"}); al.position.set(ax,ay+4.3,az+0.4); g.add(al);
+   addLampPost(h.x-11,h.z+10.5,g,hamletGround(h,h.x-11,h.z+10.5));
+   addLampPost(h.x+13,h.z-1,g,hamletGround(h,h.x+13,h.z-1)); }
+ }
  /* onsen at ゆのさと */
  if(h.id==="h_yuno"){
   const ox=h.x-18,oz=h.z+2,oy=hamletGround(h,ox,oz);
@@ -5400,8 +5645,154 @@ function buildHamlet(h){
   colliders.push({x:ox,z:oz,r:3.1});
   v5Props.push({x:ox,z:oz+4.4,r:3.6,label:"♨️ 温泉に入る（200🪙）",fn:useOnsen});
  }
+ /* ===== v18 landmarks: every hamlet gets a face of its own =====
+    Existing faces are registered; the hamlets that only had a spec line
+    get the thing their NPCs have always talked about, built for real. */
+ if(h.id==="h_yuno")regLandmark(h.x+24,h.z-3,"⛩️","湯之里大鳥居","温泉街の入口に立つ大鳥居。湯けむりの里の顔");
+ if(h.id==="h_akinai")regLandmark(h.x,h.z-5.5,"🛍️","賑町商店街","アーチをくぐれば商店街。元気な中規模の町の顔");
+ if(h.id==="h_hashi")regLandmark(h.x+25,h.z+19,"🏖️","橋渡の干潟","大橋のたもとの干潟。潮干狩りと夕日の名所");
+ if(h.id==="h_keiryu")regLandmark(h.x+22,h.z+7,"🌉","清流のつり橋","渓流にかかる吊り橋。少し揺れるのが地元の自慢");
+ if(h.id==="h_takane")regLandmark(h.x-14,h.z+12,"🏔️","高嶺渓谷","山あいの町の渓谷。冷たい清流と岩壁の景色");
+ if(h.id==="h_hana")regLandmark(h.x-25.5,h.z-7,"🌸","花畑の花の海","集落いっぱいの花畑。春から秋まで色が変わる");
+ if(h.id==="h_misaki")regLandmark(h.x+17,h.z+14,"🗼","岬の灯台","岬町の港を見守る灯台。漁船の目印");
+ /* a roadside stall kit: counter, four posts, a sloped roof, a sign —
+    dressed as a 直売所 in 田圃前 and as the 峠の茶屋 in 峰渡 */
+ const stall18=(dx,dz,sign,acc)=>{ const sx=h.x+dx, sz=h.z+dz, sy=hamletGround(h,sx,sz);
+  if(sy===null)return null;
+  box(3.4,0.9,1.4,"#a5713d",sx,sy+0.45,sz,g);
+  box(0.14,2.3,0.14,"#7a4e26",sx-1.7,sy+1.15,sz-0.8,g,false); box(0.14,2.3,0.14,"#7a4e26",sx+1.7,sy+1.15,sz-0.8,g,false);
+  box(0.14,2.3,0.14,"#7a4e26",sx-1.7,sy+1.15,sz+0.9,g,false); box(0.14,2.3,0.14,"#7a4e26",sx+1.7,sy+1.15,sz+0.9,g,false);
+  const rf=box(4.1,0.12,2.6,acc,sx,sy+2.35,sz,g); rf.rotation.x=0.1;
+  const sl=makeLabel(sign,{h:0.62}); sl.position.set(sx,sy+3.1,sz+0.6); g.add(sl);
+  colliders.push({x:sx,z:sz,r:1.7});
+  return {x:sx,z:sz,y:sy}; };
+ if(h.id==="h_tanbo"){ const st=stall18(-13,3,"🥬 田圃前の直売所",h.col);
+  if(st){ box(0.62,0.34,0.46,"#a8896a",st.x-1,st.y+1.07,st.z,st.g||g,false);
+   box(0.62,0.34,0.46,"#97a86a",st.x,st.y+1.07,st.z,g,false); box(0.62,0.34,0.46,"#a8896a",st.x+1,st.y+1.07,st.z,g,false);
+   for(let i=0;i<4;i++){ const s=new THREE.Mesh(new THREE.SphereGeometry(0.13,8,7),mat(["#e88a3a","#a8c256","#d84a3a","#f2e3c2"][i]));
+    s.position.set(st.x-1.2+i*0.35,st.y+1.32,st.z); g.add(s); }
+   regLandmark(st.x,st.z,"🥬","田圃前の直売所","朝採れ野菜と新米が並ぶ、田んぼの集落の小さな店"); } }
+ if(h.id==="h_mine"){ const st=stall18(13,3,"🍡 峠の茶屋","#a88a5a");
+  if(st){ box(2.2,0.16,0.6,"#a5713d",st.x+0.4,st.y+0.55,st.z+2.2,g,false);
+   box(0.18,0.55,0.5,"#7a4e26",st.x-0.5,st.y+0.27,st.z+2.2,g,false); box(0.18,0.55,0.5,"#7a4e26",st.x+1.3,st.y+0.27,st.z+2.2,g,false);
+   regLandmark(st.x,st.z,"🍡","峠の茶屋","峠を越える人の休憩所。名物は茶屋だんご"); } }
+ if(h.id==="h_iwa"){
+  const rx=h.x+23, rz=h.z+13;
+  [[0,0,2.6],[3.4,1.8,1.7],[-3.1,2.4,1.4]].forEach(([ox,oz,rs])=>{ const ry=hamletGround(h,rx+ox,rz+oz);
+   if(ry===null)return; const r=new THREE.Mesh(new THREE.DodecahedronGeometry(rs),mat("#7d7a74"));
+   r.position.set(rx+ox,ry+rs*0.45,rz+oz); r.rotation.set(ox*0.7,oz,0.3); r.castShadow=true; g.add(r);
+   colliders.push({x:rx+ox,z:rz+oz,r:rs*0.85}); });
+  const il=makeLabel("🪨 岩鼻の大岩",{h:0.64}); il.position.set(rx,(hamletGround(h,rx,rz)||1.2)+5.4,rz); g.add(il);
+  regLandmark(rx,rz,"🪨","岩鼻の大岩","波に削られた集落の守り岩。カサゴの好漁場の目印");
+ }
+ if(h.id==="h_yuhi"){
+  const bx=h.x-21, bz=h.z+10, by=hamletGround(h,bx,bz);
+  if(by!==null){ const bg3=new THREE.Group(); bg3.position.set(bx,by,bz); g.add(bg3);
+   box(0.28,3.1,0.28,"#7a4e26",-1.3,1.55,0,bg3); box(0.28,3.1,0.28,"#7a4e26",1.3,1.55,0,bg3);
+   box(3.4,0.3,0.34,"#7a4e26",0,3.1,0,bg3);
+   const bell=new THREE.Mesh(new THREE.CylinderGeometry(0.42,0.62,0.95,10),mat("#d8a83a")); bell.position.y=2.35; bell.castShadow=true; bg3.add(bell);
+   box(2.6,0.14,1.6,"#a5713d",0,0.07,0.9,bg3,false);
+   const bl2=makeLabel("🔔 夕日の鐘",{h:0.62}); bl2.position.set(bx,by+4.4,bz); g.add(bl2);
+   colliders.push({x:bx,z:bz,r:1.1});
+   regLandmark(bx,bz,"🔔","夕日の鐘","夕日の丘の小さな鐘。夕方に鳴らすと一日の終わりの合図");
+  }
+ }
+ if(h.id==="h_takimi"){
+  const fx=h.x+31, fz=h.z+7, fy=hamletGround(h,fx,fz+6)||1.2;
+  [[-2.6,0,2.2],[2.4,0.6,1.8],[0,-1.4,2.8]].forEach(([ox,oz,rs])=>{ const r=new THREE.Mesh(new THREE.DodecahedronGeometry(rs),mat("#7d7a74"));
+   r.position.set(fx+ox,fy+rs*0.5,fz+oz); r.rotation.set(ox,oz*2,0); r.castShadow=true; g.add(r); });
+  const wf=new THREE.Mesh(new THREE.PlaneGeometry(3.1,3.4),new THREE.MeshLambertMaterial({color:"#bfe6f7",transparent:true,opacity:0.85,side:THREE.DoubleSide}));
+  wf.position.set(fx,fy+1.9,fz-0.6); wf.rotation.x=0.35; g.add(wf);
+  const foam=new THREE.Mesh(new THREE.CircleGeometry(1.9,12),new THREE.MeshBasicMaterial({color:"#ffffff",transparent:true,opacity:0.65}));
+  foam.rotation.x=-Math.PI/2; foam.position.set(fx,0.14,fz+0.8); foam.scale.set(1.5,0.8,1); g.add(foam);
+  const wl=makeLabel("💧 滝見の滝",{h:0.66}); wl.position.set(fx,fy+4.8,fz); g.add(wl);
+  colliders.push({x:fx,z:fz,r:2.6});
+  regLandmark(fx,fz+3,"💧","滝見の滝","集落の自慢の大滝。滝壺には虹が出る日がある");
+ }
+ if(h.id==="h_mori"){
+  const gx=h.x-20, gz=h.z-16, gy2=hamletGround(h,gx,gz);
+  if(gy2!==null){ v5Tree(gx,gz,2.8,undefined,g,gy2);
+   box(0.66,0.55,0.55,"#8f8a82",gx+2.6,gy2+0.28,gz+1.4,g); box(0.86,0.16,0.75,"#6f6a63",gx+2.6,gy2+0.63,gz+1.4,g,false);
+   const gl=makeLabel("🌲 森ノ里の大杉",{h:0.66}); gl.position.set(gx,gy2+9.4,gz); g.add(gl);
+   colliders.push({x:gx,z:gz,r:1.7});
+   regLandmark(gx,gz,"🌲","森ノ里の大杉","森に囲まれた集落の守り木。幹の太さは両手でも届かない");
+  }
+ }
+ if(h.id==="h_kita"){
+  const bx=h.x-18, bz=h.z+2, by=hamletGround(h,bx,bz);
+  if(by!==null){ const bg2=new THREE.Group(); bg2.position.set(bx,by,bz); g.add(bg2);
+   box(1.7,0.5,1.7,"#8f8a82",0,0.25,0,bg2);
+   const bd=new THREE.Mesh(new THREE.CylinderGeometry(0.55,0.75,1.5,9),mat("#9a958c")); bd.position.y=1.25; bd.castShadow=true; bg2.add(bd);
+   const hd=new THREE.Mesh(new THREE.SphereGeometry(0.5,10,8),mat("#9a958c")); hd.position.y=2.3; bg2.add(hd);
+   box(0.5,0.35,0.5,"#7d786f",-1.3,0.18,0.6,bg2,false); box(0.5,0.35,0.5,"#7d786f",1.3,0.18,0.6,bg2,false);
+   const bl=makeLabel("🗿 北山の石仏",{h:0.6}); bl.position.set(bx,by+3.6,bz); g.add(bl);
+   colliders.push({x:bx,z:bz,r:1.2});
+   regLandmark(bx,bz,"🗿","北山の石仏","峠道を見守る古い石仏。旅の安全を祈る場所");
+  }
+ }
+ if(h.id==="h_hoshi"){
+  const ox=h.x+25, oz=h.z-4, oy=hamletGround(h,ox,oz);
+  if(oy!==null){ const ob=new THREE.Group(); ob.position.set(ox,oy,oz); g.add(ob);
+   const bs=new THREE.Mesh(new THREE.CylinderGeometry(2.3,2.5,2.6,12),mat("#e8e4da")); bs.position.y=1.3; bs.castShadow=true; ob.add(bs);
+   const dome=new THREE.Mesh(new THREE.SphereGeometry(2.35,14,8,0,Math.PI*2,0,Math.PI/2),mat("#8fa3ad")); dome.position.y=2.6; ob.add(dome);
+   const tube=new THREE.Mesh(new THREE.CylinderGeometry(0.32,0.42,2.6,8),mat("#3a4a55")); tube.position.set(0.9,3.6,0); tube.rotation.z=-0.7; ob.add(tube);
+   const ol=makeLabel("🔭 星空天文台",{h:0.62}); ol.position.set(ox,oy+6.2,oz); g.add(ol);
+   colliders.push({x:ox,z:oz,r:2.6});
+   regLandmark(ox,oz,"🔭","星空天文台","高原の小さな天文台。夜空の近さは県一の自慢");
+  }
+ }
+ if(h.id==="h_tenbo"){
+  const dx=h.x-20, dz=h.z+6, dy=hamletGround(h,dx,dz);
+  if(dy!==null){ const dk=new THREE.Group(); dk.position.set(dx,dy,dz); g.add(dk);
+   [[-2.2,-1.4],[2.2,-1.4],[-2.2,1.4],[2.2,1.4]].forEach(([lx,lz])=>box(0.22,1.6,0.22,"#7a4e26",lx,0.8,lz,dk,false));
+   const pf=box(5.4,0.22,3.8,"#a5713d",0,1.65,0,dk); pf.receiveShadow=true;
+   box(0.09,0.8,3.8,"#8a5a2b",-2.6,2.15,0,dk,false); box(0.09,0.8,3.8,"#8a5a2b",2.6,2.15,0,dk,false);
+   box(5.4,0.09,0.09,"#8a5a2b",0,2.5,-1.85,dk,false); box(5.4,0.09,0.09,"#8a5a2b",0,2.5,1.85,dk,false);
+   const ts=textSprite("🔭",120,1.6); ts.position.set(1.4,2.6,0); dk.add(ts);
+   const dl=makeLabel("🔭 天望の見晴らし台",{h:0.62}); dl.position.set(dx,dy+4.1,dz); g.add(dl);
+   colliders.push({x:dx,z:dz,r:2.4});
+   regLandmark(dx,dz,"🔭","天望の見晴らし台","山頂駅の展望デッキ。雲海が見える日もある");
+  }
+ }
+ if(h.id==="h_wakaba"){
+  const wkx=h.x+22, wkz=h.z-13, wky=hamletGround(h,wkx,wkz);
+  if(wky!==null){ const pd2=box(11,0.14,7,"#7d9a5a",wkx,wky+0.05,wkz,g,false); pd2.receiveShadow=true;
+   const wt=box(10.2,0.1,6.2,"#8fc3d9",wkx,wky+0.13,wkz,g,false);
+   wt.material=new THREE.MeshLambertMaterial({color:"#8fc3d9",transparent:true,opacity:0.75});
+   [[-2.6,0],[2.4,1.2]].forEach(([ox,oz],si)=>{ const sc=new THREE.Group(); sc.position.set(wkx+ox,wky+0.15,wkz+oz); g.add(sc);
+    box(0.12,1.6,0.12,"#7a4e26",0,0.8,0,sc,false); box(1.2,0.09,0.09,"#7a4e26",0,1.25,0,sc,false);
+    box(0.55,0.6,0.3,si?"#57b7cf":"#e0564a",0,0.95,0,sc,false);
+    const hat=new THREE.Mesh(new THREE.ConeGeometry(0.42,0.3,9),mat("#e3cf8e")); hat.position.y=1.78; sc.add(hat);
+    const hd=new THREE.Mesh(new THREE.SphereGeometry(0.21,8,7),mat("#f2e3c2")); hd.position.y=1.58; sc.add(hd); });
+   const wl2=makeLabel("🌾 若葉のかかし畑",{h:0.6}); wl2.position.set(wkx,wky+3,wkz); g.add(wl2);
+   regLandmark(wkx,wkz,"🌾","若葉のかかし畑","水田を見守るかかし達。秋は黄金の稲穂の海");
+  }
+ }
+ if(h.id==="h_suisha"){
+  const wx=h.x+14, wz=h.z+11, wy=hamletGround(h,wx,wz);
+  if(wy!==null){ const hut=new THREE.Group(); hut.position.set(wx,wy,wz); g.add(hut);
+   box(4.6,2.5,3.4,"#cbb693",0,1.25,0,hut);
+   const rf2=box(5.4,0.16,4.2,"#6e4c2c",0,2.7,0,hut); rf2.rotation.x=0.08;
+   box(1.1,1.7,0.12,"#7a5230",0,0.85,1.72,hut,false);
+   const wl3=makeLabel("🛖 水車小屋",{h:0.64}); wl3.position.set(wx,wy+4,wz); g.add(wl3);
+   colliders.push({x:wx,z:wz,r:2.6});
+   /* the wheel itself, turning over the stream (SPIN18 drives it) */
+   const wg2=new THREE.Group(); wg2.position.set(wx,1.85,wz-4.2); g.add(wg2);
+   const rim=new THREE.Mesh(new THREE.TorusGeometry(1.9,0.14,8,20),mat("#6e4c2c")); wg2.add(rim);
+   for(let i=0;i<6;i++){ const a=i/6*Math.PI*2;
+    const sp=box(0.12,3.7,0.1,"#8a5a2b",0,0,0,wg2,false); sp.rotation.z=a;
+    box(0.85,0.34,0.5,"#a5713d",Math.cos(a)*1.9,Math.sin(a)*1.9,0,wg2,false); }
+   SPIN18.push(wg2);
+   box(0.24,2.2,0.24,"#5d4a36",wx-2.3,1.1,wz-4.2,g,false); box(0.24,2.2,0.24,"#5d4a36",wx+2.3,1.1,wz-4.2,g,false);
+   regLandmark(wx,wz-2,"🛖","水車小屋","現役の水車小屋。挽いた粉で打つうどんが集落の自慢");
+  }
+ }
 }
 function buildMainV5(){
+ /* v17: 潮騒公園 by 川辺 station — the hometown park the NPCs talk about,
+    with the fountain ユウタ loves; 西凪 gets the playground variant */
+ buildPark17(scene,-70,16,terrainH(-70,16),0,"潮騒公園");
+ buildPark17(scene,-186,14,terrainH(-186,14),1,"西凪公園");
  /* --- stations on 天音島 --- */
  Object.keys(ST_MAIN).forEach(k=>{ const s=ST_MAIN[k];
   const b={x:s.x,z:s.z-5,w:10,d:7,type:"v5",v5kind:"station",n:s.n+"駅",ic:"🚃",c:"#d84a3a"};
@@ -5418,6 +5809,98 @@ function buildMainV5(){
  R({x:48,z:18,w:9,d:8,type:"v5",v5kind:"sushi",n:"すし処うみづき",ic:"🍣",c:"#2f8fd0"});
  R({x:-58,z:31,w:9,d:8,type:"v5",v5kind:"cafe",n:"かふぇしおかぜ",ic:"☕",c:"#a5713d"});
  R({x:54,z:31,w:9,d:8,type:"v5",v5kind:"izakaya",n:"酒場よるねこ",ic:"🍶",c:"#5a4632"});
+ /* ===== v18 landmarks (main island): every district gets a face ===== */
+ { /* 潮騒神社の鳥居 — the village shrine grove NW of the town centre:
+      grand for a village, a little weathered, and entirely the locals' own */
+  const tx=-46,tz=-24,ty=terrainH(tx,tz);
+  const tg=new THREE.Group(); tg.name="shiosai-torii"; tg.position.set(tx,ty,tz); scene.add(tg);
+  try{ window.__SHIOSAI_TORII=tg; }catch(e){}
+  box(1.15,0.85,1.15,"#8f8a82",-3.1,0.42,0,tg,false); box(1.15,0.85,1.15,"#8f8a82",3.1,0.42,0,tg,false);
+  box(0.55,6.3,0.55,"#b8432f",-3.1,3.55,0,tg); box(0.55,6.3,0.55,"#b8432f",3.1,3.55,0,tg);
+  box(8.8,0.62,0.85,"#a83c2a",0,6.85,0,tg);
+  box(7.3,0.5,0.66,"#b8432f",0,5.65,0,tg); box(0.34,1.6,0.34,"#a83c2a",0,6.1,0,tg,false);
+  const tl=makeLabel("⛩️ 潮騒神社の鳥居",{h:0.74}); tl.position.set(tx,ty+8.6,tz); scene.add(tl);
+  colliders.push({x:tx-3.1,z:tz,r:0.75}); colliders.push({x:tx+3.1,z:tz,r:0.75});
+  /* the little shrine hall behind it, stone lanterns, a stepping-stone path */
+  const sy=terrainH(tx,tz-6);
+  box(1.5,1.15,1.1,"#9a958c",tx,sy+0.58,tz-6,scene);
+  box(1.9,0.3,1.5,"#6f6a63",tx,sy+1.3,tz-6,scene,false);
+  box(0.5,0.7,0.12,"#7a5230",tx,sy+0.5,tz-5.42,scene,false);
+  colliders.push({x:tx,z:tz-6,r:1});
+  [-2.3,2.3].forEach(dx=>{ const ly=terrainH(tx+dx,tz+3.2);
+   box(0.42,1.05,0.42,"#a39e94",tx+dx,ly+0.52,tz+3.2,scene,false);
+   const lamp=new THREE.Mesh(new THREE.SphereGeometry(0.21,8,7),new THREE.MeshBasicMaterial({color:"#ffe9a0"}));
+   lamp.position.set(tx+dx,ly+1.25,tz+3.2); scene.add(lamp); });
+  for(let i=0;i<4;i++){ const sx2=tx+(i%2?0.7:-0.7), sz2=tz+5.5+i*2.1, sy2=terrainH(sx2,sz2);
+   const st=box(1.15,0.12,0.95,"#b0aa9e",sx2,sy2+0.06,sz2,scene,false); st.receiveShadow=true; }
+  v5Tree(tx-6.5,tz-3,1.25,undefined,scene,terrainH(tx-6.5,tz-3));
+  v5Tree(tx+6.8,tz-4.5,1.1,undefined,scene,terrainH(tx+6.8,tz-4.5));
+  regLandmark(tx,tz+2,"⛩️","潮騒神社の鳥居","地元では有名な大鳥居。初詣も祭りの神輿も、ここから始まる");
+ }
+ /* 食堂はま風 (the おばちゃん diner, upgraded above): a regular's bicycle
+    by the wall is its unofficial sign */
+ addBike18(36.9,16.8,0.4);
+ regLandmark(30,19.5,"🍚","食堂はま風","おばちゃんの定食屋。常連の自転車が目印の、潮騒町の顔");
+ { /* 湊: the fish-market arch over the pier entrance */
+  const ax=105,az=6,ay=terrainH(ax,az);
+  box(0.36,4.8,0.36,"#7a4e26",ax,ay+2.4,az-3.7,scene); box(0.36,4.8,0.36,"#7a4e26",ax,ay+2.4,az+3.7,scene);
+  box(0.34,0.55,9.4,"#1f4e79",ax,ay+4.75,az,scene);
+  const ml=makeLabel("🐟 潮騒魚市場",{h:0.88,bg:null,color:"#ffffff"}); ml.position.set(ax,ay+4.75,az+0.45); scene.add(ml);
+  [-2.2,0,2.2].forEach(dz=>{ const lan=new THREE.Mesh(new THREE.CylinderGeometry(0.17,0.17,0.42,9),
+   new THREE.MeshLambertMaterial({color:0xf2f6f7,emissive:0x665522}));
+   lan.position.set(ax,ay+4.25,az+dz); scene.add(lan); });
+  box(0.95,0.5,0.7,"#a8896a",ax-1.3,ay+0.25,az+4.6,scene,false);
+  box(0.95,0.5,0.7,"#7d9a5a",ax-1.3,ay+0.75,az+4.6,scene,false);
+  colliders.push({x:ax,z:az-3.7,r:0.5}); colliders.push({x:ax,z:az+3.7,r:0.5});
+  regLandmark(ax,az,"🐟","潮騒魚市場","朝獲れの地魚が並ぶ湊の顔。競りの声で一日が始まる");
+ }
+ { /* 砂浜: the beach house on its own patch of sand */
+  const hx=48,hz=70,hy=terrainH(hx,hz);
+  const sand=new THREE.Mesh(new THREE.CylinderGeometry(8,8.8,0.2,16),mat("#e2d69e"));
+  sand.position.set(hx,hy+0.03,hz); sand.receiveShadow=true; scene.add(sand);
+  const hut=new THREE.Group(); hut.position.set(hx,hy+0.12,hz); scene.add(hut);
+  box(5.6,2.2,3.6,"#f2e3c2",0,1.1,0,hut);
+  const rf=box(6.6,0.18,4.8,"#e0564a",0,2.55,0,hut); rf.rotation.x=0.1;
+  box(3.8,1.15,0.12,"#8fa9b5",0,1.02,1.82,hut,false); /* open serving counter, facing the beach */
+  const awn=box(4.4,0.12,1.2,"#57b7cf",0,2.05,2.35,hut,false); awn.rotation.x=0.25;
+  const hl=makeLabel("🏖️ 海の家 なぎさ",{h:0.66}); hl.position.set(hx,hy+4,hz+2.8); scene.add(hl);
+  colliders.push({x:hx,z:hz,r:2.7});
+  [[-5.5,4.5,"#f0564a"],[5.8,5.5,"#ffc94d"]].forEach(([ox,oz,cc])=>{ const uy=terrainH(hx+ox,hz+oz);
+   box(0.1,1.5,0.1,"#8a5a2b",hx+ox,uy+0.85,hz+oz,scene,false);
+   const u=new THREE.Mesh(new THREE.ConeGeometry(1.5,1,8),mat(cc)); u.position.set(hx+ox,uy+1.75,hz+oz); u.castShadow=true; scene.add(u);
+   box(1.7,0.08,0.8,"#f2f6f7",hx+ox,uy+0.2,hz+oz+0.4,scene,false); });
+  regLandmark(hx,hz+4,"🏖️","海の家なぎさ","夏はかき氷と焼きそば。砂浜の休憩所で、冬は漁師の物置");
+ }
+ { /* 眠の池: the great camphor tree watching over the pond */
+  const kx=-56,kz=7,ky=terrainH(kx,kz);
+  v5Tree(kx,kz,2.9,undefined,scene,ky);
+  box(0.7,0.6,0.6,"#8f8a82",kx+2.6,ky+0.3,kz+1.4,scene);
+  box(0.95,0.18,0.85,"#6f6a63",kx+2.6,ky+0.7,kz+1.4,scene,false);
+  box(2.2,0.16,0.6,"#a5713d",kx+1.2,ky+0.55,kz+4.6,scene,false);
+  box(0.18,0.55,0.5,"#7a4e26",kx+0.3,ky+0.27,kz+4.6,scene,false); box(0.18,0.55,0.5,"#7a4e26",kx+2.1,ky+0.27,kz+4.6,scene,false);
+  const kl=makeLabel("🌳 眠の池の大クス",{h:0.72}); kl.position.set(kx,ky+9.2,kz); scene.add(kl);
+  colliders.push({x:kx,z:kz,r:1.7});
+  regLandmark(kx,kz+3,"🌳","眠の池の大クス","樹齢300年といわれる池の守り神。根元に小さな祠がある");
+ }
+ { /* 南岬: the white windmill over the new suburb — its blades really turn */
+  const wx=268,wz=150,wy=terrainH(wx,wz);
+  const wg=new THREE.Group(); wg.position.set(wx,wy,wz); scene.add(wg);
+  const tw=new THREE.Mesh(new THREE.CylinderGeometry(1.05,1.7,6.5,9),mat("#f4f1e6")); tw.position.y=3.25; tw.castShadow=true; wg.add(tw);
+  box(2.3,1.7,2.3,"#a5713d",0,0.85,0,wg);
+  const cap=new THREE.Mesh(new THREE.ConeGeometry(1.5,1.3,9),mat("#b8432f")); cap.position.y=7.1; wg.add(cap);
+  const blades=new THREE.Group(); blades.position.set(0,6.2,1.25); wg.add(blades);
+  for(let i=0;i<4;i++){ const bg=new THREE.Group(); bg.rotation.z=i*Math.PI/2; blades.add(bg);
+   box(0.15,3.7,0.09,"#8a5a2b",0,1.85,0,bg,false); box(0.85,2.3,0.05,"#f0ead6",0.45,2.3,0,bg,false); }
+  SPIN18.push(blades);
+  const wl=makeLabel("🌬️ 南岬の風車",{h:0.68}); wl.position.set(wx,wy+9.6,wz); scene.add(wl);
+  colliders.push({x:wx,z:wz,r:2});
+  regLandmark(wx,wz,"🌬️","南岬の風車","南岬の丘で回る白い風車。新しい住宅地の目印");
+ }
+ /* existing main-island faces, registered so they announce + map-mark too */
+ regLandmark(94,-58,"🗼","灯台岬の灯台","天音島の東の岬。夜になると光の帯が海を回る");
+ regLandmark(5,-58,"🔭","山頂の展望台","島を一望できる特等席。望遠鏡でのぞいてみよう");
+ regLandmark(-70,16,"⛲","潮騒公園","噴水のある町の公園。川辺の子どもたちの遊び場");
+ regLandmark(-186,14,"🌻","西凪公園","遊具のある西凪町の公園。夕方は子どもでいっぱい");
  /* --- mailbox + garden + bulletin board near home ---
     v14: the garden and mailbox used to sit inside the z=38 carriageway;
     both move into the home's own plot west / front-yard, clear of the
@@ -5488,6 +5971,7 @@ function updateV5Chip(){
  if(!v5chipEl){ v5chipEl=document.createElement("div"); v5chipEl.id="v5chip";
   v5chipEl.addEventListener("click",()=>openBoard());
   $("scr-game").appendChild(v5chipEl); }
+ { const tt=$("titleToday"); if(tt){ const a0=fishActivity(); tt.textContent=a0.ic+" 今日は「"+a0.label+"」― "+a0.tide+"／おすすめは "+a0.goodNames; } }
  if(curScreen!=="game"){ v5chipEl.style.display="none"; return; }
  v5chipEl.style.display="block";
  /* v11: never overlap the quest panel — park the chip directly beneath it,
@@ -5498,7 +5982,8 @@ function updateV5Chip(){
  const a=v5AreaAt(player.x,player.z);
  const an=a==="main"?PLACES.island:a==="resort"?PLACES.resort:a==="city"?PLACES.city:HAM[a].n;
  const wf=S.weatherTomorrow>=0?WEATHERS[S.weatherTomorrow]:"";
- v5chipEl.innerHTML="📅 "+weekdayName()+"　🌤️ 明日は "+(wf?wf.ic+wf.n:"―")+"<br>📍 "+an+(S.mail?"　📬 手紙あり！":"");
+ const act=fishActivity();
+ v5chipEl.innerHTML="📅 "+weekdayName()+"　🌤️ 明日は "+(wf?wf.ic+wf.n:"―")+"<br>📍 "+an+(S.mail?"　📬 手紙あり！":"")+"<br>"+act.ic+" 今日は"+act.label+"（"+act.tide+"）";
 }
 /* ---------- travel ---------- */
 function teleportTo(x,z){
@@ -5640,6 +6125,10 @@ const EATERIES={
   {n:"やきとり盛り合わせ",pr:280,buff:"fight",ds:"ファイトが少し楽になる（今日中）"},
   {n:"夕焼けジュース",pr:200,buff:"rare",ds:"レアな魚が寄りやすい（今日中）"},
   {n:"大将の煮付け",pr:360,buff:"bite",ds:"アタリが早くなる（今日中）"}]},
+ teishoku:{title:"🍚 食堂はま風",note:"おばちゃん「いらっしゃい！今日は焼き魚がおすすめだよ」潮騒町の顔の定食屋。常連さんでいつもにぎわう。",items:[
+  {n:"日替わり定食",pr:220,buff:"bite",ds:"アタリが早くなる（今日中）"},
+  {n:"おばちゃんのカツ丼",pr:280,buff:"fight",ds:"ファイトが少し楽になる（今日中）"},
+  {n:"地魚の焼き魚定食",pr:340,buff:"rare",ds:"レアな魚が寄りやすい（今日中）"}]},
  beachcafe:{title:"🏖️ ビーチカフェ（夕凪島）",note:"波の音を聞きながら南国の味。",items:[
   {n:"トロピカルジュース",pr:240,buff:"rare",ds:"レアな魚が寄りやすい（今日中）"},
   {n:"島バーガー",pr:300,buff:"fight",ds:"ファイトが少し楽になる（今日中）"}]},
@@ -5792,6 +6281,8 @@ function openBoard(){
   `<div class="kv"><span>ここは</span><span>鈴田県 天音島・潮騒町（県庁所在地は麗転市）</span></div>
    <div class="kv"><span>日付</span><span>${SEASONS[seasonOf(S.day)].n} ／ ${S.day}日目（${weekdayName()}）</span></div>
    <div class="kv"><span>今日の天気</span><span>${WEATHERS[S.weather].ic} ${WEATHERS[S.weather].n}</span></div>
+   <div class="kv"><span>潮と魚の活性</span><span>${fishActivity().ic} ${fishActivity().tide} ― 今日は「${fishActivity().label}」</span></div>
+   <div class="kv"><span>おすすめの釣り場</span><span>🎣 ${fishActivity().goodNames}</span></div>
    <div class="kv"><span>明日の予報</span><span>${S.weatherTomorrow>=0?WEATHERS[S.weatherTomorrow].ic+" "+WEATHERS[S.weatherTomorrow].n:"―"}</span></div>
    <div class="kv"><span>お知らせ</span><span>${ev.join("／")}</span></div>
    <div class="kv"><span>ポスト</span><span>${S.mail?"📬 手紙が届いている！":"（なし）"}</span></div>
@@ -5837,6 +6328,13 @@ const V5SHOP_ITEMS={
   {kind:"rod",n:"🎣 夕凪竿",pr:1900,pow:2.3,line:28,ds:"南国デザインの竿（パワー2.3）"},
   {kind:"cloth",n:"🌺 アロハシャツ",pr:1200,c:"#e8734a",ds:"リゾート気分満点"},
   {kind:"baitpack2",n:"🦐 生きエサ×5",pr:200,ds:"リゾートの大物狙いに"}]},
+ /* v17: the shopping mall — several tenants under one roof in 麗転 */
+ mall:{title:"🛍️ 麗転モール「そらとみ」",items:[
+  {kind:"bait",n:"🎣 ルアー詰め合わせ（釣具フロア）",pr:480,ds:"ミノー・スプーン・ジグ・フライ各3個",give:{minnow:3,spoon:3,jig:3,fly:3}},
+  {kind:"bait",n:"🪱 新鮮エサセット（釣具フロア）",pr:300,ds:"イカナゴ5・コーン5・生きエサ3",give:{ikanago:5,corn:5,live:3}},
+  {kind:"food",n:"🍱 モール特製弁当（フードコート）",pr:260,buff:"rare",ds:"食べるとレアな魚が寄りやすい（今日中）"},
+  {kind:"cloth",n:"🧢 モール限定キャップセット",pr:1500,c:"#2f8f7a",ds:"そらとみモールの限定カラー"},
+  {kind:"rod",n:"🎣 カーボン竿（釣具フロア）",pr:1300,pow:2.1,line:27,ds:"軽くて感度抜群。中級者の相棒（モール価格）"}]},
 };
 function openV5Shop(kind){
  if(kind==="market"&&weekday()===6){ toast("🐟 麗転中央市場は日曜日が定休日だよ"); return; }
@@ -5856,6 +6354,8 @@ function openV5Shop(kind){
    else if(it.kind==="cloth"){ let idx=CLOTHS.findIndex(c=>c.n===it.n); if(idx<0){ CLOTHS.push({n:it.n,pr:it.pr,c:it.c,ds:it.ds}); idx=CLOTHS.length-1; } S.clothOwned.push(idx); S.cloth=idx; if(playerBodyMat)playerBodyMat.color.set(it.c); toast("👕 "+it.n+" を買って着た！"); }
    else if(it.kind==="baitpack"){ S.baitInv.any=(S.baitInv.any||0)+6; toast("🪱 まほうエサを仕入れた！"); }
    else if(it.kind==="baitpack2"){ S.baitInv.live=(S.baitInv.live||0)+(kind==="market"?10:5); toast("🦐 生きエサを仕入れた！"); }
+   else if(it.kind==="bait"){ for(const bk in it.give)S.baitInv[bk]=(S.baitInv[bk]||0)+it.give[bk]; toast("🎣 エサ・ルアーを仕入れた！"); }
+   else if(it.kind==="food"){ S.buff=it.buff; S.buffDay=S.day; toast("🍱 美味しい！釣りボーナスGET（今日中）"); }
    buildGearSelects(); openV5Shop(kind); save();
   }));
  });
@@ -6096,6 +6596,13 @@ function drawMap(){
  const icon=(x,z,t)=>{ const[mx,my]=schematicPos(x,z); g.fillText(t,mx,my); };
  icon(-26,30,"🏠"); icon(108,6,"⛴️"); icon(58,15,"🚃"); icon(-72,-6,"🎣"); icon(94,-58,"🗼");
  icon(1505,-495,"🕹️");
+ /* v18: landmark markers — a gold-ringed halo with the landmark's emoji,
+    so every town's face is findable from the map */
+ g.font="13px sans-serif";
+ LANDMARKS.forEach(L=>{ const[mx,my]=schematicPos(L.x,L.z);
+  g.fillStyle="rgba(255,252,240,.88)"; g.beginPath(); g.arc(mx,my,8.5,0,Math.PI*2); g.fill();
+  g.strokeStyle="rgba(198,146,32,.9)"; g.lineWidth=1.6; g.beginPath(); g.arc(mx,my,8.5,0,Math.PI*2); g.stroke();
+  g.fillText(L.ic,mx,my+4.5); });
  /* player + partner */
  const[px,py]=schematicPos(player.x,player.z);
  g.fillStyle="#f0564a"; g.beginPath(); g.arc(px,py,8,0,Math.PI*2); g.fill();
@@ -6106,7 +6613,7 @@ function drawMap(){
   g.fillStyle="#fff"; g.fillText("相方",qx,qy+3);
  }
  g.fillStyle="#23404d"; g.font="700 11px sans-serif"; g.textAlign="left";
- g.fillText("フェリー： 天音島 ⇄ 夕凪島 ⇄ 麗転港 ／ 電車は「路線図」タブへ",14,592);
+ g.fillText("フェリー： 天音島 ⇄ 夕凪島 ⇄ 麗転港 ／ 電車は「路線図」タブへ ／ 金色の丸印は各地のランドマーク",14,592);
 }
 function drawRouteMap(g){
  g.fillStyle="#fffdf6"; g.fillRect(0,0,860,600);
